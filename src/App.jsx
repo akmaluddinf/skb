@@ -270,16 +270,45 @@ function validateQuestion(raw, index) {
   }
 }
 
-const buildSeed = () =>
-  SEED_QUESTIONS.map((q, i) => {
-    const { item } = validateQuestion(q, i)
-    return { ...item, uid: `seed-${q.id}`, seed: true, createdAt: new Date().toISOString() }
-  })
+/** Versi bank soal bawaan. Naikkan bila isi bank berubah agar pengguna lama ikut menerima soal baru. */
+const SEED_VERSION = 2
+const LS_SEED_VERSION = 'catptp.seedVersion'
 
-/** Mengisi soal bawaan bila database kosong. Aman dipanggil berulang (uid seed tetap). */
+/** Soal bawaan lengkap: 15 soal inti + bank latihan (dimuat lazy agar bundle awal tetap ringan). */
+async function buildSeed() {
+  const now = new Date().toISOString()
+  const core = SEED_QUESTIONS.map((q, i) => {
+    const { item } = validateQuestion(q, i)
+    return { ...item, uid: `seed-${q.id}`, seed: true, createdAt: now }
+  })
+  const { buildBank } = await import('./bank/index.js')
+  const extra = buildBank().map((q, i) => {
+    const { item } = validateQuestion(q, i)
+    return { ...item, uid: q.uid, seed: true, createdAt: now }
+  })
+  const seen = new Set()
+  return [...core, ...extra].filter((q) => (seen.has(q.key) ? false : (seen.add(q.key), true)))
+}
+
+async function putInChunks(items, size = 500) {
+  for (let i = 0; i < items.length; i += size) await idb.putMany(items.slice(i, i + size))
+}
+
+/**
+ * Mengisi soal bawaan bila database kosong atau versi bank bawaan lebih baru.
+ * Soal impor pengguna dipertahankan; soal yang sudah ada (berdasarkan isi pertanyaan) dilewati.
+ * @returns {Promise<number>} jumlah soal yang ditambahkan
+ */
 async function ensureSeeded() {
+  const stored = Number(localStorage.getItem(LS_SEED_VERSION) || 0)
   const n = await idb.count()
-  if (n === 0) await idb.putMany(buildSeed())
+  if (n > 0 && stored >= SEED_VERSION) return 0
+  const existing = n > 0 ? await idb.getAll() : []
+  const keys = new Set(existing.map((q) => q.key))
+  const toAdd = (await buildSeed()).filter((q) => !keys.has(q.key))
+  await putInChunks(toAdd)
+  localStorage.setItem(LS_SEED_VERSION, String(SEED_VERSION))
+  return toAdd.length
 }
 
 const toExportShape = (q, i) => ({
@@ -1267,11 +1296,13 @@ export default function App() {
   const doReset = async () => {
     setBusy(true)
     try {
+      const seed = await buildSeed()
       await idb.clear()
-      await idb.putMany(buildSeed())
+      await putInChunks(seed)
+      localStorage.setItem(LS_SEED_VERSION, String(SEED_VERSION))
       await reloadBank()
       broadcast()
-      notify('Bank soal direset ke 15 soal bawaan.')
+      notify(`Bank soal direset ke ${seed.length.toLocaleString('id-ID')} soal bawaan.`)
     } catch (e) {
       notify(`Reset gagal: ${e?.message || e}`, 'error', 7000)
     } finally {
@@ -1367,7 +1398,7 @@ export default function App() {
           </>
         }
       >
-        <p>Seluruh <b>{bank.length.toLocaleString('id-ID')} soal</b> di IndexedDB akan dihapus dan diganti dengan 15 soal bawaan.</p>
+        <p>Seluruh <b>{bank.length.toLocaleString('id-ID')} soal</b> di IndexedDB akan dihapus dan diganti dengan soal bawaan (±1.000 soal latihan HOTS).</p>
         <p className="mt-3 rounded-lg bg-amber-50 p-3 text-amber-900">Disarankan melakukan <b>Export Backup Soal</b> terlebih dahulu.</p>
         <button className={`${btn.secondary} mt-3 w-full`} onClick={handleExport}><Download size={16} /> Export Backup Sekarang</button>
       </Modal>

@@ -11,7 +11,7 @@ Berjalan 100% di browser: bank soal disimpan di **IndexedDB**, riwayat dan prefe
 - Ruang ujian bergaya CAT BKN: timer otomatis, navigasi nomor soal, tandai ragu-ragu, progres tersimpan otomatis.
 - Hasil: skor (+5 per benar), penguasaan per topik, pembahasan lengkap, dan ulangi soal yang salah.
 - Import JSON (digabung, duplikat dilewati), export backup, template JSON, reset bank soal.
-- 15 soal HOTS bawaan.
+- ±1.000 soal latihan HOTS bawaan (15 soal inti + 990 soal bank latihan) untuk 7 materi pokok; pengguna lama otomatis menerima soal baru tanpa kehilangan soal impor.
 
 ## Format JSON
 ```json
