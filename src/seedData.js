@@ -148,7 +148,7 @@ export const SEED_QUESTIONS = [
   },
   {
     id: 10,
-    topic: 'Penerapan Model Pembelajaran Berbasis TIK',
+    topic: 'Penerapan Model Pembelajaran Berbasis Teknologi',
     question:
       'Seorang guru menerapkan flipped classroom. Setelah tiga minggu, ia mendapati sebagian besar siswa tidak menonton video pra-kelas sehingga diskusi di kelas tidak berjalan dan guru akhirnya kembali berceramah. Rekomendasi PTP yang paling tepat untuk memperbaiki implementasi tersebut adalah ...',
     options: {
@@ -164,7 +164,7 @@ export const SEED_QUESTIONS = [
   },
   {
     id: 11,
-    topic: 'Penerapan Model Pembelajaran Berbasis TIK',
+    topic: 'Penerapan Model Pembelajaran Berbasis Teknologi',
     question:
       'Dalam pelatihan daring guru yang menerapkan gamifikasi, PTP menggunakan papan peringkat (leaderboard) global. Data menunjukkan 10 peserta teratas semakin aktif, tetapi 60% peserta di peringkat bawah berhenti berpartisipasi setelah minggu kedua. Perbaikan desain gamifikasi yang paling tepat adalah ...',
     options: {
@@ -212,7 +212,7 @@ export const SEED_QUESTIONS = [
   },
   {
     id: 14,
-    topic: 'Pengendalian dan Evaluasi Model & Media Pembelajaran',
+    topic: 'Pengendalian dan Evaluasi Penerapan Model Pembelajaran Berbasis Teknologi',
     question:
       'Prototipe multimedia interaktif baru saja selesai ditelaah ahli materi dan ahli media. Tim PTP kemudian meminta tiga siswa dengan kemampuan rendah, sedang, dan tinggi untuk mencoba media satu per satu sambil didampingi, mencatat bagian yang membingungkan, kesalahan ketik, dan kendala navigasi. Kegiatan evaluasi formatif tersebut disebut ...',
     options: {
@@ -228,7 +228,7 @@ export const SEED_QUESTIONS = [
   },
   {
     id: 15,
-    topic: 'Pengendalian dan Evaluasi Model & Media Pembelajaran',
+    topic: 'Pengendalian dan Evaluasi Penerapan Model Pembelajaran Berbasis Teknologi',
     question:
       'Tiga bulan setelah pelatihan "Pembelajaran Berbasis Proyek", tim PTP mengunjungi sekolah peserta, mengobservasi pembelajaran di kelas, dan mewawancarai kepala sekolah tentang sejauh mana guru menerapkan sintaks PjBL dalam mengajar. Menurut model Kirkpatrick, evaluasi tersebut berada pada level ...',
     options: {

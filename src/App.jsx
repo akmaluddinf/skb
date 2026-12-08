@@ -22,13 +22,13 @@ const MODES = {
 
 // Kelas Tailwind ditulis lengkap (bukan dirangkai) agar tidak terbuang saat build.
 const TOPICS = [
-  { id: 1, name: 'Regulasi Jabatan Fungsional PTP', detail: 'PermenPANRB 28/2017, PermenPANRB 1/2023 & Manajemen ASN', bar: 'bg-rose-500', badge: 'bg-rose-100 dark:bg-rose-900/40 text-rose-800 dark:text-rose-200 ring-rose-200 dark:ring-rose-800', dot: 'bg-rose-500' },
+  { id: 1, name: 'Regulasi Jabatan Fungsional PTP', detail: 'PermenPANRB 28/2017, 3/2021, 1/2023 & Manajemen ASN', bar: 'bg-rose-500', badge: 'bg-rose-100 dark:bg-rose-900/40 text-rose-800 dark:text-rose-200 ring-rose-200 dark:ring-rose-800', dot: 'bg-rose-500' },
   { id: 2, name: 'Analisis Pengembangan Teknologi Pembelajaran', detail: 'Needs assessment, gap analysis, karakteristik pembelajar', bar: 'bg-orange-500', badge: 'bg-orange-100 dark:bg-orange-900/40 text-orange-800 dark:text-orange-200 ring-orange-200 dark:ring-orange-800', dot: 'bg-orange-500' },
   { id: 3, name: 'Perancangan Sumber Belajar', detail: 'GBIM, JM, storyboard, ADDIE / ASSURE / Dick & Carey', bar: 'bg-amber-500', badge: 'bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200 ring-amber-200 dark:ring-amber-800', dot: 'bg-amber-500' },
   { id: 4, name: 'Pengembangan Sumber Belajar Berbasis Aneka Sumber', detail: 'Multimedia, LMS, SCORM/xAPI, OER, AR/VR', bar: 'bg-emerald-500', badge: 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200 ring-emerald-200 dark:ring-emerald-800', dot: 'bg-emerald-500' },
-  { id: 5, name: 'Penerapan Model Pembelajaran Berbasis TIK', detail: 'Blended learning, flipped classroom, gamifikasi', bar: 'bg-sky-500', badge: 'bg-sky-100 dark:bg-sky-900/40 text-sky-800 dark:text-sky-200 ring-sky-200 dark:ring-sky-800', dot: 'bg-sky-500' },
+  { id: 5, name: 'Penerapan Model Pembelajaran Berbasis Teknologi', aliases: ['Penerapan Model Pembelajaran Berbasis TIK'], detail: 'Model berbasis TIK: blended, flipped, gamifikasi', bar: 'bg-sky-500', badge: 'bg-sky-100 dark:bg-sky-900/40 text-sky-800 dark:text-sky-200 ring-sky-200 dark:ring-sky-800', dot: 'bg-sky-500' },
   { id: 6, name: 'Difusi Hasil Pengembangan Teknologi Pembelajaran', detail: 'Difusi Inovasi Rogers, diseminasi, bimtek', bar: 'bg-violet-500', badge: 'bg-violet-100 dark:bg-violet-900/40 text-violet-800 dark:text-violet-200 ring-violet-200 dark:ring-violet-800', dot: 'bg-violet-500' },
-  { id: 7, name: 'Pengendalian dan Evaluasi Model & Media Pembelajaran', detail: 'Evaluasi formatif Tessmer, alpha/beta test, Kirkpatrick', bar: 'bg-fuchsia-500', badge: 'bg-fuchsia-100 dark:bg-fuchsia-900/40 text-fuchsia-800 dark:text-fuchsia-200 ring-fuchsia-200 dark:ring-fuchsia-800', dot: 'bg-fuchsia-500' },
+  { id: 7, name: 'Pengendalian dan Evaluasi Penerapan Model Pembelajaran Berbasis Teknologi', aliases: ['Pengendalian dan Evaluasi Model & Media Pembelajaran'], detail: 'Pemantauan, evaluasi formatif, Kirkpatrick', bar: 'bg-fuchsia-500', badge: 'bg-fuchsia-100 dark:bg-fuchsia-900/40 text-fuchsia-800 dark:text-fuchsia-200 ring-fuchsia-200 dark:ring-fuchsia-800', dot: 'bg-fuchsia-500' },
 ]
 const OTHER_TOPIC = { id: 0, name: 'Lainnya', detail: 'Topik di luar 7 materi pokok', bar: 'bg-slate-500', badge: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 ring-slate-200 dark:ring-slate-800', dot: 'bg-slate-500' }
 
@@ -72,7 +72,7 @@ const normalizeTopic = (raw) => {
   const t = String(raw || '').trim()
   if (!t) return OTHER_TOPIC.name
   const l = t.toLowerCase()
-  const exact = TOPICS.find((x) => x.name.toLowerCase() === l)
+  const exact = TOPICS.find((x) => x.name.toLowerCase() === l || x.aliases?.some((a) => a.toLowerCase() === l))
   if (exact) return exact.name
   const n = l.match(/^\s*(\d)\s*[.)-]/)
   if (n && TOPICS[Number(n[1]) - 1]) return TOPICS[Number(n[1]) - 1].name
@@ -87,7 +87,7 @@ const normalizeTopic = (raw) => {
   return t
 }
 
-const topicMeta = (name) => TOPICS.find((t) => t.name === name) || { ...OTHER_TOPIC, name }
+const topicMeta = (name) => TOPICS.find((t) => t.name === name || t.aliases?.includes(name)) || { ...OTHER_TOPIC, name }
 
 const formatTime = (sec) => {
   const s = Math.max(0, Math.floor(sec))
@@ -272,7 +272,7 @@ function validateQuestion(raw, index) {
 }
 
 /** Versi bank soal bawaan. Naikkan bila isi bank berubah agar pengguna lama ikut menerima soal baru. */
-const SEED_VERSION = 3
+const SEED_VERSION = 4
 const LS_SEED_VERSION = 'catptp.seedVersion'
 
 /** Soal bawaan lengkap: 15 soal inti + bank latihan (dimuat lazy agar bundle awal tetap ringan). */
@@ -305,6 +305,9 @@ async function ensureSeeded() {
   const n = await idb.count()
   if (n > 0 && stored >= SEED_VERSION) return 0
   const existing = n > 0 ? await idb.getAll() : []
+  // Migrasi nama topik lama (mis. "... Berbasis TIK") ke nama baku terbaru.
+  const renamed = existing.filter((q) => normalizeTopic(q.topic) !== q.topic).map((q) => ({ ...q, topic: normalizeTopic(q.topic) }))
+  if (renamed.length) await putInChunks(renamed)
   const keys = new Set(existing.map((q) => q.key))
   const toAdd = (await buildSeed()).filter((q) => !keys.has(q.key))
   await putInChunks(toAdd)
@@ -1451,7 +1454,7 @@ export default function App() {
           </>
         }
       >
-        <p>Seluruh <b>{bank.length.toLocaleString('id-ID')} soal</b> di IndexedDB akan dihapus dan diganti dengan soal bawaan (±2.000 soal latihan HOTS).</p>
+        <p>Seluruh <b>{bank.length.toLocaleString('id-ID')} soal</b> di IndexedDB akan dihapus dan diganti dengan soal bawaan (±2.080 soal latihan HOTS).</p>
         <p className="mt-3 rounded-lg bg-amber-50 dark:bg-amber-950/40 p-3 text-amber-900 dark:text-amber-200">Disarankan melakukan <b>Export Backup Soal</b> terlebih dahulu.</p>
         <button className={`${btn.secondary} mt-3 w-full`} onClick={handleExport}><Download size={16} /> Export Backup Sekarang</button>
       </Modal>
