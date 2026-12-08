@@ -2,8 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   Award, BookOpen, ChartColumn, Check, ChevronLeft, ChevronRight, CircleCheck, CircleX, Clock,
   CloudCheck, Database, Download, FileDown, FileJson, FileUp, Flag, GraduationCap, History, House,
-  Info, Layers, LayoutGrid, ListChecks, LoaderCircle, Pencil, Play, Repeat, RotateCcw, Save,
-  SkipForward, Target, Timer, Trash2, TriangleAlert, Upload, User, X,
+  Info, Layers, LayoutGrid, ListChecks, LoaderCircle, Monitor, Moon, Pencil, Play, Repeat, RotateCcw, Save,
+  SkipForward, Sun, Target, Timer, Trash2, TriangleAlert, Upload, User, X,
 } from 'lucide-react'
 import { SEED_QUESTIONS } from './seedData.js'
 
@@ -22,21 +22,22 @@ const MODES = {
 
 // Kelas Tailwind ditulis lengkap (bukan dirangkai) agar tidak terbuang saat build.
 const TOPICS = [
-  { id: 1, name: 'Regulasi Jabatan Fungsional PTP', detail: 'PermenPANRB 28/2017, PermenPANRB 1/2023 & Manajemen ASN', bar: 'bg-rose-500', badge: 'bg-rose-100 text-rose-800 ring-rose-200', dot: 'bg-rose-500' },
-  { id: 2, name: 'Analisis Pengembangan Teknologi Pembelajaran', detail: 'Needs assessment, gap analysis, karakteristik pembelajar', bar: 'bg-orange-500', badge: 'bg-orange-100 text-orange-800 ring-orange-200', dot: 'bg-orange-500' },
-  { id: 3, name: 'Perancangan Sumber Belajar', detail: 'GBIM, JM, storyboard, ADDIE / ASSURE / Dick & Carey', bar: 'bg-amber-500', badge: 'bg-amber-100 text-amber-800 ring-amber-200', dot: 'bg-amber-500' },
-  { id: 4, name: 'Pengembangan Sumber Belajar Berbasis Aneka Sumber', detail: 'Multimedia, LMS, SCORM/xAPI, OER, AR/VR', bar: 'bg-emerald-500', badge: 'bg-emerald-100 text-emerald-800 ring-emerald-200', dot: 'bg-emerald-500' },
-  { id: 5, name: 'Penerapan Model Pembelajaran Berbasis TIK', detail: 'Blended learning, flipped classroom, gamifikasi', bar: 'bg-sky-500', badge: 'bg-sky-100 text-sky-800 ring-sky-200', dot: 'bg-sky-500' },
-  { id: 6, name: 'Difusi Hasil Pengembangan Teknologi Pembelajaran', detail: 'Difusi Inovasi Rogers, diseminasi, bimtek', bar: 'bg-violet-500', badge: 'bg-violet-100 text-violet-800 ring-violet-200', dot: 'bg-violet-500' },
-  { id: 7, name: 'Pengendalian dan Evaluasi Model & Media Pembelajaran', detail: 'Evaluasi formatif Tessmer, alpha/beta test, Kirkpatrick', bar: 'bg-fuchsia-500', badge: 'bg-fuchsia-100 text-fuchsia-800 ring-fuchsia-200', dot: 'bg-fuchsia-500' },
+  { id: 1, name: 'Regulasi Jabatan Fungsional PTP', detail: 'PermenPANRB 28/2017, PermenPANRB 1/2023 & Manajemen ASN', bar: 'bg-rose-500', badge: 'bg-rose-100 dark:bg-rose-900/40 text-rose-800 dark:text-rose-200 ring-rose-200 dark:ring-rose-800', dot: 'bg-rose-500' },
+  { id: 2, name: 'Analisis Pengembangan Teknologi Pembelajaran', detail: 'Needs assessment, gap analysis, karakteristik pembelajar', bar: 'bg-orange-500', badge: 'bg-orange-100 dark:bg-orange-900/40 text-orange-800 dark:text-orange-200 ring-orange-200 dark:ring-orange-800', dot: 'bg-orange-500' },
+  { id: 3, name: 'Perancangan Sumber Belajar', detail: 'GBIM, JM, storyboard, ADDIE / ASSURE / Dick & Carey', bar: 'bg-amber-500', badge: 'bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200 ring-amber-200 dark:ring-amber-800', dot: 'bg-amber-500' },
+  { id: 4, name: 'Pengembangan Sumber Belajar Berbasis Aneka Sumber', detail: 'Multimedia, LMS, SCORM/xAPI, OER, AR/VR', bar: 'bg-emerald-500', badge: 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200 ring-emerald-200 dark:ring-emerald-800', dot: 'bg-emerald-500' },
+  { id: 5, name: 'Penerapan Model Pembelajaran Berbasis TIK', detail: 'Blended learning, flipped classroom, gamifikasi', bar: 'bg-sky-500', badge: 'bg-sky-100 dark:bg-sky-900/40 text-sky-800 dark:text-sky-200 ring-sky-200 dark:ring-sky-800', dot: 'bg-sky-500' },
+  { id: 6, name: 'Difusi Hasil Pengembangan Teknologi Pembelajaran', detail: 'Difusi Inovasi Rogers, diseminasi, bimtek', bar: 'bg-violet-500', badge: 'bg-violet-100 dark:bg-violet-900/40 text-violet-800 dark:text-violet-200 ring-violet-200 dark:ring-violet-800', dot: 'bg-violet-500' },
+  { id: 7, name: 'Pengendalian dan Evaluasi Model & Media Pembelajaran', detail: 'Evaluasi formatif Tessmer, alpha/beta test, Kirkpatrick', bar: 'bg-fuchsia-500', badge: 'bg-fuchsia-100 dark:bg-fuchsia-900/40 text-fuchsia-800 dark:text-fuchsia-200 ring-fuchsia-200 dark:ring-fuchsia-800', dot: 'bg-fuchsia-500' },
 ]
-const OTHER_TOPIC = { id: 0, name: 'Lainnya', detail: 'Topik di luar 7 materi pokok', bar: 'bg-slate-500', badge: 'bg-slate-100 text-slate-700 ring-slate-200', dot: 'bg-slate-500' }
+const OTHER_TOPIC = { id: 0, name: 'Lainnya', detail: 'Topik di luar 7 materi pokok', bar: 'bg-slate-500', badge: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 ring-slate-200 dark:ring-slate-800', dot: 'bg-slate-500' }
 
 const LS_KEYS = {
   prefs: 'catptp.prefs',
   history: 'catptp.history',
   session: 'catptp.session',
   lastResult: 'catptp.lastResult',
+  theme: 'catptp.theme',
 }
 
 /* =========================================================================
@@ -431,29 +432,76 @@ function Modal({ open, onClose, title, icon, children, footer, tone = 'default',
     return () => window.removeEventListener('keydown', onKey)
   }, [open, onClose])
   if (!open) return null
-  const toneCls = tone === 'danger' ? 'bg-red-100 text-red-600' : tone === 'warning' ? 'bg-amber-100 text-amber-600' : 'bg-blue-100 text-blue-600'
+  const toneCls = tone === 'danger' ? 'bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-400' : tone === 'warning' ? 'bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400' : 'bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400'
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 p-0 backdrop-blur-sm sm:items-center sm:p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose?.() }}>
-      <div role="dialog" aria-modal="true" className={`max-h-[92vh] w-full overflow-y-auto rounded-t-2xl bg-white shadow-2xl sm:rounded-2xl ${wide ? 'sm:max-w-2xl' : 'sm:max-w-md'}`}>
-        <div className="flex items-start gap-3 border-b border-slate-100 p-5">
+      <div role="dialog" aria-modal="true" className={`max-h-[92vh] w-full overflow-y-auto rounded-t-2xl bg-white dark:bg-slate-900 shadow-2xl sm:rounded-2xl ${wide ? 'sm:max-w-2xl' : 'sm:max-w-md'}`}>
+        <div className="flex items-start gap-3 border-b border-slate-100 dark:border-slate-800 p-5">
           {icon && <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${toneCls}`}>{icon}</div>}
-          <h3 className="flex-1 pt-2 text-lg font-semibold text-slate-900">{title}</h3>
+          <h3 className="flex-1 pt-2 text-lg font-semibold text-slate-900 dark:text-slate-100">{title}</h3>
           {onClose && (
-            <button onClick={onClose} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600" aria-label="Tutup">
+            <button onClick={onClose} className="rounded-lg p-1.5 text-slate-400 dark:text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-slate-600 dark:hover:text-slate-300" aria-label="Tutup">
               <X size={18} />
             </button>
           )}
         </div>
-        <div className="p-5 text-sm text-slate-700">{children}</div>
-        {footer && <div className="flex flex-col-reverse gap-2 border-t border-slate-100 bg-slate-50 p-4 sm:flex-row sm:justify-end">{footer}</div>}
+        <div className="p-5 text-sm text-slate-700 dark:text-slate-300">{children}</div>
+        {footer && <div className="flex flex-col-reverse gap-2 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 p-4 sm:flex-row sm:justify-end">{footer}</div>}
       </div>
     </div>
   )
 }
 
+/* Tema: terang / gelap / ikut sistem (disimpan di LocalStorage) */
+const THEMES = [
+  { key: 'light', label: 'Terang', Icon: Sun },
+  { key: 'dark', label: 'Gelap', Icon: Moon },
+  { key: 'system', label: 'Ikuti sistem', Icon: Monitor },
+]
+const darkQuery = typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null
+
+function applyTheme(theme) {
+  const dark = theme === 'dark' || (theme === 'system' && !!darkQuery?.matches)
+  document.documentElement.classList.toggle('dark', dark)
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0f172a' : '#1e40af')
+}
+
+function useTheme() {
+  const [theme, setTheme] = useState(() => {
+    try { return localStorage.getItem(LS_KEYS.theme) || 'system' } catch { return 'system' }
+  })
+  useEffect(() => {
+    applyTheme(theme)
+    try { localStorage.setItem(LS_KEYS.theme, theme) } catch { /* abaikan */ }
+    if (theme !== 'system' || !darkQuery) return
+    const onChange = () => applyTheme('system')
+    darkQuery.addEventListener('change', onChange)
+    return () => darkQuery.removeEventListener('change', onChange)
+  }, [theme])
+  return [theme, setTheme]
+}
+
+function ThemeToggle({ className = '' }) {
+  const [theme, setTheme] = useTheme()
+  const i = Math.max(0, THEMES.findIndex((t) => t.key === theme))
+  const cur = THEMES[i]
+  const next = THEMES[(i + 1) % THEMES.length]
+  return (
+    <button
+      type="button"
+      onClick={() => setTheme(next.key)}
+      title={`Tema: ${cur.label} (klik untuk ${next.label.toLowerCase()})`}
+      aria-label={`Tema: ${cur.label}. Ganti ke ${next.label}`}
+      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/15 text-white ring-1 ring-white/25 transition hover:bg-white/25 ${className}`}
+    >
+      <cur.Icon size={18} />
+    </button>
+  )
+}
+
 const btn = {
-  primary: 'inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
-  secondary: 'inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:cursor-not-allowed disabled:opacity-50',
+  primary: 'inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 disabled:cursor-not-allowed disabled:opacity-50',
+  secondary: 'inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-4 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-300 shadow-sm hover:bg-slate-50 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:cursor-not-allowed disabled:opacity-50',
   danger: 'inline-flex items-center justify-center gap-2 rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-red-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 disabled:cursor-not-allowed disabled:opacity-50',
   success: 'inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 disabled:cursor-not-allowed disabled:opacity-50',
   warning: 'inline-flex items-center justify-center gap-2 rounded-lg bg-amber-400 px-4 py-2.5 text-sm font-semibold text-amber-950 shadow-sm hover:bg-amber-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 disabled:cursor-not-allowed disabled:opacity-50',
@@ -514,7 +562,7 @@ function HomePage({ bank, dbStatus, dbError, name, setName, history, pendingSess
   return (
     <div className="min-h-screen">
       {/* Header */}
-      <header className="bg-linear-to-r from-blue-800 via-blue-700 to-indigo-700 text-white">
+      <header className="bg-linear-to-r from-blue-800 dark:from-blue-950 via-blue-700 dark:via-blue-900 to-indigo-700 dark:to-indigo-950 text-white">
         <div className="mx-auto max-w-6xl px-4 py-5 sm:py-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex min-w-0 flex-1 items-center gap-3">
@@ -526,11 +574,12 @@ function HomePage({ bank, dbStatus, dbError, name, setName, history, pendingSess
                 <h1 className="text-lg font-bold leading-tight sm:text-2xl">Pengembang Teknologi Pembelajaran Ahli Pertama</h1>
               </div>
             </div>
-            <div className="flex min-w-0 items-center gap-2 self-stretch rounded-xl bg-white/10 px-3 py-2 ring-1 ring-white/20 sm:max-w-xs sm:shrink-0 sm:self-auto">
+            <div className="flex min-w-0 items-center gap-2 sm:shrink-0">
+            <div className="flex min-w-0 flex-1 items-center gap-2 self-stretch rounded-xl bg-white/10 px-3 py-2 ring-1 ring-white/20 sm:max-w-xs sm:shrink-0 sm:self-auto">
               <User size={18} className="shrink-0 text-blue-200" />
               {editingName ? (
                 <form onSubmit={(e) => { e.preventDefault(); setEditingName(false) }} className="flex min-w-0 flex-1 items-center gap-1">
-                  <input autoFocus value={name} onChange={(e) => setName(e.target.value)} onBlur={() => setEditingName(false)} maxLength={60} className="w-full min-w-0 rounded sm:w-48 bg-white/90 px-2 py-1 text-sm text-slate-900 outline-none" />
+                  <input autoFocus value={name} onChange={(e) => setName(e.target.value)} onBlur={() => setEditingName(false)} maxLength={60} className="w-full min-w-0 rounded sm:w-48 bg-white/90 dark:bg-slate-800 px-2 py-1 text-sm text-slate-900 dark:text-slate-100 outline-none" />
                   <button type="submit" className="rounded p-1 hover:bg-white/20" aria-label="Simpan nama"><Check size={16} /></button>
                 </form>
               ) : (
@@ -540,22 +589,24 @@ function HomePage({ bank, dbStatus, dbError, name, setName, history, pendingSess
                 </>
               )}
             </div>
+            <ThemeToggle className="h-10 w-10 rounded-xl" />
+            </div>
           </div>
         </div>
       </header>
 
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-6">
         {dbError && (
-          <div className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+          <div className="flex items-start gap-3 rounded-xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 p-4 text-sm text-red-800 dark:text-red-200">
             <TriangleAlert size={18} className="mt-0.5 shrink-0" />
             <div><p className="font-semibold">Gagal mengakses IndexedDB</p><p>{dbError}</p></div>
           </div>
         )}
 
         {pendingSession && (
-          <div className="flex flex-col gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 sm:flex-row sm:items-center">
-            <Clock size={22} className="shrink-0 text-amber-600" />
-            <div className="flex-1 text-sm text-amber-900">
+          <div className="flex flex-col gap-3 rounded-xl border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/40 p-4 sm:flex-row sm:items-center">
+            <Clock size={22} className="shrink-0 text-amber-600 dark:text-amber-400" />
+            <div className="flex-1 text-sm text-amber-900 dark:text-amber-200">
               <p className="font-semibold">Ada ujian yang belum selesai: {pendingSession.title}</p>
               <p>{Object.keys(pendingSession.answers).length} dari {pendingSession.questions.length} soal terjawab • sisa waktu {formatTime((pendingSession.endAt - Date.now()) / 1000)}</p>
             </div>
@@ -569,19 +620,19 @@ function HomePage({ bank, dbStatus, dbError, name, setName, history, pendingSess
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           {/* Kolom kiri: mode & topik */}
           <section className="min-w-0 space-y-6 lg:col-span-2">
-            <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 sm:p-5">
-              <h2 className="mb-4 flex items-center gap-2 font-semibold text-slate-900"><Target size={18} className="text-blue-600" /> Pilih Mode Ujian</h2>
+            <div className="rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-sm ring-1 ring-slate-200 dark:ring-slate-800 sm:p-5">
+              <h2 className="mb-4 flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100"><Target size={18} className="text-blue-600 dark:text-blue-400" /> Pilih Mode Ujian</h2>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {Object.values(MODES).map((m) => {
                   const active = mode === m.key
                   return (
-                    <button key={m.key} onClick={() => setMode(m.key)} className={`rounded-xl border-2 p-4 text-left transition ${active ? 'border-blue-600 bg-blue-50' : 'border-slate-200 hover:border-slate-300'}`}>
+                    <button key={m.key} onClick={() => setMode(m.key)} className={`rounded-xl border-2 p-4 text-left transition ${active ? 'border-blue-600 dark:border-blue-500 bg-blue-50 dark:bg-blue-950/50' : 'border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-500'}`}>
                       <div className="flex items-center justify-between">
-                        <span className="font-semibold text-slate-900">{m.label}</span>
-                        <span className={`flex h-5 w-5 items-center justify-center rounded-full border-2 ${active ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-300'}`}>{active && <Check size={12} strokeWidth={3} />}</span>
+                        <span className="font-semibold text-slate-900 dark:text-slate-100">{m.label}</span>
+                        <span className={`flex h-5 w-5 items-center justify-center rounded-full border-2 ${active ? 'border-blue-600 dark:border-blue-500 bg-blue-600 text-white' : 'border-slate-300 dark:border-slate-600'}`}>{active && <Check size={12} strokeWidth={3} />}</span>
                       </div>
-                      <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-600"><Timer size={14} /> {m.desc}</p>
-                      <p className="mt-2 text-xs text-slate-500">{m.key === 'full' ? 'Mensimulasikan durasi & jumlah soal SKB sesungguhnya.' : 'Latihan singkat terfokus pada topik yang dipilih.'}</p>
+                      <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-600 dark:text-slate-400"><Timer size={14} /> {m.desc}</p>
+                      <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{m.key === 'full' ? 'Mensimulasikan durasi & jumlah soal SKB sesungguhnya.' : 'Latihan singkat terfokus pada topik yang dipilih.'}</p>
                     </button>
                   )
                 })}
@@ -589,8 +640,8 @@ function HomePage({ bank, dbStatus, dbError, name, setName, history, pendingSess
 
               <div className="mt-6">
                 <div className="mb-3 flex items-center justify-between">
-                  <h3 className="text-sm font-semibold text-slate-900">Filter Topik ({selected.size} dipilih)</h3>
-                  <button onClick={() => setSelected(allSelected ? new Set() : new Set(allTopicNames))} className="text-xs font-semibold text-blue-600 hover:underline">
+                  <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Filter Topik ({selected.size} dipilih)</h3>
+                  <button onClick={() => setSelected(allSelected ? new Set() : new Set(allTopicNames))} className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
                     {allSelected ? 'Kosongkan' : 'Pilih semua'}
                   </button>
                 </div>
@@ -599,28 +650,28 @@ function HomePage({ bank, dbStatus, dbError, name, setName, history, pendingSess
                     const m = topicMeta(t)
                     const on = selected.has(t)
                     return (
-                      <label key={t} className={`flex cursor-pointer items-center gap-3 rounded-lg border p-3 transition ${on ? 'border-blue-200 bg-blue-50/50' : 'border-slate-200 hover:bg-slate-50'}`}>
-                        <input type="checkbox" checked={on} onChange={() => toggleTopic(t)} className="h-4 w-4 rounded border-slate-300 accent-blue-600" />
+                      <label key={t} className={`flex cursor-pointer items-center gap-3 rounded-lg border p-3 transition ${on ? 'border-blue-200 dark:border-blue-800 bg-blue-50/50 dark:bg-blue-950/30' : 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'}`}>
+                        <input type="checkbox" checked={on} onChange={() => toggleTopic(t)} className="h-4 w-4 rounded border-slate-300 dark:border-slate-600 accent-blue-600" />
                         <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${m.dot}`} />
                         <span className="min-w-0 flex-1">
-                          <span className="block text-sm font-medium text-slate-800">{m.id ? `${i + 1}. ` : ''}{t}</span>
-                          <span className="block truncate text-xs text-slate-500">{m.detail}</span>
+                          <span className="block text-sm font-medium text-slate-800 dark:text-slate-200">{m.id ? `${i + 1}. ` : ''}{t}</span>
+                          <span className="block truncate text-xs text-slate-500 dark:text-slate-400">{m.detail}</span>
                         </span>
-                        <span className="shrink-0 rounded-md bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">{counts[t] || 0}</span>
+                        <span className="shrink-0 rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-xs font-semibold text-slate-600 dark:text-slate-400">{counts[t] || 0}</span>
                       </label>
                     )
                   })}
                 </div>
               </div>
 
-              <div className="mt-6 flex flex-col gap-3 rounded-xl bg-slate-50 p-4 sm:flex-row sm:items-center">
-                <div className="flex-1 text-sm text-slate-600">
+              <div className="mt-6 flex flex-col gap-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4 sm:flex-row sm:items-center">
+                <div className="flex-1 text-sm text-slate-600 dark:text-slate-400">
                   {pool.length === 0 ? (
-                    <span className="text-red-600">Tidak ada soal pada topik yang dipilih.</span>
+                    <span className="text-red-600 dark:text-red-400">Tidak ada soal pada topik yang dipilih.</span>
                   ) : (
                     <>
-                      Akan dimainkan <b className="text-slate-900">{willUse} soal</b> acak selama <b className="text-slate-900">{willMinutes} menit</b>
-                      {willUse < cfg.count && <span className="block text-xs text-amber-700">Bank soal pada topik terpilih baru {pool.length} soal (target {cfg.count}). Import lebih banyak soal untuk simulasi penuh.</span>}
+                      Akan dimainkan <b className="text-slate-900 dark:text-slate-100">{willUse} soal</b> acak selama <b className="text-slate-900 dark:text-slate-100">{willMinutes} menit</b>
+                      {willUse < cfg.count && <span className="block text-xs text-amber-700 dark:text-amber-300">Bank soal pada topik terpilih baru {pool.length} soal (target {cfg.count}). Import lebih banyak soal untuk simulasi penuh.</span>}
                     </>
                   )}
                 </div>
@@ -631,21 +682,21 @@ function HomePage({ bank, dbStatus, dbError, name, setName, history, pendingSess
             </div>
 
             {/* Riwayat */}
-            <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 sm:p-5">
+            <div className="rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-sm ring-1 ring-slate-200 dark:ring-slate-800 sm:p-5">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                <h2 className="flex items-center gap-2 font-semibold text-slate-900"><History size={18} className="text-blue-600" /> Riwayat Latihan</h2>
+                <h2 className="flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100"><History size={18} className="text-blue-600 dark:text-blue-400" /> Riwayat Latihan</h2>
                 <div className="flex gap-3">
-                  {hasLastResult && <button onClick={onOpenLastResult} className="text-xs font-semibold text-blue-600 hover:underline">Lihat hasil terakhir</button>}
-                  {history.length > 0 && <button onClick={onClearHistory} className="text-xs font-semibold text-red-600 hover:underline">Hapus riwayat</button>}
+                  {hasLastResult && <button onClick={onOpenLastResult} className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">Lihat hasil terakhir</button>}
+                  {history.length > 0 && <button onClick={onClearHistory} className="text-xs font-semibold text-red-600 dark:text-red-400 hover:underline">Hapus riwayat</button>}
                 </div>
               </div>
               {history.length === 0 ? (
-                <p className="rounded-lg bg-slate-50 p-4 text-center text-sm text-slate-500">Belum ada riwayat. Mulai ujian pertamamu!</p>
+                <p className="rounded-lg bg-slate-50 dark:bg-slate-800/60 p-4 text-center text-sm text-slate-500 dark:text-slate-400">Belum ada riwayat. Mulai ujian pertamamu!</p>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="border-b border-slate-200 text-left text-xs uppercase tracking-wide text-slate-500">
+                      <tr className="border-b border-slate-200 dark:border-slate-700 text-left text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
                         <th className="py-2 pr-3 font-medium">Tanggal</th>
                         <th className="py-2 pr-3 font-medium">Mode</th>
                         <th className="hidden py-2 pr-3 text-center font-medium sm:table-cell">B/S/K</th>
@@ -657,12 +708,12 @@ function HomePage({ bank, dbStatus, dbError, name, setName, history, pendingSess
                       {history.slice(0, 20).map((h) => {
                         const pct = h.total ? Math.round((h.correct / h.total) * 100) : 0
                         return (
-                          <tr key={h.id} className="border-b border-slate-100 last:border-0">
-                            <td className="whitespace-nowrap py-2 pr-3 text-slate-600">{formatDate(h.date)}</td>
-                            <td className="py-2 pr-3 text-slate-800">{h.title}</td>
-                            <td className="hidden whitespace-nowrap py-2 pr-3 text-center text-slate-600 sm:table-cell"><span className="text-emerald-600">{h.correct}</span>/<span className="text-red-600">{h.wrong}</span>/<span className="text-slate-400">{h.blank}</span></td>
-                            <td className="whitespace-nowrap py-2 pr-3 text-right font-semibold text-slate-900">{h.score}<span className="font-normal text-slate-400">/{h.maxScore}</span></td>
-                            <td className={`py-2 text-right font-semibold ${pct >= 70 ? 'text-emerald-600' : pct >= 50 ? 'text-amber-600' : 'text-red-600'}`}>{pct}%</td>
+                          <tr key={h.id} className="border-b border-slate-100 dark:border-slate-800 last:border-0">
+                            <td className="whitespace-nowrap py-2 pr-3 text-slate-600 dark:text-slate-400">{formatDate(h.date)}</td>
+                            <td className="py-2 pr-3 text-slate-800 dark:text-slate-200">{h.title}</td>
+                            <td className="hidden whitespace-nowrap py-2 pr-3 text-center text-slate-600 dark:text-slate-400 sm:table-cell"><span className="text-emerald-600 dark:text-emerald-400">{h.correct}</span>/<span className="text-red-600 dark:text-red-400">{h.wrong}</span>/<span className="text-slate-400 dark:text-slate-500">{h.blank}</span></td>
+                            <td className="whitespace-nowrap py-2 pr-3 text-right font-semibold text-slate-900 dark:text-slate-100">{h.score}<span className="font-normal text-slate-400 dark:text-slate-500">/{h.maxScore}</span></td>
+                            <td className={`py-2 text-right font-semibold ${pct >= 70 ? 'text-emerald-600 dark:text-emerald-400' : pct >= 50 ? 'text-amber-600 dark:text-amber-400' : 'text-red-600 dark:text-red-400'}`}>{pct}%</td>
                           </tr>
                         )
                       })}
@@ -675,15 +726,15 @@ function HomePage({ bank, dbStatus, dbError, name, setName, history, pendingSess
 
           {/* Kolom kanan: bank soal */}
           <aside className="min-w-0 space-y-6">
-            <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 sm:p-5">
-              <h2 className="mb-3 flex items-center gap-2 font-semibold text-slate-900"><Database size={18} className="text-blue-600" /> Bank Soal (IndexedDB)</h2>
+            <div className="rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-sm ring-1 ring-slate-200 dark:ring-slate-800 sm:p-5">
+              <h2 className="mb-3 flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100"><Database size={18} className="text-blue-600 dark:text-blue-400" /> Bank Soal (IndexedDB)</h2>
               <div className="flex items-end gap-2">
                 {dbStatus === 'loading' ? (
-                  <LoaderCircle className="animate-spin text-blue-600" size={32} />
+                  <LoaderCircle className="animate-spin text-blue-600 dark:text-blue-400" size={32} />
                 ) : (
-                  <span className="text-4xl font-bold tabular-nums text-slate-900">{bank.length.toLocaleString('id-ID')}</span>
+                  <span className="text-4xl font-bold tabular-nums text-slate-900 dark:text-slate-100">{bank.length.toLocaleString('id-ID')}</span>
                 )}
-                <span className="pb-1 text-sm text-slate-500">soal tersimpan</span>
+                <span className="pb-1 text-sm text-slate-500 dark:text-slate-400">soal tersimpan</span>
               </div>
               <div className="mt-4 space-y-2.5">
                 {allTopicNames.map((t, i) => {
@@ -692,10 +743,10 @@ function HomePage({ bank, dbStatus, dbError, name, setName, history, pendingSess
                   return (
                     <div key={t}>
                       <div className="mb-1 flex justify-between gap-2 text-xs">
-                        <span className="truncate text-slate-600" title={t}>{m.id ? `${i + 1}. ` : ''}{t}</span>
-                        <span className="font-semibold tabular-nums text-slate-800">{c}</span>
+                        <span className="truncate text-slate-600 dark:text-slate-400" title={t}>{m.id ? `${i + 1}. ` : ''}{t}</span>
+                        <span className="font-semibold tabular-nums text-slate-800 dark:text-slate-200">{c}</span>
                       </div>
-                      <div className="h-1.5 overflow-hidden rounded-full bg-slate-100">
+                      <div className="h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
                         <div className={`h-full rounded-full ${m.bar} transition-all`} style={{ width: `${(c / maxCount) * 100}%` }} />
                       </div>
                     </div>
@@ -704,8 +755,8 @@ function HomePage({ bank, dbStatus, dbError, name, setName, history, pendingSess
               </div>
             </div>
 
-            <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 sm:p-5">
-              <h2 className="mb-4 flex items-center gap-2 font-semibold text-slate-900"><FileJson size={18} className="text-blue-600" /> Manajemen JSON</h2>
+            <div className="rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-sm ring-1 ring-slate-200 dark:ring-slate-800 sm:p-5">
+              <h2 className="mb-4 flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100"><FileJson size={18} className="text-blue-600 dark:text-blue-400" /> Manajemen JSON</h2>
               <input
                 ref={fileRef}
                 type="file"
@@ -720,9 +771,9 @@ function HomePage({ bank, dbStatus, dbError, name, setName, history, pendingSess
                 </button>
                 <button disabled={busy || !bank.length} onClick={onExport} className={btn.secondary}><Download size={16} /> Export Backup Soal (JSON)</button>
                 <button onClick={onTemplate} className={btn.secondary}><FileDown size={16} /> Download Template JSON</button>
-                <button disabled={busy || !!dbError} onClick={onReset} className={`${btn.secondary} border-red-200 text-red-600 hover:bg-red-50`}><RotateCcw size={16} /> Reset Bank Soal</button>
+                <button disabled={busy || !!dbError} onClick={onReset} className={`${btn.secondary} border-red-200 dark:border-red-900 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40`}><RotateCcw size={16} /> Reset Bank Soal</button>
               </div>
-              <p className="mt-4 flex gap-2 rounded-lg bg-blue-50 p-3 text-xs text-blue-900">
+              <p className="mt-4 flex gap-2 rounded-lg bg-blue-50 dark:bg-blue-950/50 p-3 text-xs text-blue-900 dark:text-blue-200">
                 <Info size={14} className="mt-0.5 shrink-0" />
                 <span>Import bersifat <b>menggabungkan</b>: soal lama tetap aman dan pertanyaan duplikat dilewati otomatis. Bisa memilih beberapa file sekaligus.</span>
               </p>
@@ -730,7 +781,7 @@ function HomePage({ bank, dbStatus, dbError, name, setName, history, pendingSess
           </aside>
         </div>
 
-        <footer className="pb-6 pt-2 text-center text-xs text-slate-400">
+        <footer className="pb-6 pt-2 text-center text-xs text-slate-400 dark:text-slate-500">
           Seluruh data tersimpan lokal di browser Anda (IndexedDB & LocalStorage). Tanpa server, tanpa akun.
         </footer>
       </main>
@@ -820,26 +871,26 @@ function ExamPage({ session, name, setName, onChange, onSubmit, saveState }) {
           const ans = !!session.answers[i]
           const dbt = session.doubts.includes(i)
           const cur = i === idx
-          const color = dbt ? 'bg-amber-400 text-amber-950 border-amber-500' : ans ? 'bg-emerald-500 text-white border-emerald-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+          const color = dbt ? 'bg-amber-400 text-amber-950 border-amber-500' : ans ? 'bg-emerald-500 text-white border-emerald-600' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700'
           return (
-            <button key={i} onClick={() => go(i)} className={`relative aspect-square rounded-md border text-xs font-semibold tabular-nums transition sm:text-sm ${color} ${cur ? 'ring-2 ring-blue-600 ring-offset-1' : ''}`} aria-label={`Soal ${i + 1}`}>
+            <button key={i} onClick={() => go(i)} className={`relative aspect-square rounded-md border text-xs font-semibold tabular-nums transition sm:text-sm ${color} ${cur ? 'ring-2 ring-blue-600 ring-offset-1 dark:ring-offset-slate-900' : ''}`} aria-label={`Soal ${i + 1}`}>
               {i + 1}
             </button>
           )
         })}
       </div>
-      <div className="mt-4 grid grid-cols-1 gap-1.5 text-xs text-slate-600">
+      <div className="mt-4 grid grid-cols-1 gap-1.5 text-xs text-slate-600 dark:text-slate-400">
         <span className="flex items-center gap-2"><span className="h-3.5 w-3.5 rounded border border-emerald-600 bg-emerald-500" /> Sudah dijawab ({answeredCount - session.doubts.filter((d) => session.answers[d]).length})</span>
         <span className="flex items-center gap-2"><span className="h-3.5 w-3.5 rounded border border-amber-500 bg-amber-400" /> Ragu-ragu ({doubtCount})</span>
-        <span className="flex items-center gap-2"><span className="h-3.5 w-3.5 rounded border border-slate-300 bg-white" /> Belum dijawab ({unanswered})</span>
+        <span className="flex items-center gap-2"><span className="h-3.5 w-3.5 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900" /> Belum dijawab ({unanswered})</span>
       </div>
     </div>
   )
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-100">
+    <div className="flex min-h-screen flex-col bg-slate-100 dark:bg-slate-800">
       {/* Header ujian */}
-      <header className="sticky top-0 z-30 bg-blue-800 text-white shadow-md">
+      <header className="sticky top-0 z-30 bg-blue-800 dark:bg-slate-900 text-white shadow-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-2 px-3 py-2.5 sm:px-4">
           <div className="flex min-w-0 flex-1 items-center gap-2.5">
             <BookOpen size={22} className="hidden shrink-0 text-blue-200 sm:block" />
@@ -855,6 +906,7 @@ function ExamPage({ session, name, setName, onChange, onSubmit, saveState }) {
             {saveState === 'error' ? <TriangleAlert size={14} className="text-amber-300" /> : <CloudCheck size={14} />}
             <span className="hidden sm:inline">{saveState === 'error' ? 'Gagal menyimpan' : 'Tersimpan otomatis'}</span>
           </div>
+          <ThemeToggle />
           <div className={`flex items-center gap-2 rounded-lg px-3 py-1.5 font-mono text-lg font-bold tabular-nums ${lowTime ? 'animate-pulse bg-red-600' : 'bg-white/15'}`} aria-live="polite">
             <Clock size={18} /> {formatTime(remaining)}
           </div>
@@ -863,32 +915,32 @@ function ExamPage({ session, name, setName, onChange, onSubmit, saveState }) {
 
       <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-4 p-3 sm:p-4 lg:flex-row">
         {/* Panel soal (70%) */}
-        <main className="flex min-w-0 flex-col rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 lg:w-[70%]">
-          <div className="flex flex-wrap items-center gap-2 border-b border-slate-100 px-4 py-3 sm:px-6">
+        <main className="flex min-w-0 flex-col rounded-2xl bg-white dark:bg-slate-900 shadow-sm ring-1 ring-slate-200 dark:ring-slate-800 lg:w-[70%]">
+          <div className="flex flex-wrap items-center gap-2 border-b border-slate-100 dark:border-slate-800 px-4 py-3 sm:px-6">
             <span className="rounded-lg bg-blue-600 px-3 py-1 text-sm font-bold text-white">Soal No. {idx + 1}</span>
-            <span className="text-sm text-slate-500">dari {total}</span>
+            <span className="text-sm text-slate-500 dark:text-slate-400">dari {total}</span>
             <TopicBadge topic={q.topic} className="ml-auto" />
           </div>
 
           <div className="flex-1 px-4 py-5 break-words sm:px-6">
-            <p className="whitespace-pre-line text-[15px] leading-relaxed text-slate-800 sm:text-base">{q.question}</p>
+            <p className="whitespace-pre-line text-[15px] leading-relaxed text-slate-800 dark:text-slate-200 sm:text-base">{q.question}</p>
             <div className="mt-6 space-y-2.5" role="radiogroup" aria-label="Pilihan jawaban">
               {LETTERS.map((L) => {
                 const on = selected === L
                 return (
-                  <label key={L} className={`flex cursor-pointer items-start gap-3 rounded-xl border-2 p-3 transition sm:p-3.5 ${on ? 'border-blue-600 bg-blue-50' : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50'}`}>
+                  <label key={L} className={`flex cursor-pointer items-start gap-3 rounded-xl border-2 p-3 transition sm:p-3.5 ${on ? 'border-blue-600 dark:border-blue-500 bg-blue-50 dark:bg-blue-950/50' : 'border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800'}`}>
                     <input type="radio" name={`q-${idx}`} checked={on} onChange={() => choose(L)} className="sr-only" />
-                    <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 text-sm font-bold ${on ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-300 text-slate-600'}`}>{L}</span>
-                    <span className="min-w-0 pt-0.5 text-[15px] leading-relaxed text-slate-700">{q.options[L]}</span>
+                    <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 text-sm font-bold ${on ? 'border-blue-600 dark:border-blue-500 bg-blue-600 text-white' : 'border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-400'}`}>{L}</span>
+                    <span className="min-w-0 pt-0.5 text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">{q.options[L]}</span>
                   </label>
                 )
               })}
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 bg-slate-50/60 px-4 py-3 sm:px-6">
+          <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 px-4 py-3 sm:px-6">
             <button onClick={() => go(idx - 1)} disabled={idx === 0} className={btn.secondary}><ChevronLeft size={16} /> <span className="hidden sm:inline">Sebelumnya</span></button>
-            <button onClick={toggleDoubt} className={isDoubt ? btn.warning : `${btn.secondary} border-amber-300 text-amber-700 hover:bg-amber-50`}>
+            <button onClick={toggleDoubt} className={isDoubt ? btn.warning : `${btn.secondary} border-amber-300 dark:border-amber-800 text-amber-700 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/40`}>
               <Flag size={16} /> {isDoubt ? 'Batal Ragu' : 'Ragu-ragu'}
             </button>
             <div className="flex w-full gap-2 sm:ml-auto sm:w-auto [&>button]:flex-1 sm:[&>button]:flex-none">
@@ -900,17 +952,17 @@ function ExamPage({ session, name, setName, onChange, onSubmit, saveState }) {
 
         {/* Panel navigasi (30%) */}
         <aside className="lg:w-[30%]">
-          <div className="sticky top-20 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
+          <div className="sticky top-20 rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-sm ring-1 ring-slate-200 dark:ring-slate-800">
             <button onClick={() => setNavOpen((v) => !v)} className="flex w-full items-center justify-between lg:pointer-events-none">
-              <h2 className="flex items-center gap-2 text-sm font-semibold text-slate-900"><LayoutGrid size={16} className="text-blue-600" /> Navigasi Soal</h2>
-              <span className="text-xs text-slate-500">{answeredCount}/{total} terjawab <span className="lg:hidden">{navOpen ? '▲' : '▼'}</span></span>
+              <h2 className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-slate-100"><LayoutGrid size={16} className="text-blue-600 dark:text-blue-400" /> Navigasi Soal</h2>
+              <span className="text-xs text-slate-500 dark:text-slate-400">{answeredCount}/{total} terjawab <span className="lg:hidden">{navOpen ? '▲' : '▼'}</span></span>
             </button>
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-100">
+            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
               <div className="h-full rounded-full bg-emerald-500 transition-all" style={{ width: `${(answeredCount / total) * 100}%` }} />
             </div>
             <div className={`mt-4 ${navOpen ? 'block' : 'hidden'} max-h-[50vh] overflow-y-auto pr-1 lg:block lg:max-h-[calc(100vh-18rem)]`}>{NavGrid}</div>
             <button onClick={() => setConfirmOpen(true)} className={`${btn.danger} mt-4 w-full`}><CircleCheck size={16} /> Selesai Ujian</button>
-            <p className="mt-3 hidden text-center text-[11px] text-slate-400 lg:block">Pintasan: tombol A–E untuk menjawab, ← → untuk berpindah soal</p>
+            <p className="mt-3 hidden text-center text-[11px] text-slate-400 dark:text-slate-500 lg:block">Pintasan: tombol A–E untuk menjawab, ← → untuk berpindah soal</p>
           </div>
         </aside>
       </div>
@@ -929,16 +981,16 @@ function ExamPage({ session, name, setName, onChange, onSubmit, saveState }) {
         }
       >
         <div className="grid grid-cols-3 gap-2 text-center">
-          <div className="rounded-lg bg-emerald-50 p-3"><p className="text-2xl font-bold text-emerald-600">{answeredCount}</p><p className="text-xs text-emerald-800">Dijawab</p></div>
-          <div className="rounded-lg bg-amber-50 p-3"><p className="text-2xl font-bold text-amber-600">{doubtCount}</p><p className="text-xs text-amber-800">Ragu-ragu</p></div>
-          <div className="rounded-lg bg-slate-100 p-3"><p className="text-2xl font-bold text-slate-600">{unanswered}</p><p className="text-xs text-slate-700">Belum dijawab</p></div>
+          <div className="rounded-lg bg-emerald-50 dark:bg-emerald-950/40 p-3"><p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">{answeredCount}</p><p className="text-xs text-emerald-800 dark:text-emerald-200">Dijawab</p></div>
+          <div className="rounded-lg bg-amber-50 dark:bg-amber-950/40 p-3"><p className="text-2xl font-bold text-amber-600 dark:text-amber-400">{doubtCount}</p><p className="text-xs text-amber-800 dark:text-amber-200">Ragu-ragu</p></div>
+          <div className="rounded-lg bg-slate-100 dark:bg-slate-800 p-3"><p className="text-2xl font-bold text-slate-600 dark:text-slate-400">{unanswered}</p><p className="text-xs text-slate-700 dark:text-slate-300">Belum dijawab</p></div>
         </div>
         {(unanswered > 0 || doubtCount > 0) && (
-          <p className="mt-4 rounded-lg bg-amber-50 p-3 text-amber-900">
+          <p className="mt-4 rounded-lg bg-amber-50 dark:bg-amber-950/40 p-3 text-amber-900 dark:text-amber-200">
             Perhatian: masih ada {unanswered > 0 && <b>{unanswered} soal belum dijawab</b>}{unanswered > 0 && doubtCount > 0 && ' dan '}{doubtCount > 0 && <b>{doubtCount} soal ditandai ragu-ragu</b>}. Soal kosong bernilai 0.
           </p>
         )}
-        <p className="mt-3 text-slate-600">Sisa waktu: <b>{formatTime(remaining)}</b>. Jawaban tidak dapat diubah setelah ujian diselesaikan.</p>
+        <p className="mt-3 text-slate-600 dark:text-slate-400">Sisa waktu: <b>{formatTime(remaining)}</b>. Jawaban tidak dapat diubah setelah ujian diselesaikan.</p>
       </Modal>
     </div>
   )
@@ -954,56 +1006,57 @@ function ResultPage({ result, onHome, onRetryWrong, onRetrySame }) {
   const wrongItems = result.items.filter((x) => !x.isCorrect)
   const shown = filter === 'wrong' ? wrongItems : filter === 'doubt' ? result.items.filter((x) => x.doubt) : result.items
   const weakest = [...result.topicStats].sort((a, b) => a.pct - b.pct)[0]
-  const grade = pct >= 80 ? { label: 'Sangat Baik', cls: 'text-emerald-600' } : pct >= 65 ? { label: 'Baik', cls: 'text-blue-600' } : pct >= 50 ? { label: 'Cukup', cls: 'text-amber-600' } : { label: 'Perlu Ditingkatkan', cls: 'text-red-600' }
+  const grade = pct >= 80 ? { label: 'Sangat Baik', cls: 'text-emerald-600 dark:text-emerald-400' } : pct >= 65 ? { label: 'Baik', cls: 'text-blue-600 dark:text-blue-400' } : pct >= 50 ? { label: 'Cukup', cls: 'text-amber-600 dark:text-amber-400' } : { label: 'Perlu Ditingkatkan', cls: 'text-red-600 dark:text-red-400' }
 
   return (
     <div className="min-h-screen">
-      <header className="bg-linear-to-r from-blue-800 via-blue-700 to-indigo-700 text-white">
+      <header className="bg-linear-to-r from-blue-800 dark:from-blue-950 via-blue-700 dark:via-blue-900 to-indigo-700 dark:to-indigo-950 text-white">
         <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-5">
           <Award size={28} className="shrink-0" />
           <div className="min-w-0 flex-1">
             <p className="text-xs uppercase tracking-wider text-blue-200">Hasil Ujian</p>
             <h1 className="text-base font-bold leading-tight sm:text-xl">{result.title}</h1>
           </div>
+          <ThemeToggle />
           <button onClick={onHome} className="inline-flex items-center gap-2 rounded-lg bg-white/15 px-3 py-2 text-sm font-semibold ring-1 ring-white/25 hover:bg-white/25" aria-label="Beranda"><House size={16} /> <span className="hidden sm:inline">Beranda</span></button>
         </div>
       </header>
 
       <main className="mx-auto max-w-5xl space-y-6 px-4 py-6">
         {result.timeUp && (
-          <div className="flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+          <div className="flex items-center gap-2 rounded-xl border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/40 p-3 text-sm text-amber-900 dark:text-amber-200">
             <Clock size={16} /> Waktu habis — ujian dikumpulkan otomatis.
           </div>
         )}
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          <div className="rounded-2xl bg-white p-6 text-center shadow-sm ring-1 ring-slate-200 md:col-span-1">
-            <p className="text-sm text-slate-500">{result.participant || DEFAULT_NAME}</p>
-            <p className="mt-3 text-5xl font-extrabold sm:text-6xl tabular-nums text-slate-900">{result.score}</p>
-            <p className="text-sm text-slate-500">dari skor maksimal {result.maxScore}</p>
-            {result.total !== 100 && <p className="mt-1 text-xs text-slate-400">Setara skala 500: <b>{Math.round((result.score / result.maxScore) * 500)}</b></p>}
+          <div className="rounded-2xl bg-white dark:bg-slate-900 p-6 text-center shadow-sm ring-1 ring-slate-200 dark:ring-slate-800 md:col-span-1">
+            <p className="text-sm text-slate-500 dark:text-slate-400">{result.participant || DEFAULT_NAME}</p>
+            <p className="mt-3 text-5xl font-extrabold sm:text-6xl tabular-nums text-slate-900 dark:text-slate-100">{result.score}</p>
+            <p className="text-sm text-slate-500 dark:text-slate-400">dari skor maksimal {result.maxScore}</p>
+            {result.total !== 100 && <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">Setara skala 500: <b>{Math.round((result.score / result.maxScore) * 500)}</b></p>}
             <p className={`mt-3 text-lg font-bold ${grade.cls}`}>{grade.label} • {pct}%</p>
           </div>
           <div className="grid grid-cols-2 gap-3 md:col-span-2">
-            <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200"><CircleCheck className="text-emerald-500" size={22} /><p className="mt-2 text-2xl font-bold sm:text-3xl text-slate-900">{result.correct}</p><p className="text-sm text-slate-500">Benar (+{POINTS_PER_CORRECT})</p></div>
-            <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200"><CircleX className="text-red-500" size={22} /><p className="mt-2 text-2xl font-bold sm:text-3xl text-slate-900">{result.wrong}</p><p className="text-sm text-slate-500">Salah (0)</p></div>
-            <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200"><Layers className="text-slate-400" size={22} /><p className="mt-2 text-2xl font-bold sm:text-3xl text-slate-900">{result.blank}</p><p className="text-sm text-slate-500">Tidak dijawab (0)</p></div>
-            <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200"><Timer className="text-blue-500" size={22} /><p className="mt-2 text-2xl font-bold sm:text-3xl tabular-nums text-slate-900">{formatTime(result.usedSec)}</p><p className="text-sm text-slate-500">dari {formatTime(result.durationSec)}</p></div>
+            <div className="rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-sm ring-1 ring-slate-200 dark:ring-slate-800"><CircleCheck className="text-emerald-500" size={22} /><p className="mt-2 text-2xl font-bold sm:text-3xl text-slate-900 dark:text-slate-100">{result.correct}</p><p className="text-sm text-slate-500 dark:text-slate-400">Benar (+{POINTS_PER_CORRECT})</p></div>
+            <div className="rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-sm ring-1 ring-slate-200 dark:ring-slate-800"><CircleX className="text-red-500" size={22} /><p className="mt-2 text-2xl font-bold sm:text-3xl text-slate-900 dark:text-slate-100">{result.wrong}</p><p className="text-sm text-slate-500 dark:text-slate-400">Salah (0)</p></div>
+            <div className="rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-sm ring-1 ring-slate-200 dark:ring-slate-800"><Layers className="text-slate-400 dark:text-slate-500" size={22} /><p className="mt-2 text-2xl font-bold sm:text-3xl text-slate-900 dark:text-slate-100">{result.blank}</p><p className="text-sm text-slate-500 dark:text-slate-400">Tidak dijawab (0)</p></div>
+            <div className="rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-sm ring-1 ring-slate-200 dark:ring-slate-800"><Timer className="text-blue-500" size={22} /><p className="mt-2 text-2xl font-bold sm:text-3xl tabular-nums text-slate-900 dark:text-slate-100">{formatTime(result.usedSec)}</p><p className="text-sm text-slate-500 dark:text-slate-400">dari {formatTime(result.durationSec)}</p></div>
           </div>
         </div>
 
-        <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 sm:p-5">
-          <h2 className="mb-4 flex items-center gap-2 font-semibold text-slate-900"><ChartColumn size={18} className="text-blue-600" /> Penguasaan per Topik</h2>
+        <div className="rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-sm ring-1 ring-slate-200 dark:ring-slate-800 sm:p-5">
+          <h2 className="mb-4 flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100"><ChartColumn size={18} className="text-blue-600 dark:text-blue-400" /> Penguasaan per Topik</h2>
           <div className="space-y-4">
             {result.topicStats.map((t) => {
               const m = topicMeta(t.topic)
               return (
                 <div key={t.topic}>
                   <div className="mb-1.5 flex items-center justify-between gap-3 text-sm">
-                    <span className="flex min-w-0 items-center gap-2 text-slate-700"><span className={`h-2.5 w-2.5 shrink-0 rounded-full ${m.dot}`} /><span className="truncate">{t.topic}</span></span>
-                    <span className="shrink-0 tabular-nums text-slate-500">{t.correct}/{t.total} • <b className={t.pct >= 70 ? 'text-emerald-600' : t.pct >= 50 ? 'text-amber-600' : 'text-red-600'}>{t.pct}%</b></span>
+                    <span className="flex min-w-0 items-center gap-2 text-slate-700 dark:text-slate-300"><span className={`h-2.5 w-2.5 shrink-0 rounded-full ${m.dot}`} /><span className="truncate">{t.topic}</span></span>
+                    <span className="shrink-0 tabular-nums text-slate-500 dark:text-slate-400">{t.correct}/{t.total} • <b className={t.pct >= 70 ? 'text-emerald-600 dark:text-emerald-400' : t.pct >= 50 ? 'text-amber-600 dark:text-amber-400' : 'text-red-600 dark:text-red-400'}>{t.pct}%</b></span>
                   </div>
-                  <div className="h-3 overflow-hidden rounded-full bg-slate-100">
+                  <div className="h-3 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
                     <div className={`h-full rounded-full ${m.bar} transition-all duration-700`} style={{ width: `${Math.max(t.pct, 2)}%` }} />
                   </div>
                 </div>
@@ -1011,7 +1064,7 @@ function ResultPage({ result, onHome, onRetryWrong, onRetrySame }) {
             })}
           </div>
           {weakest && result.topicStats.length > 1 && weakest.pct < 100 && (
-            <p className="mt-5 flex gap-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">
+            <p className="mt-5 flex gap-2 rounded-lg bg-red-50 dark:bg-red-950/40 p-3 text-sm text-red-800 dark:text-red-200">
               <Target size={16} className="mt-0.5 shrink-0" />
               <span>Materi paling lemah: <b>{weakest.topic}</b> ({weakest.pct}%). Fokuskan latihan berikutnya pada topik ini.</span>
             </p>
@@ -1024,53 +1077,53 @@ function ResultPage({ result, onHome, onRetryWrong, onRetrySame }) {
           <button onClick={onHome} className={`${btn.secondary} flex-1`}><House size={16} /> Kembali ke Beranda</button>
         </div>
 
-        <div className="rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
-          <div className="flex flex-col gap-3 border-b border-slate-100 p-4 sm:flex-row sm:p-5 sm:items-center sm:justify-between">
-            <h2 className="flex items-center gap-2 font-semibold text-slate-900"><ListChecks size={18} className="text-blue-600" /> Pembahasan Soal</h2>
-            <div className="grid grid-cols-3 rounded-lg bg-slate-100 p-1 text-xs sm:inline-flex sm:text-sm">
+        <div className="rounded-2xl bg-white dark:bg-slate-900 shadow-sm ring-1 ring-slate-200 dark:ring-slate-800">
+          <div className="flex flex-col gap-3 border-b border-slate-100 dark:border-slate-800 p-4 sm:flex-row sm:p-5 sm:items-center sm:justify-between">
+            <h2 className="flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100"><ListChecks size={18} className="text-blue-600 dark:text-blue-400" /> Pembahasan Soal</h2>
+            <div className="grid grid-cols-3 rounded-lg bg-slate-100 dark:bg-slate-800 p-1 text-xs sm:inline-flex sm:text-sm">
               {[
                 ['all', `Semua (${result.items.length})`],
                 ['wrong', `Salah (${wrongItems.length})`],
                 ['doubt', `Ragu (${result.items.filter((x) => x.doubt).length})`],
               ].map(([k, label]) => (
-                <button key={k} onClick={() => setFilter(k)} className={`rounded-md px-2 py-1.5 font-medium transition sm:px-3 ${filter === k ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>{label}</button>
+                <button key={k} onClick={() => setFilter(k)} className={`rounded-md px-2 py-1.5 font-medium transition sm:px-3 ${filter === k ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'}`}>{label}</button>
               ))}
             </div>
           </div>
-          <div className="divide-y divide-slate-100">
-            {shown.length === 0 && <p className="p-8 text-center text-sm text-slate-500">Tidak ada soal pada filter ini. 🎉</p>}
+          <div className="divide-y divide-slate-100 dark:divide-slate-800">
+            {shown.length === 0 && <p className="p-8 text-center text-sm text-slate-500 dark:text-slate-400">Tidak ada soal pada filter ini. 🎉</p>}
             {shown.map((it) => (
               <article key={it.no} className="break-words p-4 sm:p-5">
                 <div className="mb-3 flex flex-wrap items-center gap-2">
                   <span className="rounded-md bg-slate-800 px-2 py-0.5 text-xs font-bold text-white">No. {it.no}</span>
                   {it.isCorrect ? (
-                    <span className="inline-flex items-center gap-1 rounded-md bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-700"><CircleCheck size={12} /> Benar</span>
+                    <span className="inline-flex items-center gap-1 rounded-md bg-emerald-100 dark:bg-emerald-900/40 px-2 py-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300"><CircleCheck size={12} /> Benar</span>
                   ) : it.isBlank ? (
-                    <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">Tidak dijawab</span>
+                    <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-xs font-semibold text-slate-600 dark:text-slate-400">Tidak dijawab</span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 rounded-md bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-700"><CircleX size={12} /> Salah</span>
+                    <span className="inline-flex items-center gap-1 rounded-md bg-red-100 dark:bg-red-900/40 px-2 py-0.5 text-xs font-semibold text-red-700 dark:text-red-300"><CircleX size={12} /> Salah</span>
                   )}
-                  {it.doubt && <span className="inline-flex items-center gap-1 rounded-md bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-700"><Flag size={12} /> Ragu</span>}
+                  {it.doubt && <span className="inline-flex items-center gap-1 rounded-md bg-amber-100 dark:bg-amber-900/40 px-2 py-0.5 text-xs font-semibold text-amber-700 dark:text-amber-300"><Flag size={12} /> Ragu</span>}
                   <TopicBadge topic={it.topic} className="ml-auto" />
                 </div>
-                <p className="whitespace-pre-line leading-relaxed text-slate-800">{it.question}</p>
+                <p className="whitespace-pre-line leading-relaxed text-slate-800 dark:text-slate-200">{it.question}</p>
                 <ul className="mt-3 space-y-1.5">
                   {LETTERS.map((L) => {
                     const isKey = L === it.correctAnswer
                     const isUserWrong = L === it.userAnswer && !isKey
-                    const cls = isKey ? 'border-emerald-300 bg-emerald-50 text-emerald-900' : isUserWrong ? 'border-red-300 bg-red-50 text-red-900' : 'border-slate-200 text-slate-600'
+                    const cls = isKey ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200' : isUserWrong ? 'border-red-300 dark:border-red-800 bg-red-50 dark:bg-red-950/40 text-red-900 dark:text-red-200' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400'
                     return (
                       <li key={L} className={`flex items-start gap-2 rounded-lg border px-3 py-2 text-sm ${cls}`}>
                         <b className="w-4 shrink-0">{L}.</b>
                         <span className="min-w-0 flex-1">{it.options[L]}</span>
-                        {isKey && <span className="shrink-0 text-xs font-semibold text-emerald-700">Kunci{it.userAnswer === L ? ' • Jawaban Anda' : ''}</span>}
-                        {isUserWrong && <span className="shrink-0 text-xs font-semibold text-red-700">Jawaban Anda</span>}
+                        {isKey && <span className="shrink-0 text-xs font-semibold text-emerald-700 dark:text-emerald-300">Kunci{it.userAnswer === L ? ' • Jawaban Anda' : ''}</span>}
+                        {isUserWrong && <span className="shrink-0 text-xs font-semibold text-red-700 dark:text-red-300">Jawaban Anda</span>}
                       </li>
                     )
                   })}
                 </ul>
-                <div className="mt-3 rounded-lg border-l-4 border-blue-500 bg-blue-50 p-3 text-sm leading-relaxed text-slate-700">
-                  <p className="mb-1 font-semibold text-blue-900">Pembahasan</p>
+                <div className="mt-3 rounded-lg border-l-4 border-blue-500 bg-blue-50 dark:bg-blue-950/50 p-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                  <p className="mb-1 font-semibold text-blue-900 dark:text-blue-200">Pembahasan</p>
                   <p className="whitespace-pre-line">{it.explanation}</p>
                 </div>
               </article>
@@ -1358,28 +1411,28 @@ export default function App() {
         {importReport && (
           <div className="space-y-4">
             <div className="grid grid-cols-3 gap-2 text-center">
-              <div className="rounded-lg bg-emerald-50 p-3"><p className="text-2xl font-bold text-emerald-600">{importReport.added}</p><p className="text-xs text-emerald-800">Soal baru ditambahkan</p></div>
-              <div className="rounded-lg bg-amber-50 p-3"><p className="text-2xl font-bold text-amber-600">{importReport.duplicates}</p><p className="text-xs text-amber-800">Duplikat dilewati</p></div>
-              <div className="rounded-lg bg-red-50 p-3"><p className="text-2xl font-bold text-red-600">{importReport.invalid}</p><p className="text-xs text-red-800">Tidak valid</p></div>
+              <div className="rounded-lg bg-emerald-50 dark:bg-emerald-950/40 p-3"><p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">{importReport.added}</p><p className="text-xs text-emerald-800 dark:text-emerald-200">Soal baru ditambahkan</p></div>
+              <div className="rounded-lg bg-amber-50 dark:bg-amber-950/40 p-3"><p className="text-2xl font-bold text-amber-600 dark:text-amber-400">{importReport.duplicates}</p><p className="text-xs text-amber-800 dark:text-amber-200">Duplikat dilewati</p></div>
+              <div className="rounded-lg bg-red-50 dark:bg-red-950/40 p-3"><p className="text-2xl font-bold text-red-600 dark:text-red-400">{importReport.invalid}</p><p className="text-xs text-red-800 dark:text-red-200">Tidak valid</p></div>
             </div>
             <div className="space-y-1.5">
               {importReport.files.map((f) => (
-                <div key={f.name} className="flex items-start gap-2 rounded-lg border border-slate-200 p-2.5">
-                  <FileJson size={16} className={`mt-0.5 shrink-0 ${f.error ? 'text-red-500' : 'text-slate-400'}`} />
+                <div key={f.name} className="flex items-start gap-2 rounded-lg border border-slate-200 dark:border-slate-700 p-2.5">
+                  <FileJson size={16} className={`mt-0.5 shrink-0 ${f.error ? 'text-red-500' : 'text-slate-400 dark:text-slate-500'}`} />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-medium text-slate-800">{f.name}</p>
-                    {f.error ? <p className="text-xs text-red-600">{f.error}</p> : <p className="text-xs text-slate-500">+{f.added} baru • {f.duplicates} duplikat • {f.invalid} tidak valid</p>}
+                    <p className="truncate font-medium text-slate-800 dark:text-slate-200">{f.name}</p>
+                    {f.error ? <p className="text-xs text-red-600 dark:text-red-400">{f.error}</p> : <p className="text-xs text-slate-500 dark:text-slate-400">+{f.added} baru • {f.duplicates} duplikat • {f.invalid} tidak valid</p>}
                   </div>
                 </div>
               ))}
             </div>
             {importReport.errors.length > 0 && (
-              <details className="rounded-lg bg-red-50 p-3 text-xs text-red-800">
+              <details className="rounded-lg bg-red-50 dark:bg-red-950/40 p-3 text-xs text-red-800 dark:text-red-200">
                 <summary className="cursor-pointer font-semibold">Detail kesalahan validasi ({importReport.errors.length}{importReport.invalid > importReport.errors.length ? '+' : ''})</summary>
                 <ul className="mt-2 list-disc space-y-1 pl-4">{importReport.errors.map((e, i) => <li key={i}>{e}</li>)}</ul>
               </details>
             )}
-            <p className="text-slate-600">Total bank soal sekarang: <b>{bank.length.toLocaleString('id-ID')}</b> soal.</p>
+            <p className="text-slate-600 dark:text-slate-400">Total bank soal sekarang: <b>{bank.length.toLocaleString('id-ID')}</b> soal.</p>
           </div>
         )}
       </Modal>
@@ -1399,7 +1452,7 @@ export default function App() {
         }
       >
         <p>Seluruh <b>{bank.length.toLocaleString('id-ID')} soal</b> di IndexedDB akan dihapus dan diganti dengan soal bawaan (±2.000 soal latihan HOTS).</p>
-        <p className="mt-3 rounded-lg bg-amber-50 p-3 text-amber-900">Disarankan melakukan <b>Export Backup Soal</b> terlebih dahulu.</p>
+        <p className="mt-3 rounded-lg bg-amber-50 dark:bg-amber-950/40 p-3 text-amber-900 dark:text-amber-200">Disarankan melakukan <b>Export Backup Soal</b> terlebih dahulu.</p>
         <button className={`${btn.secondary} mt-3 w-full`} onClick={handleExport}><Download size={16} /> Export Backup Sekarang</button>
       </Modal>
       <Modal
@@ -1418,7 +1471,7 @@ export default function App() {
         }
       >
         <p>Tindakan ini tidak dapat dibatalkan. Ketik <b className="font-mono">RESET</b> untuk mengonfirmasi.</p>
-        <input autoFocus value={resetText} onChange={(e) => setResetText(e.target.value)} placeholder="RESET" className="mt-3 w-full rounded-lg border border-slate-300 px-3 py-2 font-mono outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200" />
+        <input autoFocus value={resetText} onChange={(e) => setResetText(e.target.value)} placeholder="RESET" className="mt-3 w-full rounded-lg border border-slate-300 dark:border-slate-600 px-3 py-2 font-mono outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200" />
       </Modal>
 
       <Toast toast={toast} onClose={() => setToast(null)} />

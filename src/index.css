@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+html.dark body { background-color: var(--color-slate-950); color: var(--color-slate-200); }
+
 html, body, #root { min-height: 100%; }
 body { overflow-x: clip; }
 body { -webkit-text-size-adjust: 100%; }
