@@ -271,7 +271,7 @@ function validateQuestion(raw, index) {
 }
 
 /** Versi bank soal bawaan. Naikkan bila isi bank berubah agar pengguna lama ikut menerima soal baru. */
-const SEED_VERSION = 2
+const SEED_VERSION = 3
 const LS_SEED_VERSION = 'catptp.seedVersion'
 
 /** Soal bawaan lengkap: 15 soal inti + bank latihan (dimuat lazy agar bundle awal tetap ringan). */
@@ -1398,7 +1398,7 @@ export default function App() {
           </>
         }
       >
-        <p>Seluruh <b>{bank.length.toLocaleString('id-ID')} soal</b> di IndexedDB akan dihapus dan diganti dengan soal bawaan (±1.000 soal latihan HOTS).</p>
+        <p>Seluruh <b>{bank.length.toLocaleString('id-ID')} soal</b> di IndexedDB akan dihapus dan diganti dengan soal bawaan (±2.000 soal latihan HOTS).</p>
         <p className="mt-3 rounded-lg bg-amber-50 p-3 text-amber-900">Disarankan melakukan <b>Export Backup Soal</b> terlebih dahulu.</p>
         <button className={`${btn.secondary} mt-3 w-full`} onClick={handleExport}><Download size={16} /> Export Backup Sekarang</button>
       </Modal>
