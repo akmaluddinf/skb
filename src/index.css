@@ -1,4 +1,6 @@
 @import "tailwindcss";
 
 html, body, #root { min-height: 100%; }
+body { overflow-x: clip; }
+body { -webkit-text-size-adjust: 100%; }
 body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }

@@ -416,8 +416,8 @@ function gradeSession(session, { timeUp = false } = {}) {
 function TopicBadge({ topic, className = '' }) {
   const m = topicMeta(topic)
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ${m.badge} ${className}`}>
-      <span className={`h-1.5 w-1.5 rounded-full ${m.dot}`} />
+    <span className={`inline-flex max-w-full items-center gap-1.5 rounded-full px-2.5 py-0.5 text-left text-xs font-medium ring-1 ring-inset ${m.badge} ${className}`}>
+      <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${m.dot}`} />
       {topic}
     </span>
   )
@@ -515,27 +515,27 @@ function HomePage({ bank, dbStatus, dbError, name, setName, history, pendingSess
     <div className="min-h-screen">
       {/* Header */}
       <header className="bg-linear-to-r from-blue-800 via-blue-700 to-indigo-700 text-white">
-        <div className="mx-auto max-w-6xl px-4 py-6 sm:py-8">
+        <div className="mx-auto max-w-6xl px-4 py-5 sm:py-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/25">
+            <div className="flex min-w-0 flex-1 items-center gap-3">
+              <div className="flex h-11 w-11 shrink-0 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/25">
                 <GraduationCap size={28} />
               </div>
               <div>
                 <p className="text-xs font-medium uppercase tracking-wider text-blue-200">Simulasi CAT • SKB CPNS</p>
-                <h1 className="text-xl font-bold leading-tight sm:text-2xl">Pengembang Teknologi Pembelajaran Ahli Pertama</h1>
+                <h1 className="text-lg font-bold leading-tight sm:text-2xl">Pengembang Teknologi Pembelajaran Ahli Pertama</h1>
               </div>
             </div>
-            <div className="flex items-center gap-2 rounded-xl bg-white/10 px-3 py-2 ring-1 ring-white/20">
-              <User size={18} className="text-blue-200" />
+            <div className="flex min-w-0 items-center gap-2 self-stretch rounded-xl bg-white/10 px-3 py-2 ring-1 ring-white/20 sm:max-w-xs sm:shrink-0 sm:self-auto">
+              <User size={18} className="shrink-0 text-blue-200" />
               {editingName ? (
-                <form onSubmit={(e) => { e.preventDefault(); setEditingName(false) }} className="flex items-center gap-1">
-                  <input autoFocus value={name} onChange={(e) => setName(e.target.value)} onBlur={() => setEditingName(false)} maxLength={60} className="w-48 rounded bg-white/90 px-2 py-1 text-sm text-slate-900 outline-none" />
+                <form onSubmit={(e) => { e.preventDefault(); setEditingName(false) }} className="flex min-w-0 flex-1 items-center gap-1">
+                  <input autoFocus value={name} onChange={(e) => setName(e.target.value)} onBlur={() => setEditingName(false)} maxLength={60} className="w-full min-w-0 rounded sm:w-48 bg-white/90 px-2 py-1 text-sm text-slate-900 outline-none" />
                   <button type="submit" className="rounded p-1 hover:bg-white/20" aria-label="Simpan nama"><Check size={16} /></button>
                 </form>
               ) : (
                 <>
-                  <span className="text-sm font-medium">{name || DEFAULT_NAME}</span>
+                  <span className="min-w-0 flex-1 truncate text-sm font-medium">{name || DEFAULT_NAME}</span>
                   <button onClick={() => setEditingName(true)} className="rounded p-1 text-blue-200 hover:bg-white/20 hover:text-white" aria-label="Ubah nama peserta"><Pencil size={14} /></button>
                 </>
               )}
@@ -566,12 +566,12 @@ function HomePage({ bank, dbStatus, dbError, name, setName, history, pendingSess
           </div>
         )}
 
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           {/* Kolom kiri: mode & topik */}
-          <section className="space-y-6 lg:col-span-2">
-            <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+          <section className="min-w-0 space-y-6 lg:col-span-2">
+            <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 sm:p-5">
               <h2 className="mb-4 flex items-center gap-2 font-semibold text-slate-900"><Target size={18} className="text-blue-600" /> Pilih Mode Ujian</h2>
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {Object.values(MODES).map((m) => {
                   const active = mode === m.key
                   return (
@@ -594,7 +594,7 @@ function HomePage({ bank, dbStatus, dbError, name, setName, history, pendingSess
                     {allSelected ? 'Kosongkan' : 'Pilih semua'}
                   </button>
                 </div>
-                <div className="grid gap-2">
+                <div className="grid grid-cols-1 gap-2">
                   {allTopicNames.map((t, i) => {
                     const m = topicMeta(t)
                     const on = selected.has(t)
@@ -631,8 +631,8 @@ function HomePage({ bank, dbStatus, dbError, name, setName, history, pendingSess
             </div>
 
             {/* Riwayat */}
-            <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
-              <div className="mb-4 flex items-center justify-between">
+            <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 sm:p-5">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <h2 className="flex items-center gap-2 font-semibold text-slate-900"><History size={18} className="text-blue-600" /> Riwayat Latihan</h2>
                 <div className="flex gap-3">
                   {hasLastResult && <button onClick={onOpenLastResult} className="text-xs font-semibold text-blue-600 hover:underline">Lihat hasil terakhir</button>}
@@ -648,7 +648,7 @@ function HomePage({ bank, dbStatus, dbError, name, setName, history, pendingSess
                       <tr className="border-b border-slate-200 text-left text-xs uppercase tracking-wide text-slate-500">
                         <th className="py-2 pr-3 font-medium">Tanggal</th>
                         <th className="py-2 pr-3 font-medium">Mode</th>
-                        <th className="py-2 pr-3 text-center font-medium">B/S/K</th>
+                        <th className="hidden py-2 pr-3 text-center font-medium sm:table-cell">B/S/K</th>
                         <th className="py-2 pr-3 text-right font-medium">Skor</th>
                         <th className="py-2 text-right font-medium">%</th>
                       </tr>
@@ -660,7 +660,7 @@ function HomePage({ bank, dbStatus, dbError, name, setName, history, pendingSess
                           <tr key={h.id} className="border-b border-slate-100 last:border-0">
                             <td className="whitespace-nowrap py-2 pr-3 text-slate-600">{formatDate(h.date)}</td>
                             <td className="py-2 pr-3 text-slate-800">{h.title}</td>
-                            <td className="whitespace-nowrap py-2 pr-3 text-center text-slate-600"><span className="text-emerald-600">{h.correct}</span>/<span className="text-red-600">{h.wrong}</span>/<span className="text-slate-400">{h.blank}</span></td>
+                            <td className="hidden whitespace-nowrap py-2 pr-3 text-center text-slate-600 sm:table-cell"><span className="text-emerald-600">{h.correct}</span>/<span className="text-red-600">{h.wrong}</span>/<span className="text-slate-400">{h.blank}</span></td>
                             <td className="whitespace-nowrap py-2 pr-3 text-right font-semibold text-slate-900">{h.score}<span className="font-normal text-slate-400">/{h.maxScore}</span></td>
                             <td className={`py-2 text-right font-semibold ${pct >= 70 ? 'text-emerald-600' : pct >= 50 ? 'text-amber-600' : 'text-red-600'}`}>{pct}%</td>
                           </tr>
@@ -674,8 +674,8 @@ function HomePage({ bank, dbStatus, dbError, name, setName, history, pendingSess
           </section>
 
           {/* Kolom kanan: bank soal */}
-          <aside className="space-y-6">
-            <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+          <aside className="min-w-0 space-y-6">
+            <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 sm:p-5">
               <h2 className="mb-3 flex items-center gap-2 font-semibold text-slate-900"><Database size={18} className="text-blue-600" /> Bank Soal (IndexedDB)</h2>
               <div className="flex items-end gap-2">
                 {dbStatus === 'loading' ? (
@@ -704,7 +704,7 @@ function HomePage({ bank, dbStatus, dbError, name, setName, history, pendingSess
               </div>
             </div>
 
-            <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+            <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 sm:p-5">
               <h2 className="mb-4 flex items-center gap-2 font-semibold text-slate-900"><FileJson size={18} className="text-blue-600" /> Manajemen JSON</h2>
               <input
                 ref={fileRef}
@@ -714,7 +714,7 @@ function HomePage({ bank, dbStatus, dbError, name, setName, history, pendingSess
                 className="hidden"
                 onChange={(e) => { const files = [...(e.target.files || [])]; e.target.value = ''; if (files.length) onImport(files) }}
               />
-              <div className="grid gap-2">
+              <div className="grid grid-cols-1 gap-2">
                 <button disabled={busy || !!dbError} onClick={() => fileRef.current?.click()} className={btn.primary}>
                   {busy ? <LoaderCircle size={16} className="animate-spin" /> : <Upload size={16} />} Import Bank Soal (JSON)
                 </button>
@@ -847,7 +847,7 @@ function ExamPage({ session, name, setName, onChange, onSubmit, saveState }) {
               <p className="truncate text-sm font-semibold sm:text-base">{session.title}</p>
               <div className="flex items-center gap-1.5 text-xs text-blue-200">
                 <User size={12} />
-                <input value={name} onChange={(e) => setName(e.target.value)} maxLength={60} className="w-40 truncate rounded bg-transparent px-1 py-0.5 text-blue-100 outline-none hover:bg-white/10 focus:bg-white/15 sm:w-56" aria-label="Nama peserta" />
+                <input value={name} onChange={(e) => setName(e.target.value)} maxLength={60} className="w-32 min-w-0 truncate rounded bg-transparent px-1 py-0.5 text-blue-100 outline-none hover:bg-white/10 focus:bg-white/15 sm:w-56" aria-label="Nama peserta" />
               </div>
             </div>
           </div>
@@ -870,7 +870,7 @@ function ExamPage({ session, name, setName, onChange, onSubmit, saveState }) {
             <TopicBadge topic={q.topic} className="ml-auto" />
           </div>
 
-          <div className="flex-1 px-4 py-5 sm:px-6">
+          <div className="flex-1 px-4 py-5 break-words sm:px-6">
             <p className="whitespace-pre-line text-[15px] leading-relaxed text-slate-800 sm:text-base">{q.question}</p>
             <div className="mt-6 space-y-2.5" role="radiogroup" aria-label="Pilihan jawaban">
               {LETTERS.map((L) => {
@@ -879,7 +879,7 @@ function ExamPage({ session, name, setName, onChange, onSubmit, saveState }) {
                   <label key={L} className={`flex cursor-pointer items-start gap-3 rounded-xl border-2 p-3 transition sm:p-3.5 ${on ? 'border-blue-600 bg-blue-50' : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50'}`}>
                     <input type="radio" name={`q-${idx}`} checked={on} onChange={() => choose(L)} className="sr-only" />
                     <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 text-sm font-bold ${on ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-300 text-slate-600'}`}>{L}</span>
-                    <span className="pt-0.5 text-[15px] leading-relaxed text-slate-700">{q.options[L]}</span>
+                    <span className="min-w-0 pt-0.5 text-[15px] leading-relaxed text-slate-700">{q.options[L]}</span>
                   </label>
                 )
               })}
@@ -960,12 +960,12 @@ function ResultPage({ result, onHome, onRetryWrong, onRetrySame }) {
     <div className="min-h-screen">
       <header className="bg-linear-to-r from-blue-800 via-blue-700 to-indigo-700 text-white">
         <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-5">
-          <Award size={28} />
-          <div className="flex-1">
+          <Award size={28} className="shrink-0" />
+          <div className="min-w-0 flex-1">
             <p className="text-xs uppercase tracking-wider text-blue-200">Hasil Ujian</p>
-            <h1 className="text-lg font-bold sm:text-xl">{result.title}</h1>
+            <h1 className="text-base font-bold leading-tight sm:text-xl">{result.title}</h1>
           </div>
-          <button onClick={onHome} className="inline-flex items-center gap-2 rounded-lg bg-white/15 px-3 py-2 text-sm font-semibold ring-1 ring-white/25 hover:bg-white/25"><House size={16} /> <span className="hidden sm:inline">Beranda</span></button>
+          <button onClick={onHome} className="inline-flex items-center gap-2 rounded-lg bg-white/15 px-3 py-2 text-sm font-semibold ring-1 ring-white/25 hover:bg-white/25" aria-label="Beranda"><House size={16} /> <span className="hidden sm:inline">Beranda</span></button>
         </div>
       </header>
 
@@ -976,23 +976,23 @@ function ResultPage({ result, onHome, onRetryWrong, onRetrySame }) {
           </div>
         )}
 
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <div className="rounded-2xl bg-white p-6 text-center shadow-sm ring-1 ring-slate-200 md:col-span-1">
             <p className="text-sm text-slate-500">{result.participant || DEFAULT_NAME}</p>
-            <p className="mt-3 text-6xl font-extrabold tabular-nums text-slate-900">{result.score}</p>
+            <p className="mt-3 text-5xl font-extrabold sm:text-6xl tabular-nums text-slate-900">{result.score}</p>
             <p className="text-sm text-slate-500">dari skor maksimal {result.maxScore}</p>
             {result.total !== 100 && <p className="mt-1 text-xs text-slate-400">Setara skala 500: <b>{Math.round((result.score / result.maxScore) * 500)}</b></p>}
             <p className={`mt-3 text-lg font-bold ${grade.cls}`}>{grade.label} • {pct}%</p>
           </div>
           <div className="grid grid-cols-2 gap-3 md:col-span-2">
-            <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200"><CircleCheck className="text-emerald-500" size={22} /><p className="mt-2 text-3xl font-bold text-slate-900">{result.correct}</p><p className="text-sm text-slate-500">Benar (+{POINTS_PER_CORRECT})</p></div>
-            <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200"><CircleX className="text-red-500" size={22} /><p className="mt-2 text-3xl font-bold text-slate-900">{result.wrong}</p><p className="text-sm text-slate-500">Salah (0)</p></div>
-            <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200"><Layers className="text-slate-400" size={22} /><p className="mt-2 text-3xl font-bold text-slate-900">{result.blank}</p><p className="text-sm text-slate-500">Tidak dijawab (0)</p></div>
-            <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200"><Timer className="text-blue-500" size={22} /><p className="mt-2 text-3xl font-bold tabular-nums text-slate-900">{formatTime(result.usedSec)}</p><p className="text-sm text-slate-500">dari {formatTime(result.durationSec)}</p></div>
+            <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200"><CircleCheck className="text-emerald-500" size={22} /><p className="mt-2 text-2xl font-bold sm:text-3xl text-slate-900">{result.correct}</p><p className="text-sm text-slate-500">Benar (+{POINTS_PER_CORRECT})</p></div>
+            <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200"><CircleX className="text-red-500" size={22} /><p className="mt-2 text-2xl font-bold sm:text-3xl text-slate-900">{result.wrong}</p><p className="text-sm text-slate-500">Salah (0)</p></div>
+            <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200"><Layers className="text-slate-400" size={22} /><p className="mt-2 text-2xl font-bold sm:text-3xl text-slate-900">{result.blank}</p><p className="text-sm text-slate-500">Tidak dijawab (0)</p></div>
+            <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200"><Timer className="text-blue-500" size={22} /><p className="mt-2 text-2xl font-bold sm:text-3xl tabular-nums text-slate-900">{formatTime(result.usedSec)}</p><p className="text-sm text-slate-500">dari {formatTime(result.durationSec)}</p></div>
           </div>
         </div>
 
-        <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+        <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 sm:p-5">
           <h2 className="mb-4 flex items-center gap-2 font-semibold text-slate-900"><ChartColumn size={18} className="text-blue-600" /> Penguasaan per Topik</h2>
           <div className="space-y-4">
             {result.topicStats.map((t) => {
@@ -1025,22 +1025,22 @@ function ResultPage({ result, onHome, onRetryWrong, onRetrySame }) {
         </div>
 
         <div className="rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
-          <div className="flex flex-col gap-3 border-b border-slate-100 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 border-b border-slate-100 p-4 sm:flex-row sm:p-5 sm:items-center sm:justify-between">
             <h2 className="flex items-center gap-2 font-semibold text-slate-900"><ListChecks size={18} className="text-blue-600" /> Pembahasan Soal</h2>
-            <div className="inline-flex rounded-lg bg-slate-100 p-1 text-sm">
+            <div className="grid grid-cols-3 rounded-lg bg-slate-100 p-1 text-xs sm:inline-flex sm:text-sm">
               {[
-                ['all', `Semua Soal (${result.items.length})`],
-                ['wrong', `Hanya yang Salah (${wrongItems.length})`],
+                ['all', `Semua (${result.items.length})`],
+                ['wrong', `Salah (${wrongItems.length})`],
                 ['doubt', `Ragu (${result.items.filter((x) => x.doubt).length})`],
               ].map(([k, label]) => (
-                <button key={k} onClick={() => setFilter(k)} className={`rounded-md px-3 py-1.5 font-medium transition ${filter === k ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>{label}</button>
+                <button key={k} onClick={() => setFilter(k)} className={`rounded-md px-2 py-1.5 font-medium transition sm:px-3 ${filter === k ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>{label}</button>
               ))}
             </div>
           </div>
           <div className="divide-y divide-slate-100">
             {shown.length === 0 && <p className="p-8 text-center text-sm text-slate-500">Tidak ada soal pada filter ini. 🎉</p>}
             {shown.map((it) => (
-              <article key={it.no} className="p-5">
+              <article key={it.no} className="break-words p-4 sm:p-5">
                 <div className="mb-3 flex flex-wrap items-center gap-2">
                   <span className="rounded-md bg-slate-800 px-2 py-0.5 text-xs font-bold text-white">No. {it.no}</span>
                   {it.isCorrect ? (
@@ -1062,7 +1062,7 @@ function ResultPage({ result, onHome, onRetryWrong, onRetrySame }) {
                     return (
                       <li key={L} className={`flex items-start gap-2 rounded-lg border px-3 py-2 text-sm ${cls}`}>
                         <b className="w-4 shrink-0">{L}.</b>
-                        <span className="flex-1">{it.options[L]}</span>
+                        <span className="min-w-0 flex-1">{it.options[L]}</span>
                         {isKey && <span className="shrink-0 text-xs font-semibold text-emerald-700">Kunci{it.userAnswer === L ? ' • Jawaban Anda' : ''}</span>}
                         {isUserWrong && <span className="shrink-0 text-xs font-semibold text-red-700">Jawaban Anda</span>}
                       </li>
