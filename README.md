@@ -6,7 +6,7 @@ Frontend React (GitHub Pages) dengan backend **Supabase** (Auth + Postgres + Row
 **Demo:** https://akmaluddinf.github.io/skb/
 
 ## Fitur
-- **Wajib login** (email + kata sandi): daftar, masuk, lupa kata sandi, dan ganti kata sandi sendiri.
+- **Wajib login** (email + kata sandi): daftar, masuk, dan ganti kata sandi sendiri.
   Admin dapat menonaktifkan akun dan **mereset kata sandi** peserta (tanpa perlu email/SMTP).
 - Mode **Simulasi Penuh** (100 soal / 90 menit) dan **Latihan Per Topik** (20 soal / 20 menit), soal diacak di server.
 - Ruang ujian bergaya CAT BKN: timer, navigasi nomor soal, ragu-ragu, progres tersimpan otomatis di perangkat.
@@ -22,7 +22,7 @@ Frontend React (GitHub Pages) dengan backend **Supabase** (Auth + Postgres + Row
    - Redirect URLs: `https://akmaluddinf.github.io/skb/**` dan `http://localhost:5173/skb/**`
 3. **Authentication → Sign In / Providers → Email**: matikan *Confirm email* **atau** pasang SMTP sendiri
    (SMTP bawaan Supabase hanya mengirim email ke anggota tim project, sehingga peserta umum tidak menerima email konfirmasi/reset).
-   Tanpa SMTP, peserta yang lupa kata sandi dapat meminta admin meresetnya di **Panel Admin → Peserta → Reset sandi**.
+   Peserta yang lupa kata sandi meminta admin meresetnya di **Panel Admin → Peserta → Reset sandi**.
 4. Daftar akun di aplikasi, lalu jadikan admin lewat SQL Editor:
    ```sql
    update public.profiles set role = 'admin' where email = 'email-anda@contoh.com';

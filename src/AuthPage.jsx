@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CircleCheck, GraduationCap, KeyRound, LoaderCircle, LogIn, Mail, TriangleAlert, UserPlus } from 'lucide-react'
+import { CircleCheck, GraduationCap, KeyRound, LoaderCircle, LogIn, TriangleAlert, UserPlus } from 'lucide-react'
 import { supabase, redirectUrl, errMsg } from './lib/supabase.js'
 import { Label, Modal, PasswordInput, ThemeToggle, btn, inputCls } from './shared.jsx'
 
@@ -55,10 +55,6 @@ export default function AuthPage({ initialNotice, recovery = false, onRecovered 
           setPassword('')
           setPassword2('')
         }
-      } else if (tab === 'forgot') {
-        const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: redirectUrl() })
-        if (error) throw error
-        setNotice({ tone: 'success', text: `Jika ${email.trim()} terdaftar, tautan untuk mengatur ulang kata sandi sudah dikirim ke email tersebut.` })
       } else if (tab === 'recovery') {
         const { error } = await supabase.auth.updateUser({ password })
         if (error) throw error
@@ -74,7 +70,6 @@ export default function AuthPage({ initialNotice, recovery = false, onRecovered 
   const titles = {
     login: ['Masuk', 'Masuk untuk mulai latihan soal SKB.'],
     register: ['Daftar Akun', 'Buat akun gratis untuk menyimpan riwayat latihan Anda.'],
-    forgot: ['Lupa Kata Sandi', 'Masukkan email akun Anda. Kami akan mengirim tautan untuk mengatur ulang kata sandi.'],
     recovery: ['Atur Kata Sandi Baru', 'Masukkan kata sandi baru untuk akun Anda.'],
   }
 
@@ -123,15 +118,10 @@ export default function AuthPage({ initialNotice, recovery = false, onRecovered 
               </div>
             )}
 
-            {(tab === 'login' || tab === 'register' || tab === 'recovery') && (
-              <div>
-                <div className="flex items-center justify-between">
-                  <Label htmlFor="password">{tab === 'recovery' ? 'Kata sandi baru' : 'Kata sandi'}</Label>
-                  {tab === 'login' && <button type="button" onClick={() => go('forgot')} className="mb-1.5 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">Lupa kata sandi?</button>}
-                </div>
-                <PasswordInput id="password" value={password} onChange={setPassword} autoComplete={tab === 'login' ? 'current-password' : 'new-password'} placeholder={tab === 'login' ? 'Kata sandi' : 'Minimal 6 karakter'} />
-              </div>
-            )}
+            <div>
+              <Label htmlFor="password">{tab === 'recovery' ? 'Kata sandi baru' : 'Kata sandi'}</Label>
+              <PasswordInput id="password" value={password} onChange={setPassword} autoComplete={tab === 'login' ? 'current-password' : 'new-password'} placeholder={tab === 'login' ? 'Kata sandi' : 'Minimal 6 karakter'} />
+            </div>
 
             {(tab === 'register' || tab === 'recovery') && (
               <div>
@@ -141,13 +131,9 @@ export default function AuthPage({ initialNotice, recovery = false, onRecovered 
             )}
 
             <button type="submit" disabled={busy} className={`${btn.primary} w-full py-3`}>
-              {busy ? <LoaderCircle size={18} className="animate-spin" /> : tab === 'login' ? <LogIn size={18} /> : tab === 'register' ? <UserPlus size={18} /> : tab === 'forgot' ? <Mail size={18} /> : <KeyRound size={18} />}
-              {tab === 'login' ? 'Masuk' : tab === 'register' ? 'Daftar' : tab === 'forgot' ? 'Kirim Tautan Reset' : 'Simpan Kata Sandi'}
+              {busy ? <LoaderCircle size={18} className="animate-spin" /> : tab === 'login' ? <LogIn size={18} /> : tab === 'register' ? <UserPlus size={18} /> : <KeyRound size={18} />}
+              {tab === 'login' ? 'Masuk' : tab === 'register' ? 'Daftar' : 'Simpan Kata Sandi'}
             </button>
-
-            {tab === 'forgot' && (
-              <button type="button" onClick={() => go('login')} className="w-full text-center text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline">Kembali ke halaman masuk</button>
-            )}
           </form>
         </div>
         <p className="mt-6 text-center text-xs text-slate-400 dark:text-slate-500">Soal latihan disusun untuk persiapan SKB, bukan soal resmi ujian.</p>
