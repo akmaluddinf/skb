@@ -397,6 +397,26 @@ begin
 end
 $$;
 
+-- Reset kata sandi pengguna lain oleh admin (pengganti "lupa kata sandi" via email).
+-- Semua sesi login pengguna tersebut ikut dicabut, sehingga ia harus masuk dengan kata sandi baru.
+create or replace function public.admin_set_password(p_user uuid, p_password text)
+returns void language plpgsql volatile security definer set search_path = public as $$
+begin
+  if not public.is_admin() then raise exception 'Khusus admin' using errcode = '42501'; end if;
+  if p_user = auth.uid() then raise exception 'Untuk akun sendiri, gunakan menu Ganti Kata Sandi'; end if;
+  if p_password is null or length(p_password) < 6 then raise exception 'Kata sandi minimal 6 karakter'; end if;
+  if length(p_password) > 72 then raise exception 'Kata sandi maksimal 72 karakter'; end if;
+  update auth.users
+     set encrypted_password = extensions.crypt(p_password, extensions.gen_salt('bf')), updated_at = now()
+   where id = p_user;
+  if not found then raise exception 'Pengguna tidak ditemukan'; end if;
+  begin
+    delete from auth.sessions where user_id = p_user;
+  exception when undefined_table or insufficient_privilege then null;
+  end;
+end
+$$;
+
 -- Ringkasan per pengguna.
 create or replace function public.admin_users()
 returns table (id uuid, email text, full_name text, role text, is_active boolean, created_at timestamptz,
@@ -500,6 +520,7 @@ grant execute on function public.get_attempt_review(uuid) to authenticated;
 grant execute on function public.admin_import_questions(jsonb) to authenticated;
 grant execute on function public.admin_save_question(bigint, text, text, jsonb, text, text, text, boolean) to authenticated;
 grant execute on function public.admin_set_user(uuid, text, boolean) to authenticated;
+grant execute on function public.admin_set_password(uuid, text) to authenticated;
 grant execute on function public.admin_users() to authenticated;
 grant execute on function public.admin_stats() to authenticated;
 

@@ -1,21 +1,7 @@
 import { useState } from 'react'
-import { CircleCheck, Eye, EyeOff, GraduationCap, KeyRound, LoaderCircle, LogIn, Mail, TriangleAlert, UserPlus } from 'lucide-react'
+import { CircleCheck, GraduationCap, KeyRound, LoaderCircle, LogIn, Mail, TriangleAlert, UserPlus } from 'lucide-react'
 import { supabase, redirectUrl, errMsg } from './lib/supabase.js'
-import { ThemeToggle, btn, inputCls } from './shared.jsx'
-
-function PasswordInput({ value, onChange, placeholder = 'Kata sandi', autoComplete = 'current-password', id }) {
-  const [show, setShow] = useState(false)
-  return (
-    <div className="relative">
-      <input id={id} type={show ? 'text' : 'password'} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} autoComplete={autoComplete} required minLength={6} className={`${inputCls} pr-10`} />
-      <button type="button" onClick={() => setShow((v) => !v)} className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" aria-label={show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}>
-        {show ? <EyeOff size={16} /> : <Eye size={16} />}
-      </button>
-    </div>
-  )
-}
-
-const Label = ({ htmlFor, children }) => <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">{children}</label>
+import { Label, Modal, PasswordInput, ThemeToggle, btn, inputCls } from './shared.jsx'
 
 function Notice({ tone = 'info', children }) {
   const cls = tone === 'error'
@@ -167,5 +153,74 @@ export default function AuthPage({ initialNotice, recovery = false, onRecovered 
         <p className="mt-6 text-center text-xs text-slate-400 dark:text-slate-500">Soal latihan disusun untuk persiapan SKB, bukan soal resmi ujian.</p>
       </main>
     </div>
+  )
+}
+
+/** Ganti kata sandi akun sendiri (kata sandi lama diverifikasi dulu). */
+export function ChangePasswordModal({ open, onClose, email, onDone }) {
+  const [current, setCurrent] = useState('')
+  const [next, setNext] = useState('')
+  const [next2, setNext2] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+
+  const close = () => {
+    if (busy) return
+    setCurrent(''); setNext(''); setNext2(''); setError('')
+    onClose()
+  }
+
+  const submit = async (e) => {
+    e.preventDefault()
+    setError('')
+    if (next !== next2) { setError('Konfirmasi kata sandi baru tidak sama.'); return }
+    if (next === current) { setError('Kata sandi baru harus berbeda dari yang lama.'); return }
+    setBusy(true)
+    try {
+      const check = await supabase.auth.signInWithPassword({ email, password: current })
+      if (check.error) {
+        throw /invalid login credentials/i.test(check.error.message) ? new Error('Kata sandi saat ini salah.') : check.error
+      }
+      const { error: upd } = await supabase.auth.updateUser({ password: next })
+      if (upd) throw upd
+      setCurrent(''); setNext(''); setNext2('')
+      onDone?.()
+    } catch (err) {
+      setError(errMsg(err))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <Modal
+      open={open}
+      onClose={close}
+      title="Ganti kata sandi"
+      icon={<KeyRound size={20} />}
+      footer={(
+        <>
+          <button type="button" disabled={busy} onClick={close} className={btn.secondary}>Batal</button>
+          <button type="submit" form="change-pw-form" disabled={busy} className={btn.primary}>{busy ? <LoaderCircle size={16} className="animate-spin" /> : <KeyRound size={16} />} Simpan</button>
+        </>
+      )}
+    >
+      <form id="change-pw-form" onSubmit={submit} className="space-y-4">
+        <input type="email" value={email} autoComplete="username" readOnly hidden />
+        <div>
+          <Label htmlFor="cur-pw">Kata sandi saat ini</Label>
+          <PasswordInput id="cur-pw" value={current} onChange={setCurrent} placeholder="Kata sandi saat ini" autoComplete="current-password" minLength={1} />
+        </div>
+        <div>
+          <Label htmlFor="new-pw">Kata sandi baru</Label>
+          <PasswordInput id="new-pw" value={next} onChange={setNext} placeholder="Minimal 6 karakter" autoComplete="new-password" />
+        </div>
+        <div>
+          <Label htmlFor="new-pw2">Ulangi kata sandi baru</Label>
+          <PasswordInput id="new-pw2" value={next2} onChange={setNext2} placeholder="Ulangi kata sandi baru" autoComplete="new-password" />
+        </div>
+        {error && <Notice tone="error">{error}</Notice>}
+      </form>
+    </Modal>
   )
 }

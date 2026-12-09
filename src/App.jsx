@@ -1,12 +1,12 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import {
   Award, BookOpen, ChartColumn, Check, ChevronLeft, ChevronRight, CircleCheck, CircleX, Clock,
-  CloudCheck, Database, Flag, GraduationCap, History, House, Info, Layers, LayoutGrid, ListChecks,
+  CloudCheck, Database, KeyRound, Flag, GraduationCap, History, House, Info, Layers, LayoutGrid, ListChecks,
   LoaderCircle, LogOut, Pencil, Play, Repeat, RotateCcw, Save, ShieldCheck, SkipForward, Target, Timer,
   TriangleAlert, User,
 } from 'lucide-react'
 import { supabase, rpc, errMsg } from './lib/supabase.js'
-import AuthPage from './AuthPage.jsx'
+import AuthPage, { ChangePasswordModal } from './AuthPage.jsx'
 import {
   DEFAULT_NAME, LETTERS, MODES, POINTS_PER_CORRECT, TOPICS, Modal, ThemeToggle, Toast, TopicBadge, btn,
   formatDate, formatTime, ls, normalizeResult, topicMeta,
@@ -18,8 +18,9 @@ const AdminPage = lazy(() => import('./AdminPage.jsx'))
  * HALAMAN BERANDA
  * ========================================================================= */
 
-function HomePage({ counts, countsStatus, loadError, profile, onRename, history, pendingSession, onStart, onResume, onDiscardSession, onClearHistory, onOpenAttempt, isAdmin, onLogout, busy }) {
+function HomePage({ counts, countsStatus, loadError, profile, onRename, history, pendingSession, onStart, onResume, onDiscardSession, onClearHistory, onOpenAttempt, isAdmin, onLogout, busy, notify }) {
   const [mode, setMode] = useState('full')
+  const [changingPw, setChangingPw] = useState(false)
   const [selected, setSelected] = useState(() => new Set(TOPICS.map((t) => t.name)))
   const [editingName, setEditingName] = useState(false)
   const [name, setName] = useState(profile.full_name || '')
@@ -82,17 +83,20 @@ function HomePage({ counts, countsStatus, loadError, profile, onRename, history,
             </div>
             <ThemeToggle className="h-10 w-10 rounded-xl" />
             {isAdmin && <a href="#/admin" className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/25 transition hover:bg-white/25" title="Panel admin" aria-label="Panel admin"><ShieldCheck size={18} /></a>}
+            <button onClick={() => setChangingPw(true)} className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/25 transition hover:bg-white/25" title="Ganti kata sandi" aria-label="Ganti kata sandi"><KeyRound size={18} /></button>
             <button onClick={onLogout} className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/25 transition hover:bg-white/25" title="Keluar" aria-label="Keluar"><LogOut size={18} /></button>
             </div>
           </div>
         </div>
       </header>
 
+      <ChangePasswordModal open={changingPw} onClose={() => setChangingPw(false)} email={profile.email} onDone={() => { setChangingPw(false); notify?.('Kata sandi berhasil diganti.') }} />
+
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-6">
         {loadError && (
           <div className="flex items-start gap-3 rounded-xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 p-4 text-sm text-red-800 dark:text-red-200">
             <TriangleAlert size={18} className="mt-0.5 shrink-0" />
-            <div><p className="font-semibold">Gagal mengakses IndexedDB</p><p>{loadError}</p></div>
+            <div><p className="font-semibold">Gagal memuat data</p><p>{loadError}</p></div>
           </div>
         )}
 
@@ -845,6 +849,7 @@ function PracticeApp({ profile, setProfile, notify }) {
         isAdmin={isAdmin}
         onLogout={logout}
         busy={busy}
+        notify={notify}
       />
     )
   }

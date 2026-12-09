@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
-  ArrowLeft, ChartColumn, ChevronLeft, ChevronRight, Database, Download, Eye, EyeOff, FileDown, FileJson, FileUp,
-  History, LayoutDashboard, ListChecks, LoaderCircle, Pencil, Plus, RefreshCw, Search, ShieldCheck, ShieldOff,
-  Trash2, TriangleAlert, Upload, UserCheck, UserX, Users,
+  ArrowLeft, ChartColumn, ChevronLeft, ChevronRight, Copy, Database, Download, Eye, EyeOff, FileDown, FileJson, FileUp,
+  History, KeyRound, LayoutDashboard, ListChecks, LoaderCircle, Pencil, Plus, RefreshCw, ShieldCheck, ShieldOff,
+  Shuffle, Trash2, TriangleAlert, Upload, UserCheck, UserX, Users,
 } from 'lucide-react'
 import { supabase, rpc, errMsg } from './lib/supabase.js'
 import {
-  LETTERS, TOPICS, TEMPLATE_JSON, Modal, ThemeToggle, TopicBadge, btn, inputCls, downloadJSON, formatDate,
+  LETTERS, TOPICS, TEMPLATE_JSON, Label, Modal, SearchInput, ThemeToggle, TopicBadge, btn, inputCls, downloadJSON, formatDate,
   topicOrder, toExportShape, validateQuestion,
 } from './shared.jsx'
 
@@ -14,6 +14,14 @@ const PAGE_SIZE = 20
 const keyOf = (row) => (Array.isArray(row.answer_keys) ? row.answer_keys[0] : row.answer_keys) || {}
 const card = 'rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-sm ring-1 ring-slate-200 dark:ring-slate-800 sm:p-5'
 const selectCls = `${inputCls} pr-8`
+
+/** Kata sandi sementara acak (tanpa karakter yang mirip seperti 0/O, 1/l/I). */
+function randomPassword(len = 10) {
+  const chars = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+  const buf = new Uint32Array(len)
+  crypto.getRandomValues(buf)
+  return Array.from(buf, (n) => chars[n % chars.length]).join('')
+}
 
 /** Mengirim soal ke server per batch. */
 async function importInBatches(items, onProgress, size = 250) {
@@ -347,10 +355,7 @@ function QuestionsTab({ notify, onBankChanged }) {
       </div>
 
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_auto_auto]">
-        <div className="relative">
-          <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Cari teks soal atau nomor ID…" className={`${inputCls} pl-9`} />
-        </div>
+        <SearchInput value={search} onChange={setSearch} placeholder="Cari teks soal atau nomor ID…" />
         <select value={topic} onChange={(e) => setTopic(e.target.value)} className={`${selectCls} sm:w-56`}>
           <option value="">Semua topik</option>
           {TOPICS.map((t) => <option key={t.id} value={t.name}>{t.id}. {t.name}</option>)}
@@ -494,6 +499,29 @@ function UsersTab({ profile, notify, onOpenReview }) {
   const [pending, setPending] = useState('')
   const [attemptsOf, setAttemptsOf] = useState(null)
   const [attempts, setAttempts] = useState(null)
+  const [resetFor, setResetFor] = useState(null)
+  const [newPw, setNewPw] = useState('')
+  const [resetDone, setResetDone] = useState(false)
+  const [resetBusy, setResetBusy] = useState(false)
+
+  const openReset = (u) => { setResetFor(u); setNewPw(randomPassword()); setResetDone(false) }
+  const closeReset = () => { if (!resetBusy) { setResetFor(null); setNewPw(''); setResetDone(false) } }
+  const submitReset = async (e) => {
+    e.preventDefault()
+    if (newPw.length < 6) { notify('Kata sandi minimal 6 karakter.', 'error'); return }
+    setResetBusy(true)
+    try {
+      await rpc('admin_set_password', { p_user: resetFor.id, p_password: newPw })
+      setResetDone(true)
+    } catch (err) {
+      notify(errMsg(err), 'error')
+    } finally {
+      setResetBusy(false)
+    }
+  }
+  const copyPw = async () => {
+    try { await navigator.clipboard.writeText(newPw); notify('Kata sandi disalin.') } catch { notify('Gagal menyalin. Salin secara manual.', 'error') }
+  }
 
   const load = useCallback(async () => {
     try { setUsers(await rpc('admin_users')) } catch (e) { notify(errMsg(e), 'error') }
@@ -534,10 +562,7 @@ function UsersTab({ profile, notify, onOpenReview }) {
         <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">Peserta <span className="text-sm font-normal text-slate-500 dark:text-slate-400">({users.length})</span></h2>
         <button onClick={load} className={btn.secondary}><RefreshCw size={16} /> <span className="hidden sm:inline">Muat ulang</span></button>
       </div>
-      <div className="relative">
-        <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-        <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Cari nama atau email…" className={`${inputCls} pl-9`} />
-      </div>
+      <SearchInput value={search} onChange={setSearch} placeholder="Cari nama atau email…" />
       <div className="space-y-2">
         {filtered.map((u) => {
           const self = u.id === profile.id
@@ -563,6 +588,7 @@ function UsersTab({ profile, notify, onOpenReview }) {
                 <button disabled={!Number(u.attempts)} onClick={() => openAttempts(u)} className={`${btn.secondary} px-3 py-1.5`}><History size={14} /> Riwayat</button>
                 {!self && (
                   <>
+                    <button disabled={pending === u.id} onClick={() => openReset(u)} className={`${btn.secondary} px-3 py-1.5`}><KeyRound size={14} /> Reset sandi</button>
                     <button disabled={pending === u.id} onClick={() => setUser(u, { role: u.role === 'admin' ? 'user' : 'admin' }, u.role === 'admin' ? 'Hak admin dicabut.' : 'Pengguna dijadikan admin.')} className={`${btn.secondary} px-3 py-1.5`}>
                       {u.role === 'admin' ? <><ShieldOff size={14} /> Cabut admin</> : <><ShieldCheck size={14} /> Jadikan admin</>}
                     </button>
@@ -577,6 +603,45 @@ function UsersTab({ profile, notify, onOpenReview }) {
         })}
         {filtered.length === 0 && <p className={`${card} text-center text-sm text-slate-500`}>Tidak ada peserta yang cocok.</p>}
       </div>
+
+      <Modal
+        open={!!resetFor}
+        onClose={closeReset}
+        title={resetDone ? 'Kata sandi berhasil diganti' : 'Reset kata sandi'}
+        icon={<KeyRound size={20} />}
+        tone={resetDone ? 'default' : 'warning'}
+        footer={resetDone ? (
+          <button onClick={closeReset} className={btn.primary}>Selesai</button>
+        ) : (
+          <>
+            <button type="button" disabled={resetBusy} onClick={closeReset} className={btn.secondary}>Batal</button>
+            <button type="submit" form="reset-pw-form" disabled={resetBusy || newPw.length < 6} className={btn.primary}>{resetBusy ? <LoaderCircle size={16} className="animate-spin" /> : <KeyRound size={16} />} Simpan kata sandi</button>
+          </>
+        )}
+      >
+        {resetFor && (resetDone ? (
+          <div className="space-y-3">
+            <p>Berikan kata sandi baru ini kepada <b>{resetFor.full_name || resetFor.email}</b> ({resetFor.email}):</p>
+            <div className="flex items-center gap-2">
+              <code className="min-w-0 flex-1 select-all break-all rounded-lg bg-slate-100 dark:bg-slate-800 px-3 py-2.5 font-mono text-base font-semibold text-slate-900 dark:text-slate-100">{newPw}</code>
+              <button onClick={copyPw} className={btn.secondary}><Copy size={16} /> Salin</button>
+            </div>
+            <p className="rounded-lg bg-blue-50 dark:bg-blue-950/50 p-3 text-blue-900 dark:text-blue-200">Sesi login peserta ini di semua perangkat telah diakhiri. Sarankan ia segera menggantinya lewat menu <b>Ganti kata sandi</b> setelah masuk.</p>
+          </div>
+        ) : (
+          <form id="reset-pw-form" onSubmit={submitReset} className="space-y-3">
+            <p>Atur kata sandi baru untuk <b>{resetFor.full_name || resetFor.email}</b> ({resetFor.email}). Kata sandi lama tidak akan berlaku lagi.</p>
+            <div>
+              <Label htmlFor="reset-pw">Kata sandi baru</Label>
+              <div className="flex gap-2">
+                <input id="reset-pw" type="text" value={newPw} onChange={(e) => setNewPw(e.target.value)} minLength={6} maxLength={72} autoComplete="off" spellCheck={false} className={`${inputCls} font-mono`} />
+                <button type="button" onClick={() => setNewPw(randomPassword())} className={btn.secondary} title="Buat kata sandi acak"><Shuffle size={16} /> <span className="hidden sm:inline">Acak</span></button>
+              </div>
+              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Minimal 6 karakter. Bisa diketik sendiri atau dibuat acak.</p>
+            </div>
+          </form>
+        ))}
+      </Modal>
 
       <Modal open={!!attemptsOf} onClose={() => setAttemptsOf(null)} title={`Riwayat ${attemptsOf?.full_name || ''}`} icon={<History size={20} />} wide>
         {!attempts ? (

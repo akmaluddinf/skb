@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { CircleCheck, Monitor, Moon, Sun, TriangleAlert, X } from 'lucide-react'
+import { CircleCheck, Eye, EyeOff, Monitor, Moon, Search, Sun, TriangleAlert, X } from 'lucide-react'
 
 /* =========================================================================
  * KONSTANTA
@@ -326,6 +326,50 @@ export function Toast({ toast, onClose }) {
 
 
 export const inputCls = 'w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2.5 text-sm text-slate-900 dark:text-slate-100 outline-none placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30'
+
+/** Kolom pencarian dengan tombol X untuk mengosongkan isi. */
+export function SearchInput({ value, onChange, placeholder = 'Cari…', className = '' }) {
+  return (
+    <div className={`relative ${className}`}>
+      <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+      <input
+        type="text"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        onKeyDown={(e) => { if (e.key === 'Escape' && value) { e.stopPropagation(); onChange('') } }}
+        placeholder={placeholder}
+        className={`${inputCls} pl-9 ${value ? 'pr-10' : ''} [&::-ms-clear]:hidden`}
+      />
+      {value && (
+        <button
+          type="button"
+          onClick={(e) => { onChange(''); e.currentTarget.previousElementSibling?.focus() }}
+          className="absolute right-1.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-700 dark:hover:text-slate-200"
+          aria-label="Kosongkan pencarian"
+          title="Kosongkan pencarian"
+        >
+          <X size={16} />
+        </button>
+      )}
+    </div>
+  )
+}
+
+/** Kolom kata sandi dengan tombol tampilkan/sembunyikan. */
+export function PasswordInput({ value, onChange, placeholder = 'Kata sandi', autoComplete = 'current-password', id, minLength = 6 }) {
+  const [show, setShow] = useState(false)
+  return (
+    <div className="relative">
+      <input id={id} type={show ? 'text' : 'password'} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} autoComplete={autoComplete} required minLength={minLength} className={`${inputCls} pr-10`} />
+      <button type="button" onClick={() => setShow((v) => !v)} className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" aria-label={show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}>
+        {show ? <EyeOff size={16} /> : <Eye size={16} />}
+      </button>
+    </div>
+  )
+}
+
+/** Label formulir. */
+export const Label = ({ htmlFor, children }) => <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">{children}</label>
 
 /** Urutan topik baku (topik di luar 7 materi pokok di akhir). */
 export const topicOrder = (name) => { const i = TOPICS.findIndex((t) => t.name === name || t.aliases?.includes(name)); return i === -1 ? 99 : i }
