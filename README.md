@@ -1,19 +1,37 @@
 # Simulasi CAT SKB PTP Ahli Pertama
 
 Aplikasi latihan ujian CAT BKN untuk SKB CPNS Jabatan Fungsional **Pengembang Teknologi Pembelajaran (PTP) Ahli Pertama**.
-Berjalan 100% di browser: bank soal disimpan di **IndexedDB**, riwayat dan preferensi di **LocalStorage**.
+Frontend React (GitHub Pages) dengan backend **Supabase** (Auth + Postgres + Row Level Security).
 
 **Demo:** https://akmaluddinf.github.io/skb/
 
 ## Fitur
-- Mode **Simulasi Penuh** (100 soal / 90 menit) dan **Latihan Per Topik** (20 soal / 20 menit), soal diacak.
-- Filter 7 materi pokok SKB PTP.
-- Ruang ujian bergaya CAT BKN: timer otomatis, navigasi nomor soal, tandai ragu-ragu, progres tersimpan otomatis.
-- Hasil: skor (+5 per benar), penguasaan per topik, pembahasan lengkap, dan ulangi soal yang salah.
-- Import JSON (digabung, duplikat dilewati), export backup, template JSON, reset bank soal.
-- ±2.080 soal latihan HOTS bawaan (15 soal inti + 2.067 soal bank latihan) untuk 7 materi pokok SKB (mengacu materi pokok SKB CAT 2024 dan PermenPANRB 28/2017 & 3/2021); pengguna lama otomatis menerima soal baru tanpa kehilangan soal impor.
+- **Wajib login** (email + kata sandi): daftar, masuk, lupa kata sandi. Admin dapat menonaktifkan akun.
+- Mode **Simulasi Penuh** (100 soal / 90 menit) dan **Latihan Per Topik** (20 soal / 20 menit), soal diacak di server.
+- Ruang ujian bergaya CAT BKN: timer, navigasi nomor soal, ragu-ragu, progres tersimpan otomatis di perangkat.
+- **Kunci jawaban dilindungi**: soal dikirim tanpa kunci; penilaian dilakukan di database (`submit_exam`), kunci & pembahasan baru dikirim setelah ujian dikumpulkan.
+- Hasil, penguasaan per topik, pembahasan, ulangi soal yang salah; riwayat tersimpan di akun.
+- **Panel admin** (`#/admin`): dasbor statistik, kelola soal (tambah/ubah/nonaktifkan/hapus, cari, filter), import/export JSON, isi ±2.080 soal bawaan, kelola peserta (riwayat, jadikan admin, nonaktifkan).
+- Mode gelap, responsif untuk HP.
 
-## Format JSON
+## Pemasangan Supabase (sekali saja)
+1. **SQL Editor** → tempel isi [`supabase/schema.sql`](supabase/schema.sql) → **Run**.
+2. **Authentication → URL Configuration**
+   - Site URL: `https://akmaluddinf.github.io/skb/`
+   - Redirect URLs: `https://akmaluddinf.github.io/skb/**` dan `http://localhost:5173/skb/**`
+3. **Authentication → Sign In / Providers → Email**: matikan *Confirm email* **atau** pasang SMTP sendiri
+   (SMTP bawaan Supabase hanya mengirim email ke anggota tim project, sehingga peserta umum tidak menerima email konfirmasi/reset).
+4. Daftar akun di aplikasi, lalu jadikan admin lewat SQL Editor:
+   ```sql
+   update public.profiles set role = 'admin' where email = 'email-anda@contoh.com';
+   ```
+5. Masuk → **Panel Admin → Soal → Isi Soal Bawaan**.
+
+URL project dan *publishable key* ada di `src/lib/supabase.js` (boleh publik; keamanan dijaga RLS).
+Bisa diganti lewat variabel lingkungan `VITE_SUPABASE_URL` dan `VITE_SUPABASE_PUBLISHABLE_KEY`.
+**Jangan** pernah menaruh *secret / service_role key* di kode frontend.
+
+## Format JSON (import/export)
 ```json
 [
   {

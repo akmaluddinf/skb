@@ -1,555 +1,43 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import {
   Award, BookOpen, ChartColumn, Check, ChevronLeft, ChevronRight, CircleCheck, CircleX, Clock,
-  CloudCheck, Database, Download, FileDown, FileJson, FileUp, Flag, GraduationCap, History, House,
-  Info, Layers, LayoutGrid, ListChecks, LoaderCircle, Monitor, Moon, Pencil, Play, Repeat, RotateCcw, Save,
-  SkipForward, Sun, Target, Timer, Trash2, TriangleAlert, Upload, User, X,
+  CloudCheck, Database, Flag, GraduationCap, History, House, Info, Layers, LayoutGrid, ListChecks,
+  LoaderCircle, LogOut, Pencil, Play, Repeat, RotateCcw, Save, ShieldCheck, SkipForward, Target, Timer,
+  TriangleAlert, User,
 } from 'lucide-react'
-import { SEED_QUESTIONS } from './seedData.js'
+import { supabase, rpc, errMsg } from './lib/supabase.js'
+import AuthPage from './AuthPage.jsx'
+import {
+  DEFAULT_NAME, LETTERS, MODES, POINTS_PER_CORRECT, TOPICS, Modal, ThemeToggle, Toast, TopicBadge, btn,
+  formatDate, formatTime, ls, normalizeResult, topicMeta,
+} from './shared.jsx'
 
-/* =========================================================================
- * KONSTANTA
- * ========================================================================= */
-
-const LETTERS = ['A', 'B', 'C', 'D', 'E']
-const POINTS_PER_CORRECT = 5
-const DEFAULT_NAME = 'Calon PTP Ahli Pertama'
-
-const MODES = {
-  full: { key: 'full', label: 'Simulasi Penuh', count: 100, minutes: 90, desc: '100 Soal • 90 Menit' },
-  topic: { key: 'topic', label: 'Latihan Per Topik', count: 20, minutes: 20, desc: '20 Soal • 20 Menit' },
-}
-
-// Kelas Tailwind ditulis lengkap (bukan dirangkai) agar tidak terbuang saat build.
-const TOPICS = [
-  { id: 1, name: 'Regulasi Jabatan Fungsional PTP', detail: 'PermenPANRB 28/2017, 3/2021, 1/2023 & Manajemen ASN', bar: 'bg-rose-500', badge: 'bg-rose-100 dark:bg-rose-900/40 text-rose-800 dark:text-rose-200 ring-rose-200 dark:ring-rose-800', dot: 'bg-rose-500' },
-  { id: 2, name: 'Analisis Pengembangan Teknologi Pembelajaran', detail: 'Needs assessment, gap analysis, karakteristik pembelajar', bar: 'bg-orange-500', badge: 'bg-orange-100 dark:bg-orange-900/40 text-orange-800 dark:text-orange-200 ring-orange-200 dark:ring-orange-800', dot: 'bg-orange-500' },
-  { id: 3, name: 'Perancangan Sumber Belajar', detail: 'GBIM, JM, storyboard, ADDIE / ASSURE / Dick & Carey', bar: 'bg-amber-500', badge: 'bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200 ring-amber-200 dark:ring-amber-800', dot: 'bg-amber-500' },
-  { id: 4, name: 'Pengembangan Sumber Belajar Berbasis Aneka Sumber', detail: 'Multimedia, LMS, SCORM/xAPI, OER, AR/VR', bar: 'bg-emerald-500', badge: 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200 ring-emerald-200 dark:ring-emerald-800', dot: 'bg-emerald-500' },
-  { id: 5, name: 'Penerapan Model Pembelajaran Berbasis Teknologi', aliases: ['Penerapan Model Pembelajaran Berbasis TIK'], detail: 'Model berbasis TIK: blended, flipped, gamifikasi', bar: 'bg-sky-500', badge: 'bg-sky-100 dark:bg-sky-900/40 text-sky-800 dark:text-sky-200 ring-sky-200 dark:ring-sky-800', dot: 'bg-sky-500' },
-  { id: 6, name: 'Difusi Hasil Pengembangan Teknologi Pembelajaran', detail: 'Difusi Inovasi Rogers, diseminasi, bimtek', bar: 'bg-violet-500', badge: 'bg-violet-100 dark:bg-violet-900/40 text-violet-800 dark:text-violet-200 ring-violet-200 dark:ring-violet-800', dot: 'bg-violet-500' },
-  { id: 7, name: 'Pengendalian dan Evaluasi Penerapan Model Pembelajaran Berbasis Teknologi', aliases: ['Pengendalian dan Evaluasi Model & Media Pembelajaran'], detail: 'Pemantauan, evaluasi formatif, Kirkpatrick', bar: 'bg-fuchsia-500', badge: 'bg-fuchsia-100 dark:bg-fuchsia-900/40 text-fuchsia-800 dark:text-fuchsia-200 ring-fuchsia-200 dark:ring-fuchsia-800', dot: 'bg-fuchsia-500' },
-]
-const OTHER_TOPIC = { id: 0, name: 'Lainnya', detail: 'Topik di luar 7 materi pokok', bar: 'bg-slate-500', badge: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 ring-slate-200 dark:ring-slate-800', dot: 'bg-slate-500' }
-
-const LS_KEYS = {
-  prefs: 'catptp.prefs',
-  history: 'catptp.history',
-  session: 'catptp.session',
-  lastResult: 'catptp.lastResult',
-  theme: 'catptp.theme',
-}
-
-/* =========================================================================
- * UTILITAS
- * ========================================================================= */
-
-const uid = () =>
-  (typeof crypto !== 'undefined' && crypto.randomUUID)
-    ? crypto.randomUUID()
-    : `q-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
-
-const shuffle = (arr) => {
-  const a = [...arr]
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[a[i], a[j]] = [a[j], a[i]]
-  }
-  return a
-}
-
-/** Kunci normalisasi untuk deteksi duplikasi pertanyaan. */
-const questionKey = (text) =>
-  String(text || '')
-    .toLowerCase()
-    .normalize('NFKD')
-    .replace(/[̀-ͯ]/g, '')
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim()
-
-/** Memetakan label topik bebas ke salah satu dari 7 topik baku. */
-const normalizeTopic = (raw) => {
-  const t = String(raw || '').trim()
-  if (!t) return OTHER_TOPIC.name
-  const l = t.toLowerCase()
-  const exact = TOPICS.find((x) => x.name.toLowerCase() === l || x.aliases?.some((a) => a.toLowerCase() === l))
-  if (exact) return exact.name
-  const n = l.match(/^\s*(\d)\s*[.)-]/)
-  if (n && TOPICS[Number(n[1]) - 1]) return TOPICS[Number(n[1]) - 1].name
-  // Urutan pengecekan penting: banyak judul mengandung kata "pengembangan".
-  if (l.includes('difusi') || l.includes('diseminasi')) return TOPICS[5].name
-  if (l.includes('pengendalian') || l.includes('evaluasi')) return TOPICS[6].name
-  if (l.includes('regulasi') || l.includes('jabatan fungsional') || l.includes('permenpan') || l.includes('asn')) return TOPICS[0].name
-  if (l.includes('perancangan') || l.includes('desain')) return TOPICS[2].name
-  if (l.includes('penerapan') || l.includes('model pembelajaran')) return TOPICS[4].name
-  if (l.includes('aneka sumber') || l.includes('pengembangan sumber')) return TOPICS[3].name
-  if (l.includes('analisis')) return TOPICS[1].name
-  return t
-}
-
-const topicMeta = (name) => TOPICS.find((t) => t.name === name || t.aliases?.includes(name)) || { ...OTHER_TOPIC, name }
-
-const formatTime = (sec) => {
-  const s = Math.max(0, Math.floor(sec))
-  const h = Math.floor(s / 3600)
-  const m = Math.floor((s % 3600) / 60)
-  const r = s % 60
-  const pad = (x) => String(x).padStart(2, '0')
-  return h > 0 ? `${pad(h)}:${pad(m)}:${pad(r)}` : `${pad(m)}:${pad(r)}`
-}
-
-const formatDate = (iso) => {
-  try {
-    return new Date(iso).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })
-  } catch {
-    return iso
-  }
-}
-
-const downloadJSON = (data, filename) => {
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = filename
-  document.body.appendChild(a)
-  a.click()
-  a.remove()
-  setTimeout(() => URL.revokeObjectURL(url), 1000)
-}
-
-/* =========================================================================
- * LOCALSTORAGE (preferensi ringan, riwayat, sesi berjalan)
- * ========================================================================= */
-
-const ls = {
-  get(key, fallback) {
-    try {
-      const v = localStorage.getItem(key)
-      return v == null ? fallback : JSON.parse(v)
-    } catch {
-      return fallback
-    }
-  },
-  set(key, value) {
-    try {
-      localStorage.setItem(key, JSON.stringify(value))
-      return true
-    } catch (e) {
-      console.warn('LocalStorage gagal menyimpan', key, e)
-      return false
-    }
-  },
-  remove(key) {
-    try { localStorage.removeItem(key) } catch { /* abaikan */ }
-  },
-}
-
-/* =========================================================================
- * INDEXEDDB WRAPPER (native, tanpa library)
- * ========================================================================= */
-
-const DB_NAME = 'cat-skb-ptp'
-const DB_VERSION = 1
-const STORE = 'questions'
-let dbPromise = null
-
-function openDB() {
-  if (dbPromise) return dbPromise
-  dbPromise = new Promise((resolve, reject) => {
-    if (typeof indexedDB === 'undefined') {
-      reject(new Error('Browser ini tidak mendukung IndexedDB (atau sedang dalam mode privat yang membatasinya).'))
-      return
-    }
-    let req
-    try {
-      req = indexedDB.open(DB_NAME, DB_VERSION)
-    } catch (e) {
-      reject(e)
-      return
-    }
-    req.onupgradeneeded = () => {
-      const db = req.result
-      if (!db.objectStoreNames.contains(STORE)) {
-        const store = db.createObjectStore(STORE, { keyPath: 'uid' })
-        store.createIndex('topic', 'topic', { unique: false })
-        store.createIndex('key', 'key', { unique: false })
-      }
-    }
-    req.onsuccess = () => {
-      const db = req.result
-      db.onversionchange = () => {
-        db.close()
-        dbPromise = null
-      }
-      resolve(db)
-    }
-    req.onerror = () => reject(req.error || new Error('Gagal membuka IndexedDB'))
-    req.onblocked = () => reject(new Error('IndexedDB terblokir oleh tab lain. Tutup tab aplikasi lain lalu muat ulang.'))
-  }).catch((e) => {
-    dbPromise = null
-    throw e
-  })
-  return dbPromise
-}
-
-/** Menjalankan satu transaksi; resolve saat transaksi benar-benar selesai. */
-async function withStore(mode, fn) {
-  const db = await openDB()
-  return new Promise((resolve, reject) => {
-    let result
-    let tx
-    try {
-      tx = db.transaction(STORE, mode)
-    } catch (e) {
-      reject(e)
-      return
-    }
-    const store = tx.objectStore(STORE)
-    tx.oncomplete = () => resolve(result)
-    tx.onerror = () => reject(tx.error || new Error('Transaksi IndexedDB gagal'))
-    tx.onabort = () => reject(tx.error || new Error('Transaksi IndexedDB dibatalkan (kemungkinan kuota penyimpanan penuh)'))
-    try {
-      const r = fn(store)
-      if (r && typeof r === 'object' && 'onsuccess' in r) {
-        r.onsuccess = () => { result = r.result }
-      } else {
-        result = r
-      }
-    } catch (e) {
-      try { tx.abort() } catch { /* abaikan */ }
-      reject(e)
-    }
-  })
-}
-
-const idb = {
-  getAll: () => withStore('readonly', (s) => s.getAll()),
-  count: () => withStore('readonly', (s) => s.count()),
-  putMany: (items) => withStore('readwrite', (s) => { items.forEach((it) => s.put(it)); return items.length }),
-  clear: () => withStore('readwrite', (s) => s.clear()),
-}
-
-/* =========================================================================
- * VALIDASI & NORMALISASI SOAL
- * ========================================================================= */
-
-function validateQuestion(raw, index) {
-  const where = `Soal #${index + 1}${raw && raw.id != null ? ` (id: ${raw.id})` : ''}`
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { error: `${where}: bukan objek JSON.` }
-
-  const question = typeof raw.question === 'string' ? raw.question.trim() : ''
-  if (question.length < 5) return { error: `${where}: field "question" kosong atau terlalu pendek.` }
-
-  let options = raw.options
-  if (Array.isArray(options)) {
-    if (options.length !== 5) return { error: `${where}: "options" berupa array harus berisi tepat 5 item.` }
-    options = Object.fromEntries(LETTERS.map((L, i) => [L, options[i]]))
-  }
-  if (!options || typeof options !== 'object') return { error: `${where}: field "options" wajib berupa objek A–E.` }
-  const normOptions = {}
-  for (const L of LETTERS) {
-    const v = options[L] ?? options[L.toLowerCase()]
-    if (typeof v !== 'string' && typeof v !== 'number') return { error: `${where}: opsi ${L} tidak ditemukan.` }
-    const s = String(v).trim()
-    if (!s) return { error: `${where}: opsi ${L} kosong.` }
-    normOptions[L] = s
-  }
-
-  const ca = String(raw.correctAnswer ?? raw.answer ?? '').trim().toUpperCase().charAt(0)
-  if (!LETTERS.includes(ca)) return { error: `${where}: "correctAnswer" harus salah satu dari A, B, C, D, E.` }
-
-  return {
-    item: {
-      topic: normalizeTopic(raw.topic),
-      question,
-      options: normOptions,
-      correctAnswer: ca,
-      explanation: typeof raw.explanation === 'string' && raw.explanation.trim() ? raw.explanation.trim() : 'Belum ada pembahasan untuk soal ini.',
-      key: questionKey(question),
-    },
-  }
-}
-
-/** Versi bank soal bawaan. Naikkan bila isi bank berubah agar pengguna lama ikut menerima soal baru. */
-const SEED_VERSION = 4
-const LS_SEED_VERSION = 'catptp.seedVersion'
-
-/** Soal bawaan lengkap: 15 soal inti + bank latihan (dimuat lazy agar bundle awal tetap ringan). */
-async function buildSeed() {
-  const now = new Date().toISOString()
-  const core = SEED_QUESTIONS.map((q, i) => {
-    const { item } = validateQuestion(q, i)
-    return { ...item, uid: `seed-${q.id}`, seed: true, createdAt: now }
-  })
-  const { buildBank } = await import('./bank/index.js')
-  const extra = buildBank().map((q, i) => {
-    const { item } = validateQuestion(q, i)
-    return { ...item, uid: q.uid, seed: true, createdAt: now }
-  })
-  const seen = new Set()
-  return [...core, ...extra].filter((q) => (seen.has(q.key) ? false : (seen.add(q.key), true)))
-}
-
-async function putInChunks(items, size = 500) {
-  for (let i = 0; i < items.length; i += size) await idb.putMany(items.slice(i, i + size))
-}
-
-/**
- * Mengisi soal bawaan bila database kosong atau versi bank bawaan lebih baru.
- * Soal impor pengguna dipertahankan; soal yang sudah ada (berdasarkan isi pertanyaan) dilewati.
- * @returns {Promise<number>} jumlah soal yang ditambahkan
- */
-async function ensureSeeded() {
-  const stored = Number(localStorage.getItem(LS_SEED_VERSION) || 0)
-  const n = await idb.count()
-  if (n > 0 && stored >= SEED_VERSION) return 0
-  const existing = n > 0 ? await idb.getAll() : []
-  // Migrasi nama topik lama (mis. "... Berbasis TIK") ke nama baku terbaru.
-  const renamed = existing.filter((q) => normalizeTopic(q.topic) !== q.topic).map((q) => ({ ...q, topic: normalizeTopic(q.topic) }))
-  if (renamed.length) await putInChunks(renamed)
-  const keys = new Set(existing.map((q) => q.key))
-  const toAdd = (await buildSeed()).filter((q) => !keys.has(q.key))
-  await putInChunks(toAdd)
-  localStorage.setItem(LS_SEED_VERSION, String(SEED_VERSION))
-  return toAdd.length
-}
-
-const toExportShape = (q, i) => ({
-  id: i + 1,
-  topic: q.topic,
-  question: q.question,
-  options: q.options,
-  correctAnswer: q.correctAnswer,
-  explanation: q.explanation,
-})
-
-const TEMPLATE_JSON = [
-  {
-    id: 1,
-    topic: 'Perancangan Sumber Belajar',
-    question: 'Teks studi kasus soal...',
-    options: { A: 'Teks opsi A', B: 'Teks opsi B', C: 'Teks opsi C', D: 'Teks opsi D', E: 'Teks opsi E' },
-    correctAnswer: 'C',
-    explanation: 'Pembahasan mendalam mengapa C benar dan mengapa opsi pengecoh lain kurang tepat.',
-  },
-  {
-    id: 2,
-    topic: 'Difusi Hasil Pengembangan Teknologi Pembelajaran',
-    question: 'Teks studi kasus soal kedua...',
-    options: { A: '...', B: '...', C: '...', D: '...', E: '...' },
-    correctAnswer: 'A',
-    explanation: 'Pembahasan soal kedua...',
-  },
-]
-
-/* =========================================================================
- * SESI UJIAN & PENILAIAN
- * ========================================================================= */
-
-function createSession({ mode, title, questions, secondsPerQuestion, durationSec }) {
-  const now = Date.now()
-  const duration = durationSec ?? Math.max(60, Math.round(questions.length * secondsPerQuestion))
-  return {
-    id: uid(),
-    mode,
-    title,
-    questions: questions.map((q) => ({
-      uid: q.uid, topic: q.topic, question: q.question, options: q.options,
-      correctAnswer: q.correctAnswer, explanation: q.explanation,
-    })),
-    answers: {},
-    doubts: [],
-    current: 0,
-    startedAt: now,
-    endAt: now + duration * 1000,
-    durationSec: duration,
-  }
-}
-
-function gradeSession(session, { timeUp = false } = {}) {
-  const items = session.questions.map((q, i) => {
-    const userAnswer = session.answers[i] || null
-    return {
-      ...q,
-      no: i + 1,
-      userAnswer,
-      isCorrect: userAnswer === q.correctAnswer,
-      isBlank: !userAnswer,
-      doubt: session.doubts.includes(i),
-    }
-  })
-  const correct = items.filter((x) => x.isCorrect).length
-  const blank = items.filter((x) => x.isBlank).length
-  const wrong = items.length - correct - blank
-
-  const byTopic = {}
-  items.forEach((x) => {
-    byTopic[x.topic] ||= { topic: x.topic, total: 0, correct: 0 }
-    byTopic[x.topic].total++
-    if (x.isCorrect) byTopic[x.topic].correct++
-  })
-  const order = (name) => { const t = TOPICS.findIndex((x) => x.name === name); return t === -1 ? 99 : t }
-  const topicStats = Object.values(byTopic)
-    .map((t) => ({ ...t, pct: Math.round((t.correct / t.total) * 100) }))
-    .sort((a, b) => order(a.topic) - order(b.topic))
-
-  const finishedAt = Date.now()
-  return {
-    id: session.id,
-    mode: session.mode,
-    title: session.title,
-    participant: session.participant,
-    date: new Date(finishedAt).toISOString(),
-    durationSec: session.durationSec,
-    usedSec: Math.min(session.durationSec, Math.round((finishedAt - session.startedAt) / 1000)),
-    timeUp,
-    total: items.length,
-    correct, wrong, blank,
-    score: correct * POINTS_PER_CORRECT,
-    maxScore: items.length * POINTS_PER_CORRECT,
-    topicStats,
-    items,
-  }
-}
-
-/* =========================================================================
- * KOMPONEN UI DASAR
- * ========================================================================= */
-
-function TopicBadge({ topic, className = '' }) {
-  const m = topicMeta(topic)
-  return (
-    <span className={`inline-flex max-w-full items-center gap-1.5 rounded-full px-2.5 py-0.5 text-left text-xs font-medium ring-1 ring-inset ${m.badge} ${className}`}>
-      <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${m.dot}`} />
-      {topic}
-    </span>
-  )
-}
-
-function Modal({ open, onClose, title, icon, children, footer, tone = 'default', wide = false }) {
-  useEffect(() => {
-    if (!open) return
-    const onKey = (e) => { if (e.key === 'Escape') onClose?.() }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [open, onClose])
-  if (!open) return null
-  const toneCls = tone === 'danger' ? 'bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-400' : tone === 'warning' ? 'bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400' : 'bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400'
-  return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 p-0 backdrop-blur-sm sm:items-center sm:p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose?.() }}>
-      <div role="dialog" aria-modal="true" className={`max-h-[92vh] w-full overflow-y-auto rounded-t-2xl bg-white dark:bg-slate-900 shadow-2xl sm:rounded-2xl ${wide ? 'sm:max-w-2xl' : 'sm:max-w-md'}`}>
-        <div className="flex items-start gap-3 border-b border-slate-100 dark:border-slate-800 p-5">
-          {icon && <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${toneCls}`}>{icon}</div>}
-          <h3 className="flex-1 pt-2 text-lg font-semibold text-slate-900 dark:text-slate-100">{title}</h3>
-          {onClose && (
-            <button onClick={onClose} className="rounded-lg p-1.5 text-slate-400 dark:text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-slate-600 dark:hover:text-slate-300" aria-label="Tutup">
-              <X size={18} />
-            </button>
-          )}
-        </div>
-        <div className="p-5 text-sm text-slate-700 dark:text-slate-300">{children}</div>
-        {footer && <div className="flex flex-col-reverse gap-2 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 p-4 sm:flex-row sm:justify-end">{footer}</div>}
-      </div>
-    </div>
-  )
-}
-
-/* Tema: terang / gelap / ikut sistem (disimpan di LocalStorage) */
-const THEMES = [
-  { key: 'light', label: 'Terang', Icon: Sun },
-  { key: 'dark', label: 'Gelap', Icon: Moon },
-  { key: 'system', label: 'Ikuti sistem', Icon: Monitor },
-]
-const darkQuery = typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null
-
-function applyTheme(theme) {
-  const dark = theme === 'dark' || (theme === 'system' && !!darkQuery?.matches)
-  document.documentElement.classList.toggle('dark', dark)
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0f172a' : '#1e40af')
-}
-
-function useTheme() {
-  const [theme, setTheme] = useState(() => {
-    try { return localStorage.getItem(LS_KEYS.theme) || 'system' } catch { return 'system' }
-  })
-  useEffect(() => {
-    applyTheme(theme)
-    try { localStorage.setItem(LS_KEYS.theme, theme) } catch { /* abaikan */ }
-    if (theme !== 'system' || !darkQuery) return
-    const onChange = () => applyTheme('system')
-    darkQuery.addEventListener('change', onChange)
-    return () => darkQuery.removeEventListener('change', onChange)
-  }, [theme])
-  return [theme, setTheme]
-}
-
-function ThemeToggle({ className = '' }) {
-  const [theme, setTheme] = useTheme()
-  const i = Math.max(0, THEMES.findIndex((t) => t.key === theme))
-  const cur = THEMES[i]
-  const next = THEMES[(i + 1) % THEMES.length]
-  return (
-    <button
-      type="button"
-      onClick={() => setTheme(next.key)}
-      title={`Tema: ${cur.label} (klik untuk ${next.label.toLowerCase()})`}
-      aria-label={`Tema: ${cur.label}. Ganti ke ${next.label}`}
-      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/15 text-white ring-1 ring-white/25 transition hover:bg-white/25 ${className}`}
-    >
-      <cur.Icon size={18} />
-    </button>
-  )
-}
-
-const btn = {
-  primary: 'inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 disabled:cursor-not-allowed disabled:opacity-50',
-  secondary: 'inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-4 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-300 shadow-sm hover:bg-slate-50 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:cursor-not-allowed disabled:opacity-50',
-  danger: 'inline-flex items-center justify-center gap-2 rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-red-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 disabled:cursor-not-allowed disabled:opacity-50',
-  success: 'inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 disabled:cursor-not-allowed disabled:opacity-50',
-  warning: 'inline-flex items-center justify-center gap-2 rounded-lg bg-amber-400 px-4 py-2.5 text-sm font-semibold text-amber-950 shadow-sm hover:bg-amber-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 disabled:cursor-not-allowed disabled:opacity-50',
-}
-
-function Toast({ toast, onClose }) {
-  useEffect(() => {
-    if (!toast) return
-    const t = setTimeout(onClose, toast.duration || 4000)
-    return () => clearTimeout(t)
-  }, [toast, onClose])
-  if (!toast) return null
-  const cls = toast.type === 'error' ? 'bg-red-600' : toast.type === 'warning' ? 'bg-amber-500' : 'bg-slate-900'
-  return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-4 z-60 flex justify-center px-4">
-      <div className={`pointer-events-auto flex max-w-lg items-start gap-3 rounded-xl px-4 py-3 text-sm text-white shadow-xl ${cls}`}>
-        {toast.type === 'error' ? <TriangleAlert size={18} className="mt-0.5 shrink-0" /> : <CircleCheck size={18} className="mt-0.5 shrink-0" />}
-        <span className="flex-1">{toast.message}</span>
-        <button onClick={onClose} className="opacity-70 hover:opacity-100" aria-label="Tutup notifikasi"><X size={16} /></button>
-      </div>
-    </div>
-  )
-}
+const AdminPage = lazy(() => import('./AdminPage.jsx'))
 
 /* =========================================================================
  * HALAMAN BERANDA
  * ========================================================================= */
 
-function HomePage({ bank, dbStatus, dbError, name, setName, history, pendingSession, onStart, onResume, onDiscardSession, onImport, onExport, onTemplate, onReset, onClearHistory, onOpenLastResult, hasLastResult, busy }) {
+function HomePage({ counts, countsStatus, loadError, profile, onRename, history, pendingSession, onStart, onResume, onDiscardSession, onClearHistory, onOpenAttempt, isAdmin, onLogout, busy }) {
   const [mode, setMode] = useState('full')
   const [selected, setSelected] = useState(() => new Set(TOPICS.map((t) => t.name)))
   const [editingName, setEditingName] = useState(false)
-  const fileRef = useRef(null)
-
-  const counts = useMemo(() => {
-    const c = {}
-    bank.forEach((q) => { c[q.topic] = (c[q.topic] || 0) + 1 })
-    return c
-  }, [bank])
+  const [name, setName] = useState(profile.full_name || '')
+  useEffect(() => { setName(profile.full_name || '') }, [profile.full_name])
+  const saveName = () => {
+    setEditingName(false)
+    const v = name.trim()
+    if (v && v !== profile.full_name) onRename(v)
+    else setName(profile.full_name || '')
+  }
   const extraTopics = Object.keys(counts).filter((t) => !TOPICS.some((x) => x.name === t))
   const allTopicNames = [...TOPICS.map((t) => t.name), ...extraTopics]
 
-  const pool = useMemo(() => bank.filter((q) => selected.has(q.topic)), [bank, selected])
+  const chosenTopics = allTopicNames.filter((t) => selected.has(t))
+  const poolSize = chosenTopics.reduce((a, t) => a + (counts[t] || 0), 0)
+  const bankTotal = Object.values(counts).reduce((a, b) => a + b, 0)
   const cfg = MODES[mode]
-  const willUse = Math.min(cfg.count, pool.length)
+  const willUse = Math.min(cfg.count, poolSize)
   const willMinutes = Math.max(1, Math.round((willUse * cfg.minutes * 60) / cfg.count / 60))
   const maxCount = Math.max(1, ...Object.values(counts))
 
@@ -581,28 +69,30 @@ function HomePage({ bank, dbStatus, dbError, name, setName, history, pendingSess
             <div className="flex min-w-0 flex-1 items-center gap-2 self-stretch rounded-xl bg-white/10 px-3 py-2 ring-1 ring-white/20 sm:max-w-xs sm:shrink-0 sm:self-auto">
               <User size={18} className="shrink-0 text-blue-200" />
               {editingName ? (
-                <form onSubmit={(e) => { e.preventDefault(); setEditingName(false) }} className="flex min-w-0 flex-1 items-center gap-1">
-                  <input autoFocus value={name} onChange={(e) => setName(e.target.value)} onBlur={() => setEditingName(false)} maxLength={60} className="w-full min-w-0 rounded sm:w-48 bg-white/90 dark:bg-slate-800 px-2 py-1 text-sm text-slate-900 dark:text-slate-100 outline-none" />
+                <form onSubmit={(e) => { e.preventDefault(); saveName() }} className="flex min-w-0 flex-1 items-center gap-1">
+                  <input autoFocus value={name} onChange={(e) => setName(e.target.value)} onBlur={saveName} maxLength={80} className="w-full min-w-0 rounded sm:w-48 bg-white/90 dark:bg-slate-800 px-2 py-1 text-sm text-slate-900 dark:text-slate-100 outline-none" />
                   <button type="submit" className="rounded p-1 hover:bg-white/20" aria-label="Simpan nama"><Check size={16} /></button>
                 </form>
               ) : (
                 <>
-                  <span className="min-w-0 flex-1 truncate text-sm font-medium">{name || DEFAULT_NAME}</span>
+                  <span className="min-w-0 flex-1 truncate text-sm font-medium">{profile.full_name || DEFAULT_NAME}</span>
                   <button onClick={() => setEditingName(true)} className="rounded p-1 text-blue-200 hover:bg-white/20 hover:text-white" aria-label="Ubah nama peserta"><Pencil size={14} /></button>
                 </>
               )}
             </div>
             <ThemeToggle className="h-10 w-10 rounded-xl" />
+            {isAdmin && <a href="#/admin" className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/25 transition hover:bg-white/25" title="Panel admin" aria-label="Panel admin"><ShieldCheck size={18} /></a>}
+            <button onClick={onLogout} className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/25 transition hover:bg-white/25" title="Keluar" aria-label="Keluar"><LogOut size={18} /></button>
             </div>
           </div>
         </div>
       </header>
 
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-6">
-        {dbError && (
+        {loadError && (
           <div className="flex items-start gap-3 rounded-xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 p-4 text-sm text-red-800 dark:text-red-200">
             <TriangleAlert size={18} className="mt-0.5 shrink-0" />
-            <div><p className="font-semibold">Gagal mengakses IndexedDB</p><p>{dbError}</p></div>
+            <div><p className="font-semibold">Gagal mengakses IndexedDB</p><p>{loadError}</p></div>
           </div>
         )}
 
@@ -669,17 +159,19 @@ function HomePage({ bank, dbStatus, dbError, name, setName, history, pendingSess
 
               <div className="mt-6 flex flex-col gap-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4 sm:flex-row sm:items-center">
                 <div className="flex-1 text-sm text-slate-600 dark:text-slate-400">
-                  {pool.length === 0 ? (
+                  {countsStatus === 'loading' ? (
+                    <span className="inline-flex items-center gap-2"><LoaderCircle size={14} className="animate-spin" /> Memuat bank soal…</span>
+                  ) : poolSize === 0 ? (
                     <span className="text-red-600 dark:text-red-400">Tidak ada soal pada topik yang dipilih.</span>
                   ) : (
                     <>
                       Akan dimainkan <b className="text-slate-900 dark:text-slate-100">{willUse} soal</b> acak selama <b className="text-slate-900 dark:text-slate-100">{willMinutes} menit</b>
-                      {willUse < cfg.count && <span className="block text-xs text-amber-700 dark:text-amber-300">Bank soal pada topik terpilih baru {pool.length} soal (target {cfg.count}). Import lebih banyak soal untuk simulasi penuh.</span>}
+                      {willUse < cfg.count && <span className="block text-xs text-amber-700 dark:text-amber-300">Bank soal pada topik terpilih baru {poolSize} soal (target {cfg.count}).</span>}
                     </>
                   )}
                 </div>
-                <button disabled={!pool.length || busy || !!dbError} onClick={() => onStart(mode, pool)} className={`${btn.primary} px-6 py-3`}>
-                  <Play size={18} /> Mulai Ujian
+                <button disabled={!poolSize || busy || !!loadError} onClick={() => onStart(mode, chosenTopics)} className={`${btn.primary} px-6 py-3`}>
+                  {busy ? <LoaderCircle size={18} className="animate-spin" /> : <Play size={18} />} Mulai Ujian
                 </button>
               </div>
             </div>
@@ -689,7 +181,7 @@ function HomePage({ bank, dbStatus, dbError, name, setName, history, pendingSess
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <h2 className="flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100"><History size={18} className="text-blue-600 dark:text-blue-400" /> Riwayat Latihan</h2>
                 <div className="flex gap-3">
-                  {hasLastResult && <button onClick={onOpenLastResult} className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">Lihat hasil terakhir</button>}
+                  {history.length > 0 && <button onClick={() => onOpenAttempt(history[0].id)} className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">Lihat hasil terakhir</button>}
                   {history.length > 0 && <button onClick={onClearHistory} className="text-xs font-semibold text-red-600 dark:text-red-400 hover:underline">Hapus riwayat</button>}
                 </div>
               </div>
@@ -711,7 +203,7 @@ function HomePage({ bank, dbStatus, dbError, name, setName, history, pendingSess
                       {history.slice(0, 20).map((h) => {
                         const pct = h.total ? Math.round((h.correct / h.total) * 100) : 0
                         return (
-                          <tr key={h.id} className="border-b border-slate-100 dark:border-slate-800 last:border-0">
+                          <tr key={h.id} onClick={() => onOpenAttempt(h.id)} title="Lihat pembahasan" className="cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-0">
                             <td className="whitespace-nowrap py-2 pr-3 text-slate-600 dark:text-slate-400">{formatDate(h.date)}</td>
                             <td className="py-2 pr-3 text-slate-800 dark:text-slate-200">{h.title}</td>
                             <td className="hidden whitespace-nowrap py-2 pr-3 text-center text-slate-600 dark:text-slate-400 sm:table-cell"><span className="text-emerald-600 dark:text-emerald-400">{h.correct}</span>/<span className="text-red-600 dark:text-red-400">{h.wrong}</span>/<span className="text-slate-400 dark:text-slate-500">{h.blank}</span></td>
@@ -730,14 +222,14 @@ function HomePage({ bank, dbStatus, dbError, name, setName, history, pendingSess
           {/* Kolom kanan: bank soal */}
           <aside className="min-w-0 space-y-6">
             <div className="rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-sm ring-1 ring-slate-200 dark:ring-slate-800 sm:p-5">
-              <h2 className="mb-3 flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100"><Database size={18} className="text-blue-600 dark:text-blue-400" /> Bank Soal (IndexedDB)</h2>
+              <h2 className="mb-3 flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100"><Database size={18} className="text-blue-600 dark:text-blue-400" /> Bank Soal</h2>
               <div className="flex items-end gap-2">
-                {dbStatus === 'loading' ? (
+                {countsStatus === 'loading' ? (
                   <LoaderCircle className="animate-spin text-blue-600 dark:text-blue-400" size={32} />
                 ) : (
-                  <span className="text-4xl font-bold tabular-nums text-slate-900 dark:text-slate-100">{bank.length.toLocaleString('id-ID')}</span>
+                  <span className="text-4xl font-bold tabular-nums text-slate-900 dark:text-slate-100">{bankTotal.toLocaleString('id-ID')}</span>
                 )}
-                <span className="pb-1 text-sm text-slate-500 dark:text-slate-400">soal tersimpan</span>
+                <span className="pb-1 text-sm text-slate-500 dark:text-slate-400">soal aktif</span>
               </div>
               <div className="mt-4 space-y-2.5">
                 {allTopicNames.map((t, i) => {
@@ -758,34 +250,23 @@ function HomePage({ bank, dbStatus, dbError, name, setName, history, pendingSess
               </div>
             </div>
 
-            <div className="rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-sm ring-1 ring-slate-200 dark:ring-slate-800 sm:p-5">
-              <h2 className="mb-4 flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100"><FileJson size={18} className="text-blue-600 dark:text-blue-400" /> Manajemen JSON</h2>
-              <input
-                ref={fileRef}
-                type="file"
-                accept=".json,application/json"
-                multiple
-                className="hidden"
-                onChange={(e) => { const files = [...(e.target.files || [])]; e.target.value = ''; if (files.length) onImport(files) }}
-              />
-              <div className="grid grid-cols-1 gap-2">
-                <button disabled={busy || !!dbError} onClick={() => fileRef.current?.click()} className={btn.primary}>
-                  {busy ? <LoaderCircle size={16} className="animate-spin" /> : <Upload size={16} />} Import Bank Soal (JSON)
-                </button>
-                <button disabled={busy || !bank.length} onClick={onExport} className={btn.secondary}><Download size={16} /> Export Backup Soal (JSON)</button>
-                <button onClick={onTemplate} className={btn.secondary}><FileDown size={16} /> Download Template JSON</button>
-                <button disabled={busy || !!dbError} onClick={onReset} className={`${btn.secondary} border-red-200 dark:border-red-900 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40`}><RotateCcw size={16} /> Reset Bank Soal</button>
-              </div>
-              <p className="mt-4 flex gap-2 rounded-lg bg-blue-50 dark:bg-blue-950/50 p-3 text-xs text-blue-900 dark:text-blue-200">
+            {isAdmin ? (
+              <a href="#/admin" className="block rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-sm ring-1 ring-slate-200 dark:ring-slate-800 transition hover:ring-blue-400 sm:p-5">
+                <h2 className="flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100"><ShieldCheck size={18} className="text-blue-600 dark:text-blue-400" /> Panel Admin</h2>
+                <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">Kelola bank soal, import/export JSON, peserta, dan lihat statistik latihan.</p>
+                {bankTotal === 0 && countsStatus === 'ready' && <p className="mt-3 rounded-lg bg-amber-50 dark:bg-amber-950/40 p-3 text-xs text-amber-900 dark:text-amber-200">Bank soal masih kosong. Buka Panel Admin → Soal → <b>Isi Soal Bawaan</b>.</p>}
+              </a>
+            ) : (
+              <p className="flex gap-2 rounded-2xl bg-blue-50 dark:bg-blue-950/50 p-4 text-xs text-blue-900 dark:text-blue-200">
                 <Info size={14} className="mt-0.5 shrink-0" />
-                <span>Import bersifat <b>menggabungkan</b>: soal lama tetap aman dan pertanyaan duplikat dilewati otomatis. Bisa memilih beberapa file sekaligus.</span>
+                <span>Kunci jawaban dan pembahasan ditampilkan setelah ujian dikumpulkan. Riwayat tersimpan di akun Anda dan bisa dibuka dari perangkat mana pun.</span>
               </p>
-            </div>
+            )}
           </aside>
         </div>
 
         <footer className="pb-6 pt-2 text-center text-xs text-slate-400 dark:text-slate-500">
-          Seluruh data tersimpan lokal di browser Anda (IndexedDB & LocalStorage). Tanpa server, tanpa akun.
+          Masuk sebagai {profile.email}. Soal latihan disusun untuk persiapan SKB, bukan soal resmi ujian.
         </footer>
       </main>
     </div>
@@ -796,7 +277,7 @@ function HomePage({ bank, dbStatus, dbError, name, setName, history, pendingSess
  * RUANG UJIAN
  * ========================================================================= */
 
-function ExamPage({ session, name, setName, onChange, onSubmit, saveState }) {
+function ExamPage({ session, name, onChange, onSubmit, saveState }) {
   const [now, setNow] = useState(() => Date.now())
   const [confirmOpen, setConfirmOpen] = useState(false)
   const [navOpen, setNavOpen] = useState(false)
@@ -901,7 +382,7 @@ function ExamPage({ session, name, setName, onChange, onSubmit, saveState }) {
               <p className="truncate text-sm font-semibold sm:text-base">{session.title}</p>
               <div className="flex items-center gap-1.5 text-xs text-blue-200">
                 <User size={12} />
-                <input value={name} onChange={(e) => setName(e.target.value)} maxLength={60} className="w-32 min-w-0 truncate rounded bg-transparent px-1 py-0.5 text-blue-100 outline-none hover:bg-white/10 focus:bg-white/15 sm:w-56" aria-label="Nama peserta" />
+                <span className="truncate px-1 py-0.5 text-blue-100">{name || DEFAULT_NAME}</span>
               </div>
             </div>
           </div>
@@ -1003,7 +484,7 @@ function ExamPage({ session, name, setName, onChange, onSubmit, saveState }) {
  * HALAMAN HASIL & PEMBAHASAN
  * ========================================================================= */
 
-function ResultPage({ result, onHome, onRetryWrong, onRetrySame }) {
+function ResultPage({ result, onHome, onRetryWrong, onRetrySame, readOnly = false, homeLabel = 'Kembali ke Beranda' }) {
   const [filter, setFilter] = useState('all')
   const pct = result.total ? Math.round((result.correct / result.total) * 100) : 0
   const wrongItems = result.items.filter((x) => !x.isCorrect)
@@ -1075,9 +556,9 @@ function ResultPage({ result, onHome, onRetryWrong, onRetrySame }) {
         </div>
 
         <div className="flex flex-col gap-2 sm:flex-row">
-          <button disabled={!wrongItems.length} onClick={() => onRetryWrong(wrongItems)} className={`${btn.warning} flex-1`}><Repeat size={16} /> Ulangi Soal yang Salah ({wrongItems.length})</button>
-          <button onClick={onRetrySame} className={`${btn.primary} flex-1`}><RotateCcw size={16} /> Ujian Baru (Mode Sama)</button>
-          <button onClick={onHome} className={`${btn.secondary} flex-1`}><House size={16} /> Kembali ke Beranda</button>
+          {!readOnly && <button disabled={!wrongItems.length} onClick={() => onRetryWrong(wrongItems)} className={`${btn.warning} flex-1`}><Repeat size={16} /> Ulangi Soal yang Salah ({wrongItems.length})</button>}
+          {!readOnly && <button onClick={onRetrySame} className={`${btn.primary} flex-1`}><RotateCcw size={16} /> Ujian Baru (Mode Sama)</button>}
+          <button onClick={onHome} className={`${btn.secondary} flex-1`}><House size={16} /> {homeLabel}</button>
         </div>
 
         <div className="rounded-2xl bg-white dark:bg-slate-900 shadow-sm ring-1 ring-slate-200 dark:ring-slate-800">
@@ -1142,111 +623,133 @@ function ResultPage({ result, onHome, onRetryWrong, onRetrySame }) {
  * APLIKASI UTAMA
  * ========================================================================= */
 
-export default function App() {
+/* =========================================================================
+ * APLIKASI LATIHAN (setelah login)
+ * ========================================================================= */
+
+const sessionKey = (userId) => `catptp.session.${userId}`
+
+function useHashRoute() {
+  const [hash, setHash] = useState(() => window.location.hash)
+  useEffect(() => {
+    const onChange = () => setHash(window.location.hash)
+    window.addEventListener('hashchange', onChange)
+    return () => window.removeEventListener('hashchange', onChange)
+  }, [])
+  return hash
+}
+
+function Splash({ text = 'Memuat…' }) {
+  return (
+    <div className="flex min-h-screen items-center justify-center gap-3 text-slate-500 dark:text-slate-400">
+      <LoaderCircle className="animate-spin text-blue-600" size={28} /> {text}
+    </div>
+  )
+}
+
+function PracticeApp({ profile, setProfile, notify }) {
+  const userId = profile.id
+  const isAdmin = profile.role === 'admin'
+  const hash = useHashRoute()
   const [view, setView] = useState('home')
-  const [bank, setBank] = useState([])
-  const [dbStatus, setDbStatus] = useState('loading')
-  const [dbError, setDbError] = useState('')
-  const [busy, setBusy] = useState(false)
-  const [toast, setToast] = useState(null)
-  const [name, setNameState] = useState(() => ls.get(LS_KEYS.prefs, {}).name || DEFAULT_NAME)
-  const [history, setHistory] = useState(() => ls.get(LS_KEYS.history, []))
-  const [session, setSession] = useState(() => ls.get(LS_KEYS.session, null))
+  const [counts, setCounts] = useState({})
+  const [countsStatus, setCountsStatus] = useState('loading')
+  const [loadError, setLoadError] = useState('')
+  const [history, setHistory] = useState([])
+  const [session, setSession] = useState(() => ls.get(sessionKey(userId), null))
   const [result, setResult] = useState(null)
+  const [resultFrom, setResultFrom] = useState('home')
   const [saveState, setSaveState] = useState('saved')
-  const [importReport, setImportReport] = useState(null)
-  const [resetStep, setResetStep] = useState(0)
-  const [resetText, setResetText] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [submitState, setSubmitState] = useState(null)
   const lastConfigRef = useRef(null)
 
-  const notify = useCallback((message, type = 'success', duration) => setToast({ message, type, duration, at: Date.now() }), [])
-
-  const reloadBank = useCallback(async () => {
+  const loadCounts = useCallback(async () => {
     try {
-      const all = await idb.getAll()
-      setBank(all || [])
-      setDbError('')
+      const data = await rpc('topic_counts')
+      const c = {}
+      ;(data || []).forEach((r) => { c[r.topic] = Number(r.n) })
+      setCounts(c)
+      setLoadError('')
     } catch (e) {
-      setDbError(e?.message || String(e))
+      setLoadError(errMsg(e))
     } finally {
-      setDbStatus('ready')
+      setCountsStatus('ready')
     }
   }, [])
 
-  // Inisialisasi: buka DB, seed bila kosong, muat bank soal.
-  useEffect(() => {
-    let alive = true
-    ;(async () => {
-      try {
-        await ensureSeeded()
-      } catch (e) {
-        if (alive) setDbError(e?.message || String(e))
-      }
-      if (alive) await reloadBank()
-    })()
-    return () => { alive = false }
-  }, [reloadBank])
+  const loadHistory = useCallback(async () => {
+    const { data, error } = await supabase
+      .from('attempts')
+      .select('id,finished_at,title,mode,total,correct,wrong,blank,score,max_score')
+      .eq('user_id', userId)
+      .order('finished_at', { ascending: false })
+      .limit(50)
+    if (error) { notify(`Gagal memuat riwayat: ${errMsg(error)}`, 'error'); return }
+    setHistory(data.map((a) => ({
+      id: a.id, date: a.finished_at, title: a.title, mode: a.mode, total: a.total,
+      correct: a.correct, wrong: a.wrong, blank: a.blank, score: a.score, maxScore: a.max_score,
+    })))
+  }, [userId, notify])
 
-  // Sinkronkan jumlah soal secara real-time antar-tab.
-  useEffect(() => {
-    let ch
-    try {
-      ch = new BroadcastChannel('catptp')
-      ch.onmessage = (e) => { if (e.data === 'bank-changed') reloadBank() }
-    } catch { /* BroadcastChannel tidak tersedia */ }
-    return () => { try { ch?.close() } catch { /* abaikan */ } }
-  }, [reloadBank])
-  const broadcast = () => { try { const c = new BroadcastChannel('catptp'); c.postMessage('bank-changed'); c.close() } catch { /* abaikan */ } }
-
-  const setName = (v) => {
-    setNameState(v)
-    ls.set(LS_KEYS.prefs, { ...ls.get(LS_KEYS.prefs, {}), name: v })
-  }
-
-  /* ---------- Sesi ujian ---------- */
+  useEffect(() => { loadCounts(); loadHistory() }, [loadCounts, loadHistory])
 
   const persistSession = useCallback((s) => {
     setSession(s)
-    setSaveState(ls.set(LS_KEYS.session, s) ? 'saved' : 'error')
-  }, [])
+    setSaveState(ls.set(sessionKey(userId), s) ? 'saved' : 'error')
+  }, [userId])
 
-  const beginSession = (s) => {
-    persistSession({ ...s, participant: name || DEFAULT_NAME })
-    setView('exam')
-    window.scrollTo(0, 0)
-  }
-
-  const startExam = (modeKey, pool) => {
-    const cfg = MODES[modeKey]
-    const picked = shuffle(pool).slice(0, cfg.count)
-    if (!picked.length) { notify('Tidak ada soal untuk dimainkan.', 'error'); return }
-    lastConfigRef.current = { modeKey, topics: [...new Set(pool.map((q) => q.topic))] }
-    beginSession(createSession({
-      mode: modeKey,
-      title: `${cfg.label} SKB PTP Ahli Pertama`,
-      questions: picked,
-      secondsPerQuestion: (cfg.minutes * 60) / cfg.count,
-    }))
-  }
-
-  const submitExam = useCallback((s, timeUp) => {
-    const r = gradeSession({ ...s, participant: name || DEFAULT_NAME }, { timeUp })
-    const { items, ...summary } = r
-    void items
-    const nextHistory = [summary, ...ls.get(LS_KEYS.history, [])].slice(0, 100)
-    ls.set(LS_KEYS.history, nextHistory)
-    setHistory(nextHistory)
-    if (!ls.set(LS_KEYS.lastResult, r)) ls.remove(LS_KEYS.lastResult)
-    ls.remove(LS_KEYS.session)
+  const clearSession = useCallback(() => {
+    ls.remove(sessionKey(userId))
     setSession(null)
-    setResult(r)
+  }, [userId])
+
+  const showResult = useCallback((r, from = 'home') => {
+    setResult(normalizeResult(r))
+    setResultFrom(from)
     setView('result')
     window.scrollTo(0, 0)
-  }, [name])
+  }, [])
 
-  // Bila sesi tersimpan sudah lewat waktu saat aplikasi dibuka, langsung nilai.
+  const begin = async (args) => {
+    setBusy(true)
+    try {
+      const d = await rpc('start_exam', args)
+      const now = Date.now()
+      persistSession({
+        id: d.sessionId, mode: d.mode, title: d.title, questions: d.questions,
+        answers: {}, doubts: [], current: 0, startedAt: now, endAt: now + d.durationSec * 1000, durationSec: d.durationSec,
+      })
+      setView('exam')
+      window.scrollTo(0, 0)
+    } catch (e) {
+      notify(`Gagal memulai ujian: ${errMsg(e)}`, 'error', 7000)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const startExam = (modeKey, topics) => {
+    lastConfigRef.current = { modeKey, topics }
+    begin({ p_mode: modeKey, p_topics: topics, p_count: MODES[modeKey].count })
+  }
+
+  const submitExam = useCallback(async (s, timeUp) => {
+    setSubmitState({ status: 'sending', session: s, timeUp })
+    try {
+      const r = await rpc('submit_exam', { p_session: s.id, p_answers: s.answers, p_doubts: s.doubts, p_time_up: !!timeUp })
+      clearSession()
+      setSubmitState(null)
+      showResult(r)
+      loadHistory()
+    } catch (e) {
+      setSubmitState({ status: 'error', session: s, timeUp, message: errMsg(e) })
+    }
+  }, [clearSession, showResult, loadHistory])
+
+  // Sesi tersimpan yang sudah lewat waktu saat aplikasi dibuka → kumpulkan otomatis.
   useEffect(() => {
-    if (session && view === 'home' && session.endAt <= Date.now()) {
+    if (session && session.endAt <= Date.now()) {
       submitExam(session, true)
       notify('Waktu ujian sebelumnya telah habis, jawaban dikumpulkan otomatis.', 'warning', 6000)
     }
@@ -1255,228 +758,205 @@ export default function App() {
 
   const retryWrong = (wrongItems) => {
     lastConfigRef.current = null
-    beginSession(createSession({
-      mode: 'retry',
-      title: 'Latihan Ulang Soal yang Salah',
-      questions: shuffle(wrongItems),
-      secondsPerQuestion: 60,
-    }))
+    begin({ p_mode: 'retry', p_ids: wrongItems.map((x) => x.id) })
   }
 
   const retrySame = () => {
     const cfg = lastConfigRef.current
     const modeKey = cfg?.modeKey || (result?.mode === 'topic' ? 'topic' : 'full')
-    const pool = cfg ? bank.filter((q) => cfg.topics.includes(q.topic)) : bank
-    startExam(modeKey, pool.length ? pool : bank)
+    const topics = cfg?.topics || Object.keys(counts).filter((t) => counts[t] > 0)
+    startExam(modeKey, topics)
   }
 
-  /* ---------- Manajemen JSON ---------- */
-
-  const handleImport = async (files) => {
+  const openAttempt = async (id, from = 'home') => {
     setBusy(true)
-    const report = { files: [], added: 0, duplicates: 0, invalid: 0, errors: [] }
     try {
-      const existing = new Set(bank.map((q) => q.key || questionKey(q.question)))
-      const toAdd = []
-      for (const file of files) {
-        const fr = { name: file.name, added: 0, duplicates: 0, invalid: 0, error: '' }
-        try {
-          const text = await file.text()
-          let data
-          try {
-            data = JSON.parse(text.replace(/^﻿/, '').trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, ''))
-          } catch (e) {
-            throw new Error(`JSON tidak valid: ${e.message}`)
-          }
-          const arr = Array.isArray(data) ? data : Array.isArray(data?.questions) ? data.questions : null
-          if (!arr) throw new Error('Struktur harus berupa array soal, atau objek dengan properti "questions".')
-          arr.forEach((raw, i) => {
-            const { item, error } = validateQuestion(raw, i)
-            if (error) {
-              fr.invalid++
-              if (report.errors.length < 30) report.errors.push(`${file.name} → ${error}`)
-              return
-            }
-            if (existing.has(item.key)) { fr.duplicates++; return }
-            existing.add(item.key)
-            toAdd.push({ ...item, uid: uid(), createdAt: new Date().toISOString(), source: file.name })
-            fr.added++
-          })
-        } catch (e) {
-          fr.error = e?.message || String(e)
-        }
-        report.files.push(fr)
-        report.added += fr.added
-        report.duplicates += fr.duplicates
-        report.invalid += fr.invalid
-      }
-      if (toAdd.length) {
-        // Simpan bertahap agar transaksi tetap ringan pada ribuan soal.
-        for (let i = 0; i < toAdd.length; i += 500) await idb.putMany(toAdd.slice(i, i + 500))
-        await reloadBank()
-        broadcast()
-      }
-      setImportReport(report)
+      showResult(await rpc('get_attempt_review', { p_attempt: id }), from)
     } catch (e) {
-      notify(`Import gagal: ${e?.message || e}`, 'error', 7000)
+      notify(`Gagal membuka pembahasan: ${errMsg(e)}`, 'error')
     } finally {
       setBusy(false)
     }
   }
 
-  const handleExport = async () => {
-    setBusy(true)
+  const clearHistory = async () => {
+    if (!window.confirm('Hapus seluruh riwayat latihan Anda? Tindakan ini tidak dapat dibatalkan.')) return
+    const { error } = await supabase.from('attempts').delete().eq('user_id', userId)
+    if (error) { notify(errMsg(error), 'error'); return }
+    setHistory([])
+    notify('Riwayat latihan dihapus.')
+  }
+
+  const rename = async (fullName) => {
     try {
-      const all = await idb.getAll()
-      if (!all.length) { notify('Bank soal kosong, tidak ada yang diekspor.', 'warning'); return }
-      const order = (name) => { const i = TOPICS.findIndex((t) => t.name === name); return i === -1 ? 99 : i }
-      const sorted = [...all].sort((a, b) => order(a.topic) - order(b.topic) || String(a.createdAt).localeCompare(String(b.createdAt)))
-      const stamp = new Date().toISOString().slice(0, 10)
-      downloadJSON(sorted.map(toExportShape), `backup-bank-soal-skb-ptp-${stamp}-${all.length}soal.json`)
-      notify(`${all.length} soal berhasil diekspor.`)
+      await rpc('update_my_profile', { p_full_name: fullName })
+      setProfile((p) => ({ ...p, full_name: fullName.slice(0, 80) }))
+      notify('Nama diperbarui.')
     } catch (e) {
-      notify(`Export gagal: ${e?.message || e}`, 'error', 7000)
-    } finally {
-      setBusy(false)
+      notify(errMsg(e), 'error')
     }
   }
 
-  const handleTemplate = () => {
-    try {
-      downloadJSON(TEMPLATE_JSON, 'template-bank-soal-skb-ptp.json')
-    } catch (e) {
-      notify(`Gagal mengunduh template: ${e?.message || e}`, 'error')
-    }
+  const logout = async () => {
+    if (session && !window.confirm('Ada ujian yang belum selesai. Progresnya tetap tersimpan di perangkat ini. Keluar sekarang?')) return
+    await supabase.auth.signOut()
   }
 
-  const doReset = async () => {
-    setBusy(true)
-    try {
-      const seed = await buildSeed()
-      await idb.clear()
-      await putInChunks(seed)
-      localStorage.setItem(LS_SEED_VERSION, String(SEED_VERSION))
-      await reloadBank()
-      broadcast()
-      notify(`Bank soal direset ke ${seed.length.toLocaleString('id-ID')} soal bawaan.`)
-    } catch (e) {
-      notify(`Reset gagal: ${e?.message || e}`, 'error', 7000)
-    } finally {
-      setBusy(false)
-      setResetStep(0)
-      setResetText('')
-    }
+  const goHomeFromResult = () => {
+    setView('home')
+    window.scrollTo(0, 0)
   }
 
-  const lastResult = view === 'home' ? ls.get(LS_KEYS.lastResult, null) : null
-
-  /* ---------- Render ---------- */
+  let page
+  if (view === 'exam' && session) {
+    page = <ExamPage session={session} name={profile.full_name} onChange={persistSession} onSubmit={submitExam} saveState={saveState} />
+  } else if (view === 'result' && result) {
+    page = (
+      <ResultPage
+        result={result}
+        onHome={goHomeFromResult}
+        onRetryWrong={retryWrong}
+        onRetrySame={retrySame}
+        readOnly={resultFrom === 'admin'}
+        homeLabel={resultFrom === 'admin' ? 'Kembali ke Panel Admin' : 'Kembali ke Beranda'}
+      />
+    )
+  } else if (hash.startsWith('#/admin')) {
+    page = (
+      <Suspense fallback={<Splash text="Memuat panel admin…" />}>
+        <AdminPage profile={profile} notify={notify} onOpenReview={(id) => openAttempt(id, 'admin')} onBankChanged={loadCounts} />
+      </Suspense>
+    )
+  } else {
+    page = (
+      <HomePage
+        counts={counts}
+        countsStatus={countsStatus}
+        loadError={loadError}
+        profile={profile}
+        onRename={rename}
+        history={history}
+        pendingSession={session && session.endAt > Date.now() ? session : null}
+        onStart={startExam}
+        onResume={() => setView('exam')}
+        onDiscardSession={() => { clearSession(); notify('Sesi ujian dibuang.') }}
+        onClearHistory={clearHistory}
+        onOpenAttempt={(id) => openAttempt(id)}
+        isAdmin={isAdmin}
+        onLogout={logout}
+        busy={busy}
+      />
+    )
+  }
 
   return (
     <>
-      {view === 'exam' && session ? (
-        <ExamPage session={session} name={name} setName={setName} onChange={persistSession} onSubmit={submitExam} saveState={saveState} />
-      ) : view === 'result' && result ? (
-        <ResultPage result={result} onHome={() => { setView('home'); window.scrollTo(0, 0) }} onRetryWrong={retryWrong} onRetrySame={retrySame} />
-      ) : (
-        <HomePage
-          bank={bank}
-          dbStatus={dbStatus}
-          dbError={dbError}
-          name={name}
-          setName={setName}
-          history={history}
-          pendingSession={session && session.endAt > Date.now() ? session : null}
-          onStart={startExam}
-          onResume={() => setView('exam')}
-          onDiscardSession={() => { ls.remove(LS_KEYS.session); setSession(null); notify('Sesi ujian dibuang.') }}
-          onImport={handleImport}
-          onExport={handleExport}
-          onTemplate={handleTemplate}
-          onReset={() => setResetStep(1)}
-          onClearHistory={() => { if (window.confirm('Hapus seluruh riwayat latihan?')) { ls.remove(LS_KEYS.history); ls.remove(LS_KEYS.lastResult); setHistory([]) } }}
-          hasLastResult={!!lastResult}
-          onOpenLastResult={() => { if (lastResult) { setResult(lastResult); setView('result'); window.scrollTo(0, 0) } }}
-          busy={busy}
-        />
-      )}
+      {page}
 
-      {/* Laporan import */}
-      <Modal
-        open={!!importReport}
-        onClose={() => setImportReport(null)}
-        title="Hasil Import Bank Soal"
-        tone={importReport?.added ? 'default' : 'warning'}
-        icon={<FileUp size={20} />}
-        wide
-        footer={<button className={btn.primary} onClick={() => setImportReport(null)}>Tutup</button>}
-      >
-        {importReport && (
-          <div className="space-y-4">
-            <div className="grid grid-cols-3 gap-2 text-center">
-              <div className="rounded-lg bg-emerald-50 dark:bg-emerald-950/40 p-3"><p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">{importReport.added}</p><p className="text-xs text-emerald-800 dark:text-emerald-200">Soal baru ditambahkan</p></div>
-              <div className="rounded-lg bg-amber-50 dark:bg-amber-950/40 p-3"><p className="text-2xl font-bold text-amber-600 dark:text-amber-400">{importReport.duplicates}</p><p className="text-xs text-amber-800 dark:text-amber-200">Duplikat dilewati</p></div>
-              <div className="rounded-lg bg-red-50 dark:bg-red-950/40 p-3"><p className="text-2xl font-bold text-red-600 dark:text-red-400">{importReport.invalid}</p><p className="text-xs text-red-800 dark:text-red-200">Tidak valid</p></div>
-            </div>
-            <div className="space-y-1.5">
-              {importReport.files.map((f) => (
-                <div key={f.name} className="flex items-start gap-2 rounded-lg border border-slate-200 dark:border-slate-700 p-2.5">
-                  <FileJson size={16} className={`mt-0.5 shrink-0 ${f.error ? 'text-red-500' : 'text-slate-400 dark:text-slate-500'}`} />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate font-medium text-slate-800 dark:text-slate-200">{f.name}</p>
-                    {f.error ? <p className="text-xs text-red-600 dark:text-red-400">{f.error}</p> : <p className="text-xs text-slate-500 dark:text-slate-400">+{f.added} baru • {f.duplicates} duplikat • {f.invalid} tidak valid</p>}
-                  </div>
-                </div>
-              ))}
-            </div>
-            {importReport.errors.length > 0 && (
-              <details className="rounded-lg bg-red-50 dark:bg-red-950/40 p-3 text-xs text-red-800 dark:text-red-200">
-                <summary className="cursor-pointer font-semibold">Detail kesalahan validasi ({importReport.errors.length}{importReport.invalid > importReport.errors.length ? '+' : ''})</summary>
-                <ul className="mt-2 list-disc space-y-1 pl-4">{importReport.errors.map((e, i) => <li key={i}>{e}</li>)}</ul>
-              </details>
-            )}
-            <p className="text-slate-600 dark:text-slate-400">Total bank soal sekarang: <b>{bank.length.toLocaleString('id-ID')}</b> soal.</p>
-          </div>
-        )}
+      <Modal open={submitState?.status === 'sending'} title="Mengirim jawaban…" icon={<LoaderCircle size={20} className="animate-spin" />}>
+        <p>Jawaban Anda sedang dinilai. Mohon jangan menutup halaman ini.</p>
       </Modal>
 
-      {/* Reset: konfirmasi ganda */}
       <Modal
-        open={resetStep === 1}
-        onClose={() => setResetStep(0)}
-        title="Reset bank soal?"
-        tone="danger"
-        icon={<Trash2 size={20} />}
-        footer={
-          <>
-            <button className={btn.secondary} onClick={() => setResetStep(0)}>Batal</button>
-            <button className={btn.danger} onClick={() => setResetStep(2)}>Ya, lanjutkan</button>
-          </>
-        }
-      >
-        <p>Seluruh <b>{bank.length.toLocaleString('id-ID')} soal</b> di IndexedDB akan dihapus dan diganti dengan soal bawaan (±2.080 soal latihan HOTS).</p>
-        <p className="mt-3 rounded-lg bg-amber-50 dark:bg-amber-950/40 p-3 text-amber-900 dark:text-amber-200">Disarankan melakukan <b>Export Backup Soal</b> terlebih dahulu.</p>
-        <button className={`${btn.secondary} mt-3 w-full`} onClick={handleExport}><Download size={16} /> Export Backup Sekarang</button>
-      </Modal>
-      <Modal
-        open={resetStep === 2}
-        onClose={() => { setResetStep(0); setResetText('') }}
-        title="Konfirmasi terakhir"
+        open={submitState?.status === 'error'}
+        title="Jawaban belum terkirim"
         tone="danger"
         icon={<TriangleAlert size={20} />}
         footer={
           <>
-            <button className={btn.secondary} onClick={() => { setResetStep(0); setResetText('') }}>Batal</button>
-            <button className={btn.danger} disabled={resetText.trim().toUpperCase() !== 'RESET' || busy} onClick={doReset}>
-              {busy ? <LoaderCircle size={16} className="animate-spin" /> : <Trash2 size={16} />} Hapus & Reset
-            </button>
+            <button className={btn.secondary} onClick={() => { setSubmitState(null); setView('home') }}>Kembali ke Beranda</button>
+            <button className={btn.primary} onClick={() => submitExam(submitState.session, submitState.timeUp)}><RotateCcw size={16} /> Coba Kirim Lagi</button>
           </>
         }
       >
-        <p>Tindakan ini tidak dapat dibatalkan. Ketik <b className="font-mono">RESET</b> untuk mengonfirmasi.</p>
-        <input autoFocus value={resetText} onChange={(e) => setResetText(e.target.value)} placeholder="RESET" className="mt-3 w-full rounded-lg border border-slate-300 dark:border-slate-600 px-3 py-2 font-mono outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200" />
+        <p>{submitState?.message}</p>
+        <p className="mt-3 rounded-lg bg-blue-50 dark:bg-blue-950/50 p-3 text-blue-900 dark:text-blue-200">Jawaban Anda tetap tersimpan di perangkat ini. Periksa koneksi internet lalu coba kirim lagi.</p>
+        {/sesi ujian tidak ditemukan|sudah dikumpulkan/i.test(submitState?.message || '') && (
+          <button className={`${btn.secondary} mt-3 w-full`} onClick={() => { clearSession(); setSubmitState(null); setView('home') }}>Buang sesi ini</button>
+        )}
       </Modal>
+    </>
+  )
+}
 
+/* =========================================================================
+ * APLIKASI UTAMA: autentikasi
+ * ========================================================================= */
+
+export default function App() {
+  const [auth, setAuth] = useState({ status: 'loading', user: null })
+  const [profile, setProfile] = useState(null)
+  const [profileError, setProfileError] = useState('')
+  const [recovery, setRecovery] = useState(false)
+  const [authNotice, setAuthNotice] = useState(null)
+  const [toast, setToast] = useState(null)
+  const notify = useCallback((message, type = 'success', duration) => setToast({ message, type, duration, at: Date.now() }), [])
+
+  // Bersihkan data versi lama (bank soal lokal) sekali saja.
+  useEffect(() => {
+    try {
+      ;['catptp.history', 'catptp.lastResult', 'catptp.session', 'catptp.seedVersion'].forEach((k) => localStorage.removeItem(k))
+      if (typeof indexedDB !== 'undefined') indexedDB.deleteDatabase('cat-skb-ptp')
+    } catch { /* abaikan */ }
+  }, [])
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => setAuth({ status: 'ready', user: data.session?.user ?? null }))
+    const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
+      if (event === 'PASSWORD_RECOVERY') setRecovery(true)
+      setAuth({ status: 'ready', user: s?.user ?? null })
+    })
+    return () => sub.subscription.unsubscribe()
+  }, [])
+
+  const userId = auth.user?.id
+  const loadProfile = useCallback(async () => {
+    if (!userId) { setProfile(null); return }
+    setProfileError('')
+    const { data, error } = await supabase.from('profiles').select('*').eq('id', userId).maybeSingle()
+    if (error) { setProfileError(errMsg(error)); return }
+    if (!data) { setProfileError('Profil akun tidak ditemukan. Pastikan skema database (supabase/schema.sql) sudah dijalankan.'); return }
+    if (!data.is_active) {
+      setAuthNotice({ tone: 'error', text: 'Akun Anda dinonaktifkan oleh admin. Hubungi admin untuk mengaktifkan kembali.' })
+      await supabase.auth.signOut()
+      return
+    }
+    setProfile(data)
+  }, [userId])
+
+  useEffect(() => {
+    // Ditunda agar tidak memanggil Supabase di dalam callback onAuthStateChange.
+    const t = setTimeout(loadProfile, 0)
+    return () => clearTimeout(t)
+  }, [loadProfile])
+
+  let content
+  if (auth.status === 'loading') {
+    content = <Splash />
+  } else if (recovery && auth.user) {
+    content = <AuthPage recovery onRecovered={() => { setRecovery(false); notify('Kata sandi berhasil diperbarui.') }} />
+  } else if (!auth.user) {
+    content = <AuthPage key={authNotice?.text || 'auth'} initialNotice={authNotice} />
+  } else if (profileError) {
+    content = (
+      <div className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-4 px-4 text-center">
+        <TriangleAlert className="text-amber-500" size={40} />
+        <p className="text-slate-700 dark:text-slate-300">{profileError}</p>
+        <div className="flex gap-2">
+          <button className={btn.secondary} onClick={() => supabase.auth.signOut()}><LogOut size={16} /> Keluar</button>
+          <button className={btn.primary} onClick={loadProfile}><RotateCcw size={16} /> Coba Lagi</button>
+        </div>
+      </div>
+    )
+  } else if (!profile || profile.id !== userId) {
+    content = <Splash text="Memuat profil…" />
+  } else {
+    content = <PracticeApp key={profile.id} profile={profile} setProfile={setProfile} notify={notify} />
+  }
+
+  return (
+    <>
+      {content}
       <Toast toast={toast} onClose={() => setToast(null)} />
     </>
   )
