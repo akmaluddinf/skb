@@ -13,6 +13,7 @@ import {
 } from './shared.jsx'
 
 const AdminPage = lazy(() => import('./AdminPage.jsx'))
+const MateriPage = lazy(() => import('./MateriPage.jsx'))
 
 /* =========================================================================
  * HALAMAN BERANDA
@@ -117,6 +118,15 @@ function HomePage({ counts, countsStatus, loadError, profile, onRename, history,
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           {/* Kolom kiri: mode & topik */}
           <section className="min-w-0 space-y-6 lg:col-span-2">
+            <a href="#/materi" className="group flex items-center gap-4 rounded-2xl bg-linear-to-r from-amber-50 to-orange-50 dark:from-amber-950/40 dark:to-orange-950/30 p-4 shadow-sm ring-1 ring-amber-200 dark:ring-amber-900 transition hover:ring-amber-400 sm:p-5">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-amber-500 text-white"><BookOpen size={24} /></span>
+              <div className="min-w-0 flex-1">
+                <h2 className="font-semibold text-slate-900 dark:text-slate-100">Ringkasan Materi Cepat</h2>
+                <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">Cheat sheet 4 pilar yang paling sering keluar: desain instruksional, teori belajar, prinsip multimedia Mayer, dan regulasi jabatan PTP.</p>
+              </div>
+              <ChevronRight size={20} className="shrink-0 text-amber-600 dark:text-amber-400 transition group-hover:translate-x-0.5" />
+            </a>
+
             <div className="rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-sm ring-1 ring-slate-200 dark:ring-slate-800 sm:p-5">
               <h2 className="mb-4 flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100"><Target size={18} className="text-blue-600 dark:text-blue-400" /> Pilih Mode Ujian</h2>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -824,6 +834,16 @@ function PracticeApp({ profile, setProfile, notify }) {
         readOnly={resultFrom === 'admin'}
         homeLabel={resultFrom === 'admin' ? 'Kembali ke Panel Admin' : 'Kembali ke Beranda'}
       />
+    )
+  } else if (hash.startsWith('#/materi')) {
+    page = (
+      <Suspense fallback={<Splash text="Memuat materi…" />}>
+        <MateriPage
+          busy={busy}
+          onBack={() => { window.location.hash = '' }}
+          onPractice={(topics) => { window.location.hash = ''; startExam('topic', topics) }}
+        />
+      </Suspense>
     )
   } else if (hash.startsWith('#/admin')) {
     page = (
