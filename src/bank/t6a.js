@@ -2,26 +2,26 @@
 export default [
   [
     "Menurut Everett Rogers, difusi inovasi didefinisikan sebagai ...",
-    "Proses ketika suatu inovasi dikomunikasikan melalui saluran tertentu dari waktu ke waktu di antara anggota suatu sistem sosial",
-    ["Proses produksi media pembelajaran secara massal", "Proses penjualan teknologi kepada sekolah", "Proses pelatihan guru dalam satu hari", "Proses evaluasi produk oleh ahli"],
+    "Proses inovasi dikomunikasikan melalui saluran tertentu dari waktu ke waktu di antara anggota sistem sosial",
+    ["Proses produksi media pembelajaran secara massal oleh lembaga pemerintah untuk seluruh sekolah", "Proses penjualan teknologi kepada sekolah", "Proses pelatihan guru dalam satu hari", "Proses evaluasi produk oleh ahli"],
     "Empat unsur utama difusi menurut Rogers: inovasi, saluran komunikasi, waktu, dan sistem sosial."
   ],
   [
     "Empat unsur utama difusi inovasi menurut Rogers adalah ...",
     "Inovasi, saluran komunikasi, waktu, dan sistem sosial",
-    ["Produk, harga, tempat, dan promosi", "Input, proses, output, dan outcome", "Analisis, desain, pengembangan, dan evaluasi", "Guru, siswa, kurikulum, dan sekolah"],
+    ["Pengetahuan, persuasi, keputusan, implementasi, dan konfirmasi", "Input, proses, output, dan outcome", "Analisis, desain, pengembangan, dan evaluasi", "Guru, siswa, kurikulum, dan sekolah"],
     "Rogers menekankan bahwa difusi melibatkan inovasi yang dikomunikasikan melalui saluran tertentu, dalam rentang waktu, di dalam sistem sosial."
   ],
   [
     "Menurut Rogers, suatu ide, praktik, atau objek dianggap sebagai inovasi apabila ...",
-    "Dipersepsikan baru oleh individu atau unit adopsi, terlepas dari kapan pertama kali ditemukan",
-    ["Baru ditemukan dalam satu tahun terakhir", "Menggunakan teknologi digital", "Diproduksi oleh perusahaan besar", "Telah diwajibkan oleh pemerintah"],
+    "Dipersepsikan baru oleh individu atau unit adopsi, kapan pun pertama kali ditemukan",
+    ["Baru ditemukan dalam satu tahun terakhir dan belum pernah digunakan di sekolah mana pun", "Menggunakan teknologi digital", "Diproduksi oleh perusahaan besar", "Telah diwajibkan oleh pemerintah"],
     "Kebaruan inovasi bersifat perseptual. LMS yang sudah lama ada tetap merupakan inovasi bagi guru yang belum mengenalnya."
   ],
   [
     "Lima atribut inovasi yang memengaruhi kecepatan adopsi menurut Rogers adalah ...",
-    "Keuntungan relatif, kesesuaian (kompatibilitas), kerumitan, dapat diujicobakan, dan dapat diamati",
-    ["Harga, kualitas, merek, desain, dan garansi", "Perhatian, relevansi, keyakinan, kepuasan, dan retensi", "Kecepatan, keamanan, kapasitas, kompatibilitas, dan kenyamanan", "Validitas, reliabilitas, objektivitas, praktikalitas, dan efektivitas"],
+    "Keuntungan relatif, kompatibilitas, kerumitan, dapat diujicobakan, dan dapat diamati",
+    ["Harga, kualitas, merek, desain, dan garansi", "Perhatian, relevansi, keyakinan, kepuasan, dan retensi", "Kecepatan, keamanan, kapasitas, kompatibilitas, dan kenyamanan pengguna", "Validitas, reliabilitas, objektivitas, praktikalitas, dan efektivitas"],
     "Atribut inovasi: relative advantage, compatibility, complexity, trialability, dan observability."
   ],
   [
@@ -39,7 +39,7 @@ export default [
   [
     "PTP menunjukkan data bahwa penggunaan bank soal digital menghemat waktu guru menyusun ujian hingga 60% dibandingkan cara manual. Atribut inovasi yang diperkuat adalah ...",
     "Keuntungan relatif (relative advantage)",
-    ["Kompatibilitas", "Kerumitan", "Dapat diujicobakan", "Dapat diamati"],
+    ["Kompatibilitas (compatibility)", "Kerumitan (complexity)", "Dapat diujicobakan (trialability)", "Dapat diamati (observability)"],
     "Keuntungan relatif adalah sejauh mana inovasi dianggap lebih baik dari praktik yang digantikannya."
   ],
   [
@@ -86,8 +86,8 @@ export default [
   ],
   [
     "Menurut Rogers, strategi pendampingan untuk kelompok laggards yang paling tepat adalah ...",
-    "Membangun kepercayaan secara personal, mengurangi ketidakpastian, dan menunjukkan bukti nyata manfaat dalam konteks mereka",
-    ["Memberi sanksi agar segera mengadopsi", "Mengabaikan mereka karena jumlahnya kecil", "Memberi materi teknis yang rumit", "Menjadikan mereka pelopor inovasi"],
+    "Membangun kepercayaan secara personal, mengurangi ketidakpastian, dan menunjukkan bukti manfaat nyata",
+    ["Memberi sanksi tegas agar mereka segera mengadopsi seperti kelompok lain di sekolah", "Mengabaikan mereka karena jumlahnya kecil", "Menunggu laggards mengadopsi sendiri setelah seluruh kelompok lain di sekolah selesai menggunakan inovasi", "Menjadikan mereka pelopor inovasi"],
     "Laggards memiliki resistensi tinggi terhadap ketidakpastian. Pendekatan personal dan bukti konkret lebih efektif daripada paksaan."
   ],
   [
@@ -117,13 +117,13 @@ export default [
   [
     "Menurut Rogers, saluran komunikasi yang paling efektif pada tahap pengetahuan (menciptakan kesadaran luas) adalah ...",
     "Media massa dan saluran digital berskala luas",
-    ["Pendampingan personal satu per satu", "Kunjungan rumah", "Diskusi kelompok kecil", "Coaching individual"],
+    ["Pendampingan personal satu per satu", "Pendampingan sejawat di sekolah oleh guru inti", "Diskusi kelompok kecil", "Coaching individual"],
     "Media massa efektif menciptakan kesadaran (knowledge), sedangkan saluran interpersonal lebih efektif membentuk dan mengubah sikap (persuasion)."
   ],
   [
     "Guru sudah mengetahui keberadaan inovasi melalui webinar nasional, tetapi belum yakin untuk menggunakannya. Saluran komunikasi yang paling efektif untuk tahap ini adalah ...",
-    "Komunikasi interpersonal, misalnya diskusi dengan rekan sejawat yang sudah berhasil menggunakan",
-    ["Iklan di televisi", "Spanduk di jalan raya", "Surat edaran massal", "Siaran radio nasional"],
+    "Komunikasi interpersonal, misalnya diskusi dengan rekan yang sudah berhasil menggunakan",
+    ["Media massa seperti iklan televisi dan siaran radio nasional yang menjangkau semua guru", "Spanduk di jalan raya", "Surat edaran massal", "Pengumuman di situs resmi"],
     "Saluran interpersonal, terutama dengan pihak yang mirip (homofili), lebih efektif dalam tahap persuasi."
   ],
   [
@@ -134,26 +134,26 @@ export default [
   ],
   [
     "Seorang PTP dari kementerian sulit meyakinkan guru di desa karena perbedaan bahasa, gaya komunikasi, dan latar belakang. Rogers menyebut kondisi ini ...",
-    "Heterofili, sehingga diperlukan perantara yang lebih dekat dengan guru, seperti guru inti lokal",
-    ["Homofili, sehingga komunikasi akan efektif", "Massa kritis", "Re-invensi", "Konfirmasi"],
+    "Heterofili, sehingga perlu perantara yang lebih dekat dengan guru, seperti guru inti lokal",
+    ["Homofili, sehingga komunikasi akan efektif bila pesan disampaikan lebih sering dan tegas", "Massa kritis", "Re-invensi", "Konfirmasi"],
     "Heterofili menghambat komunikasi. Change agent dapat bekerja melalui aide atau opinion leader lokal yang lebih homofil dengan sasaran."
   ],
   [
     "Dalam teori difusi, “change agent” adalah ...",
-    "Individu yang memengaruhi keputusan inovasi klien ke arah yang diinginkan oleh lembaga perubahan",
-    ["Pegawai yang menolak perubahan", "Siswa yang menggunakan media", "Vendor yang menjual perangkat", "Pejabat yang menandatangani kebijakan"],
+    "Individu yang memengaruhi keputusan inovasi klien ke arah yang diinginkan lembaga perubahan",
+    ["Pegawai yang menolak perubahan", "Siswa yang menggunakan media", "Vendor yang menjual perangkat dan menerima keuntungan dari setiap penjualan ke sekolah", "Pejabat yang menandatangani kebijakan"],
     "Change agent (misalnya PTP atau fasilitator) menjembatani lembaga perubahan dengan sistem klien."
   ],
   [
     "Menurut Rogers, keberhasilan change agent berhubungan positif dengan ...",
-    "Usaha yang dicurahkan, orientasi pada kebutuhan klien, empati, serta kerja sama dengan pemimpin opini",
-    ["Jumlah materi promosi yang dicetak", "Kemampuan memaksa klien", "Jarak sosial yang jauh dari klien", "Orientasi pada kepentingan lembaga semata"],
+    "Usaha yang dicurahkan, orientasi pada kebutuhan klien, empati, dan kerja sama dengan pemimpin opini",
+    ["Jumlah materi promosi yang dicetak dan dibagikan kepada setiap sekolah sasaran", "Kecepatan menyelesaikan program sesuai jadwal lembaga dan jumlah laporan kegiatan yang dikirim ke pusat", "Jarak sosial yang jauh dari klien", "Orientasi pada kepentingan lembaga semata"],
     "Change agent berhasil bila berorientasi pada klien, berempati, homofil, kredibel, dan bekerja melalui opinion leader."
   ],
   [
     "Pemimpin opini (opinion leader) dalam difusi inovasi adalah ...",
-    "Individu yang mampu memengaruhi sikap dan perilaku orang lain secara informal dengan frekuensi relatif tinggi",
-    ["Pejabat struktural tertinggi", "Pengembang inovasi", "Orang yang paling cepat mengadopsi", "Orang yang paling menolak inovasi"],
+    "Individu yang memengaruhi sikap dan perilaku orang lain secara informal dan relatif sering",
+    ["Pejabat struktural tertinggi yang berwenang mengeluarkan keputusan resmi organisasi", "Pengembang inovasi", "Orang yang paling cepat mengadopsi", "Orang yang paling menolak inovasi"],
     "Opinion leadership bersifat informal dan didapat dari kompetensi, aksesibilitas sosial, dan kesesuaian dengan norma sistem."
   ],
   [
@@ -170,8 +170,8 @@ export default [
   ],
   [
     "Inovasi platform diskusi daring guru baru terasa bermanfaat ketika banyak guru bergabung. Strategi difusi yang paling tepat untuk mencapai massa kritis adalah ...",
-    "Menargetkan kelompok yang sangat berpengaruh lebih dahulu dan memberi insentif awal agar jumlah pengguna cepat bertambah",
-    ["Menunggu guru bergabung dengan sendirinya", "Membatasi pengguna awal", "Fokus pada laggards terlebih dahulu", "Menyembunyikan jumlah pengguna"],
+    "Menargetkan kelompok berpengaruh lebih dahulu dan memberi insentif awal agar pengguna cepat bertambah",
+    ["Menunggu guru bergabung dengan sendirinya", "Mewajibkan semua guru bergabung serentak melalui surat edaran tanpa pendampingan atau contoh keberhasilan", "Fokus pada laggards terlebih dahulu karena kelompok ini paling sulit diyakinkan", "Menyembunyikan jumlah pengguna"],
     "Pada inovasi interaktif, strategi mencapai critical mass meliputi menargetkan tokoh berpengaruh, membentuk persepsi bahwa banyak yang sudah menggunakan, dan insentif awal."
   ],
   [
@@ -182,26 +182,26 @@ export default [
   ],
   [
     "Seorang guru berhenti menggunakan aplikasi kuis karena kecewa dengan kinerjanya yang sering error. Rogers menyebut jenis keputusan ini ...",
-    "Diskontinuansi karena kekecewaan (disenchantment discontinuance)",
-    ["Diskontinuansi karena penggantian (replacement)", "Re-invensi", "Konfirmasi positif", "Persuasi"],
+    "Diskontinuansi kekecewaan (disenchantment)",
+    ["Diskontinuansi penggantian (replacement)", "Re-invensi (reinvention)", "Konfirmasi positif", "Persuasi"],
     "Diskontinuansi dapat berupa replacement (diganti inovasi lebih baik) atau disenchantment (berhenti karena tidak puas)."
   ],
   [
     "Seorang guru berhenti menggunakan aplikasi kuis A karena beralih ke aplikasi B yang lebih lengkap. Ini disebut ...",
-    "Diskontinuansi penggantian (replacement discontinuance)",
-    ["Diskontinuansi kekecewaan", "Re-invensi", "Laggard", "Heterofili"],
+    "Diskontinuansi penggantian (replacement)",
+    ["Diskontinuansi kekecewaan (disenchantment)", "Re-invensi (reinvention)", "Laggard", "Heterofili"],
     "Replacement discontinuance terjadi ketika inovasi ditinggalkan karena digantikan inovasi yang lebih baik."
   ],
   [
     "Jenis keputusan inovasi di mana sekolah mewajibkan semua guru menggunakan LMS berdasarkan keputusan kepala sekolah disebut ...",
-    "Keputusan inovasi otoritas (authority innovation-decision)",
-    ["Keputusan inovasi opsional", "Keputusan inovasi kolektif", "Keputusan kontingen", "Keputusan individual"],
+    "Keputusan inovasi otoritas (authority)",
+    ["Keputusan inovasi opsional (optional)", "Keputusan inovasi kolektif (collective)", "Keputusan kontingen", "Keputusan individual"],
     "Rogers membedakan keputusan opsional (individu), kolektif (konsensus anggota), dan otoritas (oleh pihak berwenang)."
   ],
   [
     "Keputusan inovasi otoritas dapat mempercepat adopsi, tetapi risiko yang perlu diantisipasi PTP adalah ...",
-    "Adopsi bersifat formalitas dan rendahnya penerimaan sehingga implementasi tidak bermakna atau diskontinuansi",
-    ["Adopsi menjadi terlalu lambat", "Tidak ada guru yang menggunakan sama sekali", "Biaya inovasi menurun", "Inovasi otomatis berhasil"],
+    "Adopsi sekadar formalitas dan penerimaan rendah, sehingga implementasi tidak bermakna atau dihentikan",
+    ["Adopsi menjadi terlalu lambat karena setiap guru harus menyetujui keputusan itu lebih dulu", "Tidak ada guru yang menggunakan sama sekali", "Biaya inovasi menurun", "Inovasi otomatis berhasil"],
     "Adopsi yang dipaksakan tanpa penerimaan dapat menghasilkan kepatuhan semu; pendampingan diperlukan agar implementasi bermakna."
   ],
   [
@@ -213,61 +213,61 @@ export default [
   [
     "Rogers menyebut bahwa inovasi sering menghasilkan konsekuensi. Konsekuensi yang tidak diinginkan dari penggunaan platform daring, misalnya meningkatnya kesenjangan antara siswa yang memiliki dan tidak memiliki perangkat, termasuk konsekuensi ...",
     "Tidak diinginkan dan berdampak pada kesenjangan (equality)",
-    ["Diinginkan dan langsung", "Diantisipasi dan positif", "Netral tanpa dampak", "Dikehendaki oleh pengembang"],
+    ["Diinginkan dan langsung (desirable, direct)", "Diantisipasi dan positif bagi semua siswa", "Diinginkan dan tidak langsung karena memperluas akses belajar bagi semua siswa", "Dikehendaki oleh pengembang"],
     "Rogers membahas konsekuensi inovasi: diinginkan/tidak, langsung/tidak langsung, diantisipasi/tidak; inovasi juga dapat memperlebar kesenjangan."
   ],
   [
     "Seorang PTP merancang strategi diseminasi produk video pembelajaran ke seluruh provinsi. Langkah pertama yang paling tepat adalah ...",
-    "Mengidentifikasi sasaran, kebutuhan, dan saluran yang mereka gunakan sebelum menentukan strategi komunikasi",
-    ["Mengunggah video ke semua platform tanpa rencana", "Mencetak brosur sebanyak mungkin", "Menunggu permintaan dari sekolah", "Mengirim video melalui pos"],
+    "Mengidentifikasi sasaran, kebutuhan, dan saluran yang mereka gunakan sebelum menyusun strategi",
+    ["Mengunggah video ke semua platform sekaligus tanpa rencana agar jangkauannya seluas mungkin", "Mencetak brosur sebanyak mungkin", "Menunggu permintaan dari sekolah", "Mengirim video melalui pos"],
     "Strategi diseminasi efektif dimulai dari analisis sasaran (audience analysis) dan saluran komunikasinya."
   ],
   [
     "Perbedaan diseminasi dan difusi yang paling tepat adalah ...",
-    "Diseminasi adalah penyebaran yang direncanakan dan disengaja, sedangkan difusi dapat terjadi secara spontan melalui jaringan sosial",
-    ["Keduanya sama persis", "Diseminasi selalu spontan, difusi selalu terencana", "Diseminasi hanya untuk produk cetak", "Difusi hanya untuk produk digital"],
+    "Diseminasi adalah penyebaran terencana dan disengaja, sedangkan difusi bisa spontan lewat jaringan sosial",
+    ["Keduanya sama persis", "Diseminasi selalu spontan melalui jaringan sosial, sedangkan difusi selalu terencana oleh lembaga", "Diseminasi hanya untuk produk cetak", "Difusi hanya untuk produk digital"],
     "Diseminasi adalah upaya sengaja menyebarkan inovasi; difusi mencakup penyebaran spontan maupun terencana."
   ],
   [
     "Seorang PTP menyusun materi sosialisasi produk e-modul. Pesan yang paling meyakinkan bagi guru adalah ...",
     "Testimoni guru yang berhasil, contoh penggunaan di kelas, dan bukti peningkatan hasil belajar",
-    ["Daftar spesifikasi teknis perangkat lunak", "Sejarah pengembangan e-modul", "Daftar nama tim pengembang", "Biaya produksi e-modul"],
+    ["Daftar spesifikasi teknis perangkat lunak beserta persyaratan minimum perangkat keras", "Sejarah pengembangan e-modul", "Daftar nama tim pengembang", "Biaya produksi e-modul"],
     "Pesan diseminasi efektif menonjolkan manfaat nyata dan bukti dari pengguna yang mirip dengan sasaran."
   ],
   [
     "Model diseminasi berjenjang (cascade) sering digunakan dalam pelatihan guru. Risiko utama model ini adalah ...",
-    "Penurunan kualitas pesan (dilusi) pada setiap jenjang pengimbasan",
-    ["Biaya yang terlalu besar", "Jangkauan yang terlalu sempit", "Waktu pelaksanaan terlalu singkat", "Peserta terlalu sedikit"],
+    "Penurunan kualitas pesan (dilusi) di setiap jenjang",
+    ["Biaya yang terlalu besar bagi penyelenggara pusat", "Jangkauan yang terlalu sempit", "Waktu pelaksanaan terlalu singkat", "Peserta terlalu sedikit"],
     "Model cascade efisien menjangkau banyak orang, tetapi kualitas dapat menurun di tiap jenjang; diperlukan materi standar dan pendampingan."
   ],
   [
     "Untuk mengurangi penurunan kualitas dalam model pelatihan berjenjang, strategi yang paling tepat adalah ...",
-    "Menyediakan paket materi standar, pelatihan fasilitator yang kuat, dan pendampingan serta pemantauan pada setiap jenjang",
-    ["Mempersingkat pelatihan di setiap jenjang", "Menghapus materi tertulis", "Membiarkan setiap jenjang mengubah materi sesukanya", "Menghapus evaluasi"],
+    "Paket materi standar, pelatihan fasilitator yang kuat, serta pendampingan dan pemantauan tiap jenjang",
+    ["Mempersingkat pelatihan di setiap jenjang", "Menghapus materi tertulis", "Membiarkan setiap jenjang mengubah materi sesukanya agar sesuai dengan kondisi daerah", "Menghapus evaluasi"],
     "Materi baku, fasilitator kompeten, serta monitoring menjaga mutu dalam cascade training."
   ],
   [
     "Program Training of Trainers (ToT) dalam difusi teknologi pembelajaran bertujuan ...",
-    "Menyiapkan pelatih yang kompeten untuk melatih dan mendampingi guru lain di wilayahnya",
-    ["Melatih semua guru secara langsung", "Menggantikan pengembang inovasi", "Mengurangi jumlah guru", "Membuat produk inovasi baru"],
+    "Menyiapkan pelatih kompeten untuk melatih dan mendampingi guru lain di wilayahnya",
+    ["Melatih semua guru secara langsung oleh narasumber pusat dalam satu kegiatan besar", "Menggantikan pengembang inovasi", "Mengurangi jumlah guru", "Membuat produk inovasi baru"],
     "ToT membangun kapasitas lokal sehingga penyebaran inovasi dapat lebih luas dan berkelanjutan."
   ],
   [
     "Seorang PTP menyelenggarakan bimbingan teknis (bimtek) penggunaan LMS. Desain bimtek yang paling efektif untuk mendorong adopsi adalah ...",
-    "Praktik langsung dengan konteks kelas peserta, menghasilkan produk yang dapat langsung digunakan, dan tindak lanjut pendampingan",
-    ["Ceramah tentang sejarah LMS", "Demonstrasi oleh narasumber tanpa praktik peserta", "Pembagian modul tanpa sesi praktik", "Ujian hafalan menu LMS"],
+    "Praktik langsung sesuai konteks kelas, menghasilkan produk siap pakai, dan pendampingan lanjutan",
+    ["Ceramah tentang sejarah LMS", "Demonstrasi lengkap oleh narasumber tanpa kesempatan peserta mencoba sendiri", "Pembagian modul tanpa sesi praktik", "Pelatihan daring mandiri berisi video tutorial setiap menu LMS yang ditonton guru di luar jam kerja"],
     "Bimtek yang berorientasi praktik dan produk nyata, disertai tindak lanjut, meningkatkan peluang implementasi."
   ],
   [
     "Setelah bimtek, banyak guru tidak menerapkan materi di kelas. Upaya tindak lanjut yang paling efektif adalah ...",
-    "Pendampingan berkelanjutan di sekolah atau daring, komunitas praktik, dan dukungan teknis saat penerapan",
-    ["Mengulang bimtek yang sama", "Memberikan sertifikat tambahan", "Memberi sanksi kepada guru", "Menghentikan program"],
+    "Pendampingan berkelanjutan, komunitas praktik, dan dukungan teknis saat penerapan",
+    ["Mengulang bimtek yang sama dengan narasumber dan materi yang persis seperti sebelumnya", "Memberikan sertifikat tambahan", "Memberi sanksi kepada guru", "Menghentikan program"],
     "Penerapan memerlukan dukungan berkelanjutan; transfer pelatihan meningkat dengan coaching dan komunitas praktik."
   ],
   [
     "Seorang PTP mendampingi guru menggunakan model coaching GROW. Urutan tahapan GROW adalah ...",
     "Goal, Reality, Options, Will (Way forward)",
-    ["Grow, Reflect, Organize, Work", "Goal, Review, Observe, Write", "Guide, Respond, Offer, Wait", "Gather, Read, Obtain, Win"],
+    ["Grow, Reflect, Organize, Work", "Goal, Review, Observe, Write", "Guide, Respond, Offer, Wait", "Gather data, Reflect, Observe, Write plan"],
     "Model GROW: menetapkan tujuan, memahami kondisi saat ini, mengeksplorasi pilihan, dan menetapkan komitmen tindakan."
   ],
   [

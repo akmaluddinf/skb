@@ -32,6 +32,18 @@ create table if not exists public.questions (
 );
 create index if not exists questions_topic_idx on public.questions (topic) where is_active;
 
+-- Penanda soal yang pernah diubah admin: tidak ditimpa saat sinkronisasi bank bawaan.
+-- Saat kolom pertama kali dibuat, soal yang pernah diperbarui setelah dibuat dianggap sudah diubah admin.
+do $$
+begin
+  if not exists (select 1 from information_schema.columns
+                 where table_schema = 'public' and table_name = 'questions' and column_name = 'admin_edited') then
+    alter table public.questions add column admin_edited boolean not null default false;
+    update public.questions set admin_edited = true where updated_at > created_at + interval '1 minute';
+  end if;
+end
+$$;
+
 -- Kunci jawaban & pembahasan: hanya admin & fungsi penilaian yang bisa membaca.
 create table if not exists public.answer_keys (
   question_id bigint primary key references public.questions (id) on delete cascade,
@@ -355,6 +367,63 @@ begin
 end
 $$;
 
+-- Sinkronisasi bank soal bawaan: soal baru ditambahkan; soal bawaan yang sudah ada (dan belum
+-- diubah admin) diperbarui opsi, kunci, dan pembahasannya. Huruf kunci lama dipertahankan dengan
+-- menukar posisi opsi, agar pembahasan riwayat ujian (dinilai ulang per huruf) tetap konsisten.
+create or replace function public.admin_sync_bank(p_items jsonb)
+returns jsonb language plpgsql volatile security definer set search_path = public as $$
+declare
+  r record;
+  q record;
+  v_id bigint;
+  v_new text;
+  v_old text;
+  v_opts jsonb;
+  v_added int := 0;
+  v_updated int := 0;
+  v_same int := 0;
+  v_skipped int := 0;
+begin
+  if not public.is_admin() then raise exception 'Khusus admin' using errcode = '42501'; end if;
+  for r in
+    select * from jsonb_to_recordset(p_items) as x (topic text, question text, options jsonb, "correctAnswer" text, explanation text, key text, source text)
+  loop
+    v_new := upper(left(r."correctAnswer", 1));
+    select qq.id, qq.options, qq.topic, qq.source, qq.admin_edited, k.correct_answer, k.explanation
+      into q
+      from public.questions qq left join public.answer_keys k on k.question_id = qq.id
+     where qq.key = r.key;
+    if not found then
+      insert into public.questions (topic, question, options, key, source)
+      values (r.topic, r.question, r.options, r.key, r.source)
+      returning id into v_id;
+      insert into public.answer_keys (question_id, correct_answer, explanation)
+      values (v_id, v_new, coalesce(r.explanation, ''));
+      v_added := v_added + 1;
+    elsif q.admin_edited or q.source is distinct from 'bawaan' then
+      v_skipped := v_skipped + 1;
+    else
+      v_old := coalesce(q.correct_answer, v_new);
+      v_opts := r.options;
+      if v_old <> v_new then
+        v_opts := v_opts || jsonb_build_object(v_old, r.options -> v_new, v_new, r.options -> v_old);
+      end if;
+      if q.options = v_opts and q.topic = r.topic and q.correct_answer = v_old
+         and q.explanation = coalesce(r.explanation, '') then
+        v_same := v_same + 1;
+      else
+        update public.questions set options = v_opts, topic = r.topic where id = q.id;
+        insert into public.answer_keys (question_id, correct_answer, explanation)
+        values (q.id, v_old, coalesce(r.explanation, ''))
+        on conflict (question_id) do update set correct_answer = excluded.correct_answer, explanation = excluded.explanation;
+        v_updated := v_updated + 1;
+      end if;
+    end if;
+  end loop;
+  return jsonb_build_object('added', v_added, 'updated', v_updated, 'unchanged', v_same, 'skipped', v_skipped);
+end
+$$;
+
 -- Tambah (p_id null) atau ubah satu soal beserta kuncinya.
 create or replace function public.admin_save_question(
   p_id bigint, p_topic text, p_question text, p_options jsonb, p_correct text, p_explanation text, p_key text, p_active boolean default true
@@ -373,7 +442,8 @@ begin
     returning id into v_id;
   else
     update public.questions
-       set topic = p_topic, question = p_question, options = p_options, key = p_key, is_active = coalesce(p_active, true)
+       set topic = p_topic, question = p_question, options = p_options, key = p_key, is_active = coalesce(p_active, true),
+           admin_edited = true
      where id = v_id;
     if not found then raise exception 'Soal tidak ditemukan'; end if;
   end if;
@@ -519,6 +589,7 @@ grant execute on function public.submit_exam(uuid, jsonb, int[], boolean) to aut
 grant execute on function public.get_attempt_review(uuid) to authenticated;
 grant execute on function public.admin_import_questions(jsonb) to authenticated;
 grant execute on function public.admin_save_question(bigint, text, text, jsonb, text, text, text, boolean) to authenticated;
+grant execute on function public.admin_sync_bank(jsonb) to authenticated;
 grant execute on function public.admin_set_user(uuid, text, boolean) to authenticated;
 grant execute on function public.admin_set_password(uuid, text) to authenticated;
 grant execute on function public.admin_users() to authenticated;

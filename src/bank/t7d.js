@@ -26,8 +26,8 @@ export default [
   ],
   [
     "Indeks daya beda 0,50 pada soal kuis LMS sebaiknya ditafsirkan sebagai ...",
-    "Butir sangat baik dalam membedakan siswa berkemampuan tinggi dan rendah",
-    ["Butir harus dibuang", "Butir tidak membedakan", "Butir terlalu mudah", "Butir memiliki kunci salah"],
+    "Butir sangat baik membedakan siswa berkemampuan tinggi dan rendah",
+    ["Butir cukup dan masih perlu direvisi karena daya bedanya di bawah 0,70", "Butir harus dibuang", "Butir tidak membedakan", "Butir memiliki kunci salah"],
     "D ≥ 0,40 umumnya dikategorikan sangat baik."
   ],
   [
@@ -69,7 +69,7 @@ export default [
   [
     "Instrumen angket motivasi menghasilkan Cronbach's alpha 0,86. Interpretasi yang paling tepat adalah ...",
     "Konsistensi internal instrumen baik",
-    ["Instrumen tidak reliabel", "Instrumen pasti valid", "Instrumen harus dibuang", "Butir saling tidak berkaitan"],
+    ["Instrumen tidak reliabel", "Instrumen valid dan tidak perlu diuji lagi", "Instrumen harus dibuang", "Butir saling tidak berkaitan"],
     "Alpha ≥ 0,70 umumnya dapat diterima; 0,86 menunjukkan reliabilitas baik, namun reliabilitas tidak menjamin validitas."
   ],
   [
@@ -92,20 +92,20 @@ export default [
   ],
   [
     "Skor tes kemampuan desain media berkorelasi tinggi dengan penilaian kinerja nyata di tempat kerja enam bulan kemudian. Bukti validitas ini disebut ...",
-    "Validitas prediktif (berdasarkan kriteria)",
-    ["Validitas isi", "Validitas muka", "Validitas konkuren", "Reliabilitas antarpenilai"],
+    "Validitas prediktif (berbasis kriteria)",
+    ["Validitas konkuren (berbasis kriteria)", "Validitas isi", "Validitas muka", "Reliabilitas antarpenilai"],
     "Validitas prediktif menunjukkan kemampuan skor meramalkan kinerja di masa depan."
   ],
   [
     "Peserta uji coba menilai tampilan instrumen “kelihatannya” sesuai dengan apa yang diukur, tanpa analisis ahli. Bukti ini disebut ...",
     "Validitas muka (face validity)",
-    ["Validitas konstruk", "Validitas prediktif", "Reliabilitas", "Validitas kriteria"],
+    ["Validitas konstruk", "Validitas prediktif", "Validitas isi berdasarkan penilaian panel ahli", "Validitas kriteria"],
     "Validitas muka bersifat superfisial dan tidak cukup sebagai bukti validitas utama."
   ],
   [
     "Hasil uji t memberikan p = 0,08 dengan α = 0,05. Kesimpulan yang paling tepat adalah ...",
-    "Belum terdapat bukti cukup untuk menyatakan perbedaan signifikan",
-    ["Terbukti tidak ada perbedaan sama sekali", "Terdapat perbedaan signifikan", "Media pasti tidak efektif", "Data harus diubah"],
+    "Belum ada bukti cukup untuk menyatakan perbedaan signifikan",
+    ["Terbukti tidak ada perbedaan sama sekali antara kedua kelompok", "Terdapat perbedaan signifikan", "Media pasti tidak efektif", "Data harus diubah"],
     "Gagal menolak H0 tidak sama dengan membuktikan H0 benar."
   ],
   [
@@ -117,13 +117,13 @@ export default [
   [
     "Evaluasi dengan sampel sangat kecil gagal menemukan perbedaan padahal media sebenarnya efektif. Kesalahan ini disebut ...",
     "Kesalahan tipe II akibat kekuatan uji (power) rendah",
-    ["Kesalahan tipe I", "Regresi ke rata-rata", "Bias seleksi", "Efek kebaruan"],
+    ["Kesalahan tipe I akibat taraf signifikansi terlalu longgar", "Regresi ke rata-rata", "Bias seleksi", "Efek kebaruan"],
     "Sampel kecil menurunkan power sehingga meningkatkan peluang kesalahan tipe II."
   ],
   [
     "PTP membandingkan hasil belajar kelas eksperimen dan kontrol yang kemampuan awalnya berbeda. Teknik analisis yang paling tepat untuk mengendalikan perbedaan awal adalah ...",
     "ANCOVA dengan skor pretest sebagai kovariat",
-    ["Uji t berpasangan", "Uji chi-square", "Korelasi Pearson", "Analisis butir"],
+    ["Uji t berpasangan pada skor posttest kedua kelas", "Uji chi-square", "Korelasi Pearson", "Analisis butir"],
     "ANCOVA menyesuaikan skor posttest berdasarkan kemampuan awal."
   ],
   [
@@ -146,8 +146,8 @@ export default [
   ],
   [
     "Dalam uji usability, 8 dari 10 pengguna berhasil menyelesaikan tugas “mengunggah tugas” tanpa bantuan. Metrik ini disebut ...",
-    "Tingkat keberhasilan tugas (task success rate) sebesar 80%",
-    ["Tingkat kesalahan 80%", "Waktu penyelesaian 80 detik", "Skor SUS 80", "Net Promoter Score 80"],
+    "Tingkat keberhasilan tugas (task success rate) 80%",
+    ["Tingkat kesalahan (error rate) sebesar 80%", "Waktu penyelesaian 80 detik", "Skor SUS 80", "Net Promoter Score 80"],
     "Task success rate adalah persentase pengguna yang berhasil menyelesaikan tugas."
   ],
   [
@@ -159,19 +159,19 @@ export default [
   [
     "Skor SUS sebuah e-learning adalah 82. Interpretasi yang paling tepat adalah ...",
     "Usability baik, di atas rata-rata umum (sekitar 68)",
-    ["Usability buruk", "Usability sangat rendah", "Tidak dapat diinterpretasikan", "Sama dengan rata-rata"],
+    ["Usability di bawah rata-rata sehingga perlu perbaikan", "Usability buruk", "Tidak dapat diinterpretasikan", "Sama dengan rata-rata"],
     "Rata-rata SUS dari berbagai studi sekitar 68; skor 80-an tergolong baik."
   ],
   [
     "Dalam uji usability, PTP mencatat bahwa pengguna melakukan rata-rata 3 kesalahan saat mencoba mencari menu nilai. Tindak lanjut yang paling tepat adalah ...",
     "Menganalisis penyebab kesalahan dan memperbaiki penempatan atau label menu",
-    ["Melatih pengguna lebih lama tanpa mengubah desain", "Menyalahkan pengguna", "Menghapus menu nilai", "Mengabaikan data kesalahan"],
+    ["Melatih pengguna lebih lama tanpa mengubah desain karena menu sudah sesuai standar", "Menyalahkan pengguna", "Menghapus menu nilai", "Mengabaikan data kesalahan"],
     "Kesalahan berulang menunjukkan masalah desain antarmuka yang perlu diperbaiki."
   ],
   [
     "PTP menganalisis pengecoh soal: pengecoh C dipilih lebih banyak oleh kelompok atas dibanding kelompok bawah. Interpretasi yang paling tepat adalah ...",
-    "Pengecoh bermasalah; mungkin ambigu atau justru benar sehingga perlu ditelaah",
-    ["Pengecoh berfungsi sangat baik", "Pengecoh harus dijadikan kunci tanpa telaah", "Soal terlalu mudah", "Tidak ada masalah"],
+    "Pengecoh bermasalah; mungkin ambigu atau justru benar, sehingga perlu ditelaah",
+    ["Pengecoh berfungsi sangat baik karena berhasil menarik peserta dari kelompok atas", "Pengecoh harus dijadikan kunci tanpa telaah", "Soal terlalu mudah", "Tidak ada masalah"],
     "Pengecoh yang baik lebih banyak dipilih kelompok bawah; pola sebaliknya menandakan masalah."
   ],
   [
@@ -182,8 +182,8 @@ export default [
   ],
   [
     "Soal kuis daring memiliki indeks kesukaran 0,95. Keputusan yang paling tepat untuk tes diagnostik adalah ...",
-    "Meninjau ulang butir karena terlalu mudah dan kurang memberi informasi pembeda",
-    ["Mempertahankan sebagai butir terbaik", "Menjadikan butir kunci tes sumatif", "Menambah butir sejenis", "Menghapus semua butir mudah"],
+    "Meninjau ulang butir karena terlalu mudah dan kurang informatif",
+    ["Mempertahankan sebagai butir terbaik karena hampir semua siswa menguasainya", "Menjadikan butir kunci tes sumatif", "Menambah butir sejenis", "Menghapus semua butir mudah"],
     "Butir terlalu mudah memberi sedikit informasi tentang perbedaan kemampuan peserta."
   ],
   [
@@ -194,8 +194,8 @@ export default [
   ],
   [
     "Keunggulan teori respons butir dibanding teori tes klasik untuk bank soal adaptif adalah ...",
-    "Parameter butir relatif tidak bergantung pada sampel peserta sehingga butir dapat dipilih sesuai kemampuan",
-    ["Tidak memerlukan data peserta", "Lebih sederhana dihitung", "Tidak memerlukan kalibrasi", "Hanya untuk soal esai"],
+    "Parameter butir relatif tidak bergantung sampel sehingga butir dapat dipilih sesuai kemampuan",
+    ["Skor peserta selalu sama dengan skor mentah sehingga lebih mudah dijelaskan kepada guru", "Tidak memerlukan data peserta", "Tidak memerlukan kalibrasi", "Hanya untuk soal esai"],
     "Invariansi parameter IRT memungkinkan tes adaptif berbasis komputer."
   ],
   [
@@ -207,7 +207,7 @@ export default [
   [
     "Hasil evaluasi menunjukkan perbedaan signifikan (p < 0,01) tetapi effect size sangat kecil (d = 0,1) pada sampel 5.000 siswa. Interpretasi yang paling tepat adalah ...",
     "Perbedaan signifikan secara statistik tetapi dampak praktisnya kecil",
-    ["Media sangat efektif", "Tidak ada perbedaan sama sekali", "Sampel terlalu kecil", "Hasil pasti salah"],
+    ["Media sangat efektif karena nilai p jauh di bawah 0,01", "Tidak ada perbedaan sama sekali", "Sampel terlalu kecil", "Perbedaan tidak signifikan karena ukuran efek kecil sehingga media tidak berpengaruh"],
     "Sampel besar dapat membuat perbedaan kecil menjadi signifikan; effect size menunjukkan besarnya dampak."
   ],
   [
@@ -224,26 +224,26 @@ export default [
   ],
   [
     "Hasil ANOVA menunjukkan perbedaan signifikan di antara tiga jenis media. Langkah analisis selanjutnya adalah ...",
-    "Uji lanjut (post hoc) untuk mengetahui pasangan kelompok mana yang berbeda",
-    ["Langsung menyimpulkan media terbaik dari rata-rata", "Mengulang ANOVA", "Uji normalitas ulang", "Menghapus kelompok terendah"],
+    "Uji lanjut (post hoc) untuk mengetahui pasangan yang berbeda",
+    ["Langsung menyimpulkan media terbaik dari rata-rata tertinggi", "Mengulang ANOVA", "Uji normalitas ulang", "Menghapus kelompok terendah"],
     "ANOVA hanya menunjukkan adanya perbedaan; post hoc mengidentifikasi letak perbedaannya."
   ],
   [
     "Sebuah tes memiliki reliabilitas 0,64. Bila PTP ingin menaikkan reliabilitas tanpa mengubah kualitas butir, langkah yang paling tepat adalah ...",
     "Menambah jumlah butir yang setara kualitasnya",
-    ["Mengurangi jumlah butir", "Memperpendek waktu tes", "Menambah butir yang tidak relevan", "Mengurangi jumlah peserta"],
+    ["Mengurangi jumlah butir", "Memperpanjang waktu tes tanpa menambah butir soal", "Menambah butir yang tidak relevan", "Mengurangi jumlah peserta"],
     "Menurut Spearman-Brown, menambah butir setara meningkatkan reliabilitas."
   ],
   [
     "Evaluasi validasi ahli media menghasilkan skor rata-rata 4,3 dari skala 5. Agar kesimpulan kelayakan lebih kuat, PTP juga perlu melaporkan ...",
-    "Catatan kualitatif ahli dan tindak lanjut revisi yang telah dilakukan",
-    ["Nama institusi ahli saja", "Foto ahli", "Jumlah halaman instrumen", "Biaya honor ahli"],
+    "Catatan kualitatif ahli dan tindak lanjut revisi yang dilakukan",
+    ["Nama institusi, jabatan, dan riwayat publikasi setiap ahli", "Foto ahli", "Jumlah halaman instrumen", "Biaya honor ahli"],
     "Skor kuantitatif perlu dilengkapi masukan kualitatif dan bukti revisi."
   ],
   [
     "PTP mengolah data angket kepuasan dengan skala Likert 1–5 lalu menghitung rata-rata per butir. Pertimbangan metodologis yang paling tepat adalah ...",
-    "Data Likert bersifat ordinal sehingga distribusi frekuensi/median juga perlu dilaporkan",
-    ["Data Likert selalu rasio", "Rata-rata selalu cukup", "Data Likert tidak dapat dianalisis", "Skala harus diubah menjadi 1–100"],
+    "Data Likert bersifat ordinal, jadi distribusi frekuensi/median juga perlu dilaporkan",
+    ["Data Likert bersifat rasio sehingga rata-rata saja sudah cukup untuk semua kesimpulan", "Rata-rata selalu cukup", "Data Likert tidak dapat dianalisis", "Skala harus diubah menjadi 1–100"],
     "Penggunaan rata-rata pada data Likert lazim, namun sifat ordinalnya perlu dipertimbangkan dalam pelaporan."
   ],
   [
@@ -260,8 +260,8 @@ export default [
   ],
   [
     "PTP menghitung bahwa biaya per peserta yang menyelesaikan kursus adalah Rp250.000 untuk program A dan Rp180.000 untuk program B, dengan capaian belajar setara. Kesimpulan evaluasi efisiensi adalah ...",
-    "Program B lebih efisien biaya untuk hasil yang setara",
-    ["Program A lebih efisien", "Keduanya sama efisien", "Tidak dapat dibandingkan sama sekali", "Program A lebih efektif"],
+    "Program B lebih efisien biaya untuk hasil setara",
+    ["Program A lebih efisien karena biayanya lebih tinggi", "Keduanya sama efisien", "Tidak dapat dibandingkan sama sekali", "Program A lebih efektif"],
     "Pada efektivitas setara, biaya per lulusan yang lebih rendah menunjukkan efisiensi lebih tinggi."
   ],
 ]

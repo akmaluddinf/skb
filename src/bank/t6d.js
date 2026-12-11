@@ -32,8 +32,8 @@ export default [
   ],
   [
     "Menurut Rogers, reinvensi dalam batas tertentu sebaiknya disikapi PTP dengan ...",
-    "Mengakomodasi adaptasi yang tetap menjaga komponen inti agar inovasi lebih sesuai konteks",
-    ["Melarang semua bentuk modifikasi", "Menghentikan difusi", "Menghukum pengguna yang memodifikasi", "Mengabaikan modifikasi apa pun"],
+    "Mengakomodasi adaptasi yang tetap menjaga komponen inti agar lebih sesuai konteks",
+    ["Melarang semua bentuk modifikasi agar inovasi diterapkan persis seperti rancangan awal", "Menghentikan difusi", "Menghukum pengguna yang memodifikasi", "Mengabaikan modifikasi apa pun"],
     "Reinvensi dapat meningkatkan adopsi dan keberlanjutan bila komponen esensial dipertahankan."
   ],
   [
@@ -45,13 +45,13 @@ export default [
   [
     "Meskipun homofili memudahkan komunikasi, ide baru sering masuk ke suatu kelompok melalui hubungan dengan individu yang berbeda. Konsep ini dikenal sebagai ...",
     "Kekuatan ikatan lemah (strength of weak ties)",
-    ["Bias pro-inovasi", "Diskontinuansi", "Kompatibilitas", "Reinvensi"],
+    ["Bias pro-inovasi (pro-innovation bias)", "Diskontinuansi", "Kompatibilitas", "Homofili kelompok (group homophily)"],
     "Granovetter menunjukkan bahwa ikatan lemah menjembatani kelompok dan membawa informasi baru."
   ],
   [
     "PTP ingin mengidentifikasi pemimpin opini guru di suatu kabupaten secara sistematis. Teknik yang paling tepat adalah ...",
-    "Teknik sosiometri, yaitu menanyakan kepada guru kepada siapa mereka biasanya meminta saran",
-    ["Memilih guru dengan pangkat tertinggi", "Memilih guru termuda", "Memilih guru yang paling sering memakai teknologi", "Memilih secara acak"],
+    "Sosiometri: menanyakan kepada guru kepada siapa mereka biasa meminta saran",
+    ["Memilih guru dengan pangkat dan golongan tertinggi di setiap sekolah", "Memilih guru termuda", "Memilih guru yang paling sering memakai teknologi", "Memilih secara acak"],
     "Sosiometri memetakan pola rujukan dalam jaringan untuk menemukan pemimpin opini."
   ],
   [
@@ -62,8 +62,8 @@ export default [
   ],
   [
     "Norma sistem sosial di sebuah sekolah sangat menghargai tradisi dan curiga pada perubahan. Dampaknya terhadap difusi inovasi adalah ...",
-    "Laju adopsi cenderung lebih lambat sehingga diperlukan strategi yang menekankan kompatibilitas dan bukti",
-    ["Adopsi akan lebih cepat", "Norma tidak berpengaruh", "Inovasi pasti ditolak selamanya", "Hanya innovators yang terpengaruh"],
+    "Laju adopsi cenderung lebih lambat, sehingga perlu menekankan kompatibilitas dan bukti",
+    ["Inovasi pasti ditolak selamanya sehingga difusi sebaiknya dihentikan di sekolah itu", "Adopsi akan lebih cepat", "Norma tidak berpengaruh", "Hanya innovators yang terpengaruh"],
     "Norma sistem sosial dapat menghambat atau mempercepat difusi."
   ],
   [
@@ -80,26 +80,26 @@ export default [
   ],
   [
     "Platform belajar digital lebih cepat diadopsi sekolah kota yang sudah memiliki infrastruktur sehingga kesenjangan dengan sekolah desa membesar. Strategi PTP yang paling tepat untuk mengurangi kesenjangan adalah ...",
-    "Memprioritaskan dukungan khusus bagi kelompok tertinggal, misalnya versi luring dan pendampingan intensif",
-    ["Memfokuskan sumber daya pada sekolah kota", "Membiarkan mekanisme alami", "Menunda difusi di semua sekolah", "Menghentikan platform"],
+    "Memprioritaskan dukungan khusus bagi kelompok tertinggal, misalnya versi luring dan pendampingan",
+    ["Memfokuskan sumber daya pada sekolah kota agar keberhasilannya dapat ditiru sekolah desa nanti", "Membiarkan mekanisme alami", "Menunda difusi di semua sekolah", "Menghentikan platform"],
     "Strategi difusi yang adil secara sengaja menyasar kelompok yang kurang beruntung."
   ],
   [
     "Konsep “preventive innovation” menurut Rogers (misalnya keamanan siber untuk guru) cenderung lambat diadopsi karena ...",
     "Manfaatnya berupa pencegahan kejadian yang belum tentu terjadi sehingga kurang terlihat",
-    ["Biayanya selalu sangat mahal", "Tidak dapat diujicobakan sama sekali", "Selalu bertentangan dengan nilai", "Tidak ada saluran komunikasi"],
+    ["Biayanya selalu sangat mahal dan tidak terjangkau oleh sebagian besar sekolah", "Tidak dapat diujicobakan sama sekali", "Selalu bertentangan dengan nilai", "Tidak ada saluran komunikasi"],
     "Keuntungan relatif inovasi preventif tertunda dan tidak kasatmata."
   ],
   [
     "Untuk mempercepat adopsi inovasi preventif seperti penggunaan kata sandi kuat, strategi difusi yang paling tepat adalah ...",
-    "Membuat manfaat terlihat melalui cerita kasus nyata, demonstrasi risiko, dan kemudahan penerapan",
-    ["Hanya mengirim surat edaran", "Mengandalkan regulasi tanpa sosialisasi", "Menunggu terjadinya insiden", "Menyembunyikan informasi risiko"],
+    "Membuat manfaat terlihat lewat kasus nyata, demonstrasi risiko, dan kemudahan penerapan",
+    ["Mengandalkan regulasi dan surat edaran tanpa sosialisasi atau pendampingan lanjutan", "Hanya mengirim surat edaran", "Menunggu terjadinya insiden", "Menyembunyikan informasi risiko"],
     "Meningkatkan observabilitas dan menurunkan kompleksitas mempercepat adopsi inovasi preventif."
   ],
   [
     "Dalam CBAM, Stages of Concern terdiri atas tingkat 0–6. Tingkat 0 “awareness” menggambarkan guru yang ...",
     "Tidak terlalu peduli atau terlibat dengan inovasi",
-    ["Ingin memperbaiki inovasi", "Fokus pada dampak bagi siswa", "Khawatir tentang pengaruh pada dirinya", "Fokus pada manajemen waktu"],
+    ["Sudah menggunakan inovasi secara rutin tanpa kendala", "Fokus pada dampak bagi siswa", "Khawatir tentang pengaruh pada dirinya", "Fokus pada manajemen waktu"],
     "Stages of Concern: 0 awareness, 1 informational, 2 personal, 3 management, 4 consequence, 5 collaboration, 6 refocusing."
   ],
   [
@@ -134,38 +134,38 @@ export default [
   ],
   [
     "Innovation Configuration Map dalam CBAM digunakan untuk ...",
-    "Menggambarkan variasi bentuk penerapan komponen inovasi, dari yang ideal hingga yang tidak diharapkan",
-    ["Menghitung biaya inovasi", "Mengukur kecemasan guru", "Memetakan jaringan sosial", "Menentukan harga lisensi"],
+    "Menggambarkan variasi bentuk penerapan komponen inovasi, dari ideal hingga tidak diharapkan",
+    ["Mengukur tingkat kecemasan guru pada setiap tahap kekhawatiran terhadap inovasi", "Menghitung biaya inovasi", "Memetakan jaringan sosial", "Menentukan harga lisensi"],
     "IC Map memperjelas seperti apa penerapan inovasi yang sesuai harapan dan variasinya."
   ],
   [
     "Michael Fullan membagi proses perubahan pendidikan menjadi tiga fase, yaitu ...",
-    "Inisiasi, implementasi, dan institusionalisasi (kelanjutan)",
-    ["Unfreezing, changing, refreezing", "Awareness, desire, knowledge", "Kesadaran, minat, adopsi", "Analisis, desain, evaluasi"],
+    "Inisiasi, implementasi, dan institusionalisasi",
+    ["Unfreezing, changing, dan refreezing", "Awareness, desire, knowledge", "Perencanaan, pelaksanaan, pemantauan, dan pelaporan", "Analisis, desain, evaluasi"],
     "Fullan: initiation, implementation, continuation/institutionalization."
   ],
   [
     "Fullan menyebut fenomena “implementation dip” dalam perubahan pendidikan. Artinya ...",
-    "Kinerja dan kepercayaan diri sering menurun sementara saat guru mulai menerapkan inovasi baru",
-    ["Inovasi selalu gagal", "Kinerja langsung meningkat", "Guru tidak perlu didampingi", "Inovasi harus dihentikan saat ada penurunan"],
+    "Kinerja dan kepercayaan diri sering turun sementara saat guru mulai menerapkan inovasi",
+    ["Inovasi harus dihentikan begitu terlihat ada penurunan kinerja guru di kelas", "Inovasi selalu gagal", "Kinerja langsung meningkat", "Guru tidak perlu didampingi"],
     "Penurunan sementara wajar dalam proses belajar hal baru; dukungan diperlukan untuk melewatinya."
   ],
   [
     "PTP melihat guru yang baru memakai LMS mengalami penurunan efisiensi kerja di bulan pertama. Respons yang paling tepat berdasarkan konsep implementation dip adalah ...",
     "Memberikan pendampingan intensif dan meyakinkan bahwa penurunan bersifat sementara",
-    ["Menghentikan penggunaan LMS", "Menyimpulkan LMS tidak efektif", "Memberi sanksi", "Mengurangi pendampingan"],
+    ["Menyimpulkan LMS tidak efektif dan kembali ke cara kerja manual sebelumnya", "Menghentikan penggunaan LMS", "Memberi sanksi", "Mengurangi pendampingan"],
     "Dukungan pada fase awal implementasi mencegah penghentian prematur."
   ],
   [
     "Analisis medan kekuatan (force field analysis) Lewin digunakan PTP untuk ...",
-    "Mengidentifikasi kekuatan pendorong dan penghambat perubahan agar strategi dapat menguatkan pendorong dan mengurangi penghambat",
-    ["Menghitung biaya inovasi", "Mengukur kualitas video", "Menentukan jadwal pelatihan", "Menilai butir soal"],
+    "Mengidentifikasi kekuatan pendorong dan penghambat perubahan untuk menyusun strategi",
+    ["Menghitung biaya inovasi", "Mengukur kualitas video", "Menentukan jadwal pelatihan berdasarkan ketersediaan waktu peserta", "Menyusun peringkat sekolah berdasarkan jumlah perangkat teknologi yang dimiliki setiap sekolah"],
     "Force field analysis membantu merancang strategi perubahan yang seimbang."
   ],
   [
     "Menurut Lewin, cara yang sering lebih efektif untuk menggerakkan perubahan adalah ...",
     "Mengurangi kekuatan penghambat dibanding hanya menambah tekanan pendorong",
-    ["Menambah tekanan sebesar mungkin", "Mengabaikan penghambat", "Menunggu penghambat hilang sendiri", "Menghapus semua pendorong"],
+    ["Menambah tekanan pendorong sebesar mungkin agar penghambat kalah", "Mengabaikan penghambat", "Menunggu penghambat hilang sendiri", "Menghapus semua pendorong"],
     "Menambah tekanan dapat memperkuat resistensi; mengurangi hambatan lebih efektif."
   ],
   [
@@ -177,7 +177,7 @@ export default [
   [
     "Pada implementasi platform baru, PTP mempublikasikan keberhasilan tiga sekolah dalam bulan pertama untuk membangun momentum. Langkah Kotter yang diterapkan adalah ...",
     "Menghasilkan kemenangan jangka pendek (short-term wins)",
-    ["Menciptakan urgensi", "Membentuk koalisi", "Melembagakan perubahan", "Membentuk visi"],
+    ["Menciptakan rasa urgensi (sense of urgency)", "Membentuk koalisi pemandu (guiding coalition)", "Melembagakan perubahan", "Mengomunikasikan visi perubahan (communicating the vision)"],
     "Kemenangan cepat yang terlihat memperkuat kredibilitas perubahan."
   ],
   [
@@ -206,8 +206,8 @@ export default [
   ],
   [
     "PTP ingin produk e-modulnya terus digunakan dan dikembangkan oleh guru setelah program berakhir. Strategi berbasis komunitas praktik yang paling tepat adalah ...",
-    "Memfasilitasi komunitas guru pengguna yang berbagi praktik, adaptasi, dan dukungan secara berkelanjutan",
-    ["Mengakhiri komunikasi setelah distribusi", "Membuat pelatihan satu kali saja", "Mengandalkan surat edaran", "Melarang modifikasi e-modul"],
+    "Memfasilitasi komunitas guru pengguna yang berbagi praktik, adaptasi, dan dukungan berkelanjutan",
+    ["Mengakhiri komunikasi setelah distribusi", "Membuat pelatihan satu kali saja", "Mengandalkan surat edaran", "Melarang modifikasi e-modul agar kualitas isi tetap terjaga sesuai rancangan pengembang"],
     "Komunitas praktik mendukung keberlanjutan dan inovasi berbasis pengguna."
   ],
   [
@@ -224,20 +224,20 @@ export default [
   ],
   [
     "Dalam implementasi inovasi, terdapat ketegangan antara fidelity (kesetiaan pada rancangan) dan adaptasi. Sikap PTP yang paling tepat adalah ...",
-    "Menjaga komponen inti tetap setia sambil mengizinkan adaptasi pada komponen pendukung sesuai konteks",
-    ["Mewajibkan penerapan identik di semua konteks", "Membebaskan adaptasi tanpa batas", "Menghindari evaluasi fidelity", "Menghentikan inovasi bila ada adaptasi"],
+    "Menjaga komponen inti tetap setia sambil mengizinkan adaptasi komponen pendukung",
+    ["Mewajibkan penerapan identik di semua konteks agar hasil evaluasi dapat dibandingkan", "Membebaskan adaptasi tanpa batas", "Menghindari evaluasi fidelity", "Menghentikan inovasi bila ada adaptasi"],
     "Ilmu implementasi menyarankan identifikasi komponen inti dan periferal inovasi."
   ],
   [
     "Scaling up inovasi secara “horizontal” berarti ...",
     "Memperluas penerapan inovasi ke lebih banyak sekolah atau wilayah",
-    ["Mengubah kebijakan nasional agar inovasi dilembagakan", "Menambah fitur inovasi", "Mengurangi jumlah pengguna", "Mengganti inovasi lama"],
+    ["Mengubah kebijakan nasional agar inovasi dilembagakan", "Memperdalam penerapan di sekolah yang sama agar praktik semakin melekat", "Mengurangi jumlah pengguna", "Mengganti inovasi lama"],
     "Scaling horizontal (replikasi/ekspansi) berbeda dari scaling vertikal (institusionalisasi kebijakan)."
   ],
   [
     "Program inovasi pembelajaran digital diadopsi ke dalam regulasi dan anggaran rutin dinas pendidikan. Jenis scaling up ini adalah ...",
     "Vertikal (institusional/kebijakan)",
-    ["Horizontal", "Fungsional", "Personal", "Spontan"],
+    ["Horizontal (perluasan jangkauan)", "Fungsional", "Personal", "Spontan"],
     "Scaling vertikal mengintegrasikan inovasi dalam kebijakan dan sistem kelembagaan."
   ],
   [
@@ -248,26 +248,26 @@ export default [
   ],
   [
     "Indikator keberlanjutan (sustainability) inovasi teknologi pembelajaran di sekolah yang paling kuat adalah ...",
-    "Inovasi tetap digunakan dan didanai oleh sekolah setelah dukungan proyek berakhir",
-    ["Banyaknya spanduk sosialisasi", "Jumlah peserta seminar peluncuran", "Banyaknya unduhan pada minggu pertama", "Liputan media saat peluncuran"],
+    "Inovasi tetap digunakan dan didanai sekolah setelah proyek berakhir",
+    ["Banyaknya unduhan pada minggu pertama dan liputan media saat peluncuran", "Banyaknya spanduk sosialisasi", "Jumlah peserta seminar peluncuran", "Jumlah sambutan pejabat"],
     "Keberlanjutan ditunjukkan oleh penggunaan dan dukungan sumber daya yang berlanjut."
   ],
   [
     "PTP memetakan pemangku kepentingan dengan grid kekuasaan-kepentingan. Kepala dinas yang memiliki pengaruh tinggi tetapi minat rendah terhadap inovasi sebaiknya ...",
-    "Dijaga kepuasannya (keep satisfied) melalui informasi ringkas tentang manfaat strategis",
-    ["Diabaikan", "Dilibatkan sangat intensif dalam detail teknis", "Diberi informasi minimal saja", "Dijadikan pengguna utama"],
+    "Dijaga kepuasannya (keep satisfied) lewat informasi ringkas tentang manfaat strategis",
+    ["Diabaikan", "Dilibatkan sangat intensif dalam detail teknis (manage closely) di setiap rapat", "Diberi informasi minimal saja", "Dijadikan pengguna utama"],
     "Grid power-interest: high power/low interest = keep satisfied; high power/high interest = manage closely."
   ],
   [
     "Dalam grid kekuasaan-kepentingan, guru pengguna yang sangat berminat tetapi pengaruhnya rendah sebaiknya ...",
     "Selalu diinformasikan dan dilibatkan dalam umpan balik (keep informed)",
-    ["Diabaikan", "Dikelola sangat ketat", "Tidak perlu diberi informasi", "Dikeluarkan dari program"],
+    ["Diabaikan", "Dikelola sangat ketat (manage closely) seperti pemangku kepentingan utama", "Tidak perlu diberi informasi", "Dikeluarkan dari program"],
     "Kelompok berkepentingan tinggi namun berpengaruh rendah perlu terus diberi informasi dan dilibatkan."
   ],
   [
     "Inovasi pembelajaran digital di madrasah memerlukan dukungan Kementerian Agama dan dinas terkait. Strategi difusi yang paling tepat adalah ...",
     "Membangun kemitraan lintas lembaga dengan pembagian peran yang jelas",
-    ["Menjalankan sendiri tanpa koordinasi", "Hanya bekerja sama dengan satu madrasah", "Menghindari pemangku kepentingan", "Menunggu instruksi tanpa inisiatif"],
+    ["Menjalankan sendiri tanpa koordinasi agar program bergerak lebih cepat", "Hanya bekerja sama dengan satu madrasah", "Menghindari pemangku kepentingan", "Menunggu instruksi tanpa inisiatif"],
     "Kemitraan memperluas jangkauan dan legitimasi difusi."
   ],
 ]

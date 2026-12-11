@@ -9,8 +9,8 @@ export default [
   ],
   [
     "Tim PTP telah menyelesaikan storyboard dan naskah video pembelajaran yang disetujui ahli materi. Menurut alur ADDIE, langkah berikutnya yang paling tepat adalah ...",
-    "Memproduksi aset media dan merakitnya menjadi prototipe pada tahap Development",
-    ["Mengulang analisis kebutuhan dari awal sebelum produksi", "Langsung melakukan evaluasi sumatif terhadap naskah", "Melatih fasilitator untuk menerapkan produk di sekolah", "Merumuskan kembali tujuan umum program"],
+    "Memproduksi aset media dan merakitnya menjadi prototipe (tahap Development)",
+    ["Mengulang analisis kebutuhan dari awal sebelum produksi untuk memastikan data masih mutakhir", "Langsung melakukan evaluasi sumatif terhadap naskah", "Melatih fasilitator untuk menerapkan produk di sekolah", "Merumuskan kembali tujuan umum program"],
     "Storyboard dan naskah adalah keluaran tahap Design. Tahap selanjutnya adalah Development: produksi aset, perakitan, dan pengujian prototipe. Pelatihan fasilitator termasuk Implementation."
   ],
   [
@@ -27,20 +27,20 @@ export default [
   ],
   [
     "Saat tahap Design, perancang menyadari data karakteristik peserta tidak cukup untuk memilih strategi pembelajaran. Sikap yang sesuai dengan penerapan ADDIE yang baik adalah ...",
-    "Melengkapi data analisis lalu menyesuaikan rancangan, karena ADDIE dapat dijalankan secara iteratif",
-    ["Melanjutkan desain berdasarkan asumsi agar jadwal tidak mundur", "Menunda masalah ini hingga evaluasi sumatif", "Mengganti ADDIE dengan model lain di tengah jalan", "Langsung memproduksi media lalu menunggu keluhan pengguna"],
+    "Melengkapi data analisis lalu menyesuaikan rancangan, karena ADDIE dapat iteratif",
+    ["Melanjutkan desain berdasarkan asumsi agar jadwal tidak mundur dan memperbaikinya nanti saat uji coba", "Menunda masalah ini hingga evaluasi sumatif", "Mengganti ADDIE dengan model lain di tengah jalan", "Langsung memproduksi media lalu menunggu keluhan pengguna"],
     "ADDIE tidak harus linear kaku. Bila keluaran tahap sebelumnya kurang, perancang kembali melengkapinya. Evaluasi dan revisi dapat terjadi di setiap tahap."
   ],
   [
     "Berikut adalah keluaran tahap Design dalam ADDIE, KECUALI ...",
     "Video pembelajaran final yang sudah dirender",
-    ["Rumusan tujuan pembelajaran", "Storyboard per adegan", "Rancangan instrumen asesmen", "Garis Besar Isi Media (GBIM)"],
+    ["Rumusan tujuan pembelajaran khusus", "Rancangan tampilan antarmuka dan alur navigasi (flowchart)", "Rancangan instrumen asesmen", "Garis Besar Isi Media (GBIM)"],
     "Video final adalah keluaran Development. Tujuan, GBIM, storyboard, dan rancangan asesmen merupakan cetak biru yang dihasilkan pada tahap Design."
   ],
   [
     "Ahli materi meninjau prototipe animasi sebelum diujicobakan kepada siswa. Tujuan utama kegiatan ini adalah ...",
-    "Menemukan kesalahan isi dan teknis lebih awal sebagai bagian dari evaluasi formatif",
-    ["Mengukur dampak jangka panjang program terhadap prestasi", "Menentukan keberlanjutan anggaran program", "Menggantikan uji coba kepada pengguna sasaran", "Menyusun tujuan umum pembelajaran"],
+    "Menemukan kesalahan isi dan teknis lebih awal (evaluasi formatif)",
+    ["Mengukur dampak jangka panjang program terhadap prestasi belajar siswa di sekolah sasaran", "Menentukan keberlanjutan anggaran program", "Menggantikan uji coba kepada pengguna sasaran", "Menyusun tujuan umum pembelajaran"],
     "Review ahli adalah evaluasi formatif: mencari dan memperbaiki kekurangan sebelum produk sampai ke pengguna. Review ahli tidak menggantikan uji coba kepada pengguna sasaran."
   ],
   [
@@ -51,8 +51,8 @@ export default [
   ],
   [
     "Analisis menunjukkan guru sebenarnya terampil memakai LMS, tetapi kinerjanya rendah karena koneksi internet sekolah sering terputus. Rekomendasi yang tepat pada tahap Analysis adalah ...",
-    "Mengusulkan solusi non-pembelajaran berupa perbaikan sarana, karena penyebabnya bukan kurangnya pengetahuan",
-    ["Segera memproduksi kursus daring tentang penggunaan LMS", "Menambah durasi pelatihan LMS bagi semua guru", "Membuat video motivasi tentang pentingnya LMS", "Melanjutkan ke tahap Design sesuai jadwal"],
+    "Mengusulkan solusi non-pembelajaran berupa perbaikan sarana, karena penyebabnya bukan kurang pengetahuan",
+    ["Segera memproduksi kursus daring tentang penggunaan LMS", "Menambah durasi pelatihan LMS bagi semua guru", "Membuat video motivasi tentang pentingnya LMS", "Mengusulkan pelatihan ulang LMS secara intensif agar guru lebih sabar saat koneksi terputus"],
     "Tidak semua kesenjangan kinerja diatasi dengan pembelajaran. Bila penyebabnya sarana, solusi yang tepat adalah intervensi non-pembelajaran. Pelatihan tambahan tidak akan menutup kesenjangan."
   ],
   [
@@ -102,25 +102,25 @@ export default [
   [
     "Rumusan tujuan berikut yang paling memenuhi unsur Behavior yang dapat diamati dan diukur adalah ...",
     "Peserta dapat mengklasifikasikan contoh media ke dalam kategori kerucut pengalaman Dale",
-    ["Peserta memahami konsep kerucut pengalaman Dale", "Peserta mengetahui jenis-jenis media pembelajaran", "Peserta menghayati pentingnya media dalam pembelajaran", "Peserta menyadari manfaat media pembelajaran"],
+    ["Peserta memahami konsep kerucut pengalaman Dale", "Peserta mengetahui jenis-jenis media pembelajaran", "Peserta menghayati pentingnya media dalam pembelajaran sehari-hari di kelas", "Peserta menyadari manfaat media pembelajaran"],
     "Behavior harus memakai kata kerja operasional yang dapat diamati, seperti mengklasifikasikan. Memahami, mengetahui, menghayati, dan menyadari tidak dapat diamati secara langsung."
   ],
   [
     "Pada langkah Select strategies, technology, media, and materials, guru tidak menemukan video yang sesuai tujuan. Urutan pertimbangan yang dianjurkan model ASSURE adalah ...",
-    "Memilih bahan yang tersedia, memodifikasi bahan yang ada, lalu merancang bahan baru bila keduanya tidak memadai",
-    ["Selalu merancang bahan baru agar orisinal", "Memakai video apa pun yang paling populer di internet", "Mengubah tujuan pembelajaran agar sesuai video yang ada", "Melewatkan media dan hanya berceramah"],
+    "Memilih bahan yang tersedia, memodifikasi bahan yang ada, lalu merancang baru bila keduanya tidak memadai",
+    ["Selalu merancang bahan baru agar orisinal", "Memakai video apa pun yang paling populer di internet", "Mengubah tujuan pembelajaran agar sesuai video yang ada", "Merekam ulang semua video pembelajaran sendiri meskipun sudah ada bahan yang dapat dimodifikasi"],
     "ASSURE menganjurkan efisiensi: gunakan yang tersedia, modifikasi bila perlu, dan rancang baru bila tidak ada yang memadai. Tujuan tidak boleh diubah demi menyesuaikan media."
   ],
   [
     "Contoh paling tepat penerapan langkah Require learner participation dalam ASSURE adalah ...",
-    "Setelah menonton video, siswa mengerjakan lembar kerja analisis kasus dan mendapat umpan balik langsung",
-    ["Guru menayangkan dua video berturut-turut tanpa jeda", "Guru menjelaskan ulang seluruh isi video secara lisan", "Siswa mencatat judul video di buku catatan", "Guru memeriksa kembali proyektor setelah pelajaran"],
+    "Setelah menonton video, siswa mengerjakan lembar kerja analisis kasus dan mendapat umpan balik",
+    ["Guru menayangkan dua video berturut-turut tanpa jeda", "Guru menjelaskan ulang seluruh isi video secara lisan", "Siswa menonton video lalu guru langsung melanjutkan ke materi berikutnya tanpa kegiatan", "Guru memeriksa kembali proyektor setelah pelajaran"],
     "Require learner participation menuntut keterlibatan aktif siswa (latihan, diskusi, praktik) disertai umpan balik, bukan sekadar menonton atau mendengar."
   ],
   [
     "Pada langkah Evaluate and revise dalam ASSURE, yang dievaluasi mencakup ...",
-    "Pencapaian tujuan oleh siswa serta efektivitas strategi, teknologi, dan media yang digunakan, sebagai dasar revisi",
-    ["Hanya nilai ujian akhir siswa", "Hanya kepuasan siswa terhadap tampilan media", "Kinerja guru untuk keperluan sanksi", "Harga perangkat teknologi yang dibeli sekolah"],
+    "Pencapaian tujuan oleh siswa serta efektivitas strategi, teknologi, dan media, sebagai dasar revisi",
+    ["Kelengkapan administrasi rencana pembelajaran guru dan kesesuaian jadwal dengan kalender", "Hanya kepuasan siswa terhadap tampilan media", "Kinerja guru untuk keperluan sanksi", "Harga perangkat teknologi yang dibeli sekolah"],
     "Evaluate and revise menilai hasil belajar dan proses, termasuk efektivitas media dan strategi, lalu hasilnya dipakai untuk merevisi pembelajaran berikutnya."
   ],
   [
@@ -131,14 +131,14 @@ export default [
   ],
   [
     "Situasi yang paling tepat untuk menggunakan model ASSURE adalah ...",
-    "Guru mata pelajaran merencanakan penggunaan video dan simulasi dalam satu rangkaian pertemuan di kelasnya",
-    ["Kementerian membangun sistem diklat nasional multi-tahun", "Tim pengembang membuat aplikasi LMS berskala provinsi", "Peneliti mengembangkan dan mendiseminasikan produk ke banyak daerah", "Unit kerja menyusun kebijakan anggaran teknologi pendidikan"],
+    "Guru merencanakan penggunaan video dan simulasi dalam rangkaian pertemuan di kelasnya",
+    ["Kementerian membangun sistem diklat nasional multi-tahun", "Lembaga menyusun model pelatihan berjenjang untuk ribuan guru dengan evaluasi bertahap", "Peneliti mengembangkan dan mendiseminasikan produk ke banyak daerah", "Unit kerja menyusun kebijakan anggaran teknologi pendidikan"],
     "ASSURE berorientasi pada guru/fasilitator yang mengintegrasikan media dan teknologi dalam pembelajaran di kelas. Pengembangan sistem besar lebih cocok dengan model sistemik seperti ADDIE atau Dick & Carey."
   ],
   [
     "Seorang guru membeli aplikasi kuis yang menarik, lalu baru memikirkan tujuan pembelajaran yang cocok dengan aplikasi itu. Menurut ASSURE, kesalahan guru adalah ...",
-    "Memilih media sebelum merumuskan tujuan, padahal tujuan harus ditetapkan lebih dulu sebagai dasar pemilihan media",
-    ["Menggunakan aplikasi kuis, karena kuis tidak termasuk media", "Tidak meminta izin kepala sekolah", "Tidak menggunakan media cetak", "Tidak melakukan evaluasi sumatif di awal"],
+    "Memilih media sebelum merumuskan tujuan, padahal tujuan menjadi dasar pemilihan media",
+    ["Menggunakan aplikasi kuis, karena kuis tidak termasuk media pembelajaran", "Tidak meminta izin kepala sekolah", "Tidak menggunakan media cetak", "Tidak melakukan evaluasi sumatif di awal"],
     "Dalam ASSURE, State standards and objectives mendahului Select. Media dipilih untuk mencapai tujuan, bukan tujuan disesuaikan dengan media."
   ],
   [
@@ -157,8 +157,8 @@ export default [
   ],
   [
     "Alasan model Dick & Carey menempatkan pengembangan instrumen asesmen sebelum strategi dan materi adalah ...",
-    "Agar asesmen selaras langsung dengan tujuan kinerja dan menjadi acuan dalam menyusun strategi serta materi",
-    ["Agar siswa dapat mengerjakan tes sebelum belajar", "Karena menyusun tes lebih mudah daripada menyusun materi", "Agar materi dapat disalin dari butir tes", "Karena evaluasi sumatif harus dilakukan pertama kali"],
+    "Agar asesmen selaras dengan tujuan kinerja dan menjadi acuan menyusun strategi serta materi",
+    ["Agar siswa dapat mengerjakan tes sebelum belajar", "Karena menyusun tes lebih mudah daripada menyusun materi", "Karena instrumen asesmen menentukan jumlah pertemuan dan anggaran yang dibutuhkan program", "Karena evaluasi sumatif harus dilakukan pertama kali"],
     "Tes acuan kriteria disusun dari tujuan kinerja sehingga keselarasan tujuan–asesmen–pembelajaran terjaga. Strategi dan materi kemudian dirancang untuk menyiapkan siswa mencapai kriteria itu."
   ],
   [
@@ -176,13 +176,13 @@ export default [
   [
     "Modul dicobakan di beberapa kelas nyata dengan guru sebagai pengajar dan dalam kondisi pembelajaran sebenarnya. Dalam Dick & Carey, ini adalah ...",
     "Uji lapangan (field trial) sebagai tahap akhir evaluasi formatif",
-    ["Evaluasi perorangan", "Evaluasi kelompok kecil", "Evaluasi sumatif oleh evaluator eksternal", "Analisis konteks pembelajaran"],
+    ["Evaluasi perorangan (one-to-one)", "Uji coba kepada ahli materi dan ahli media sebelum produk digunakan siswa", "Evaluasi sumatif oleh evaluator eksternal", "Analisis konteks pembelajaran"],
     "Uji lapangan menguji apakah materi efektif dalam konteks penggunaan sebenarnya. Ini masih evaluasi formatif, karena hasilnya dipakai untuk revisi."
   ],
   [
     "Keluaran utama langkah analisis instruksional dalam model Dick & Carey adalah ...",
-    "Peta keterampilan dan subketerampilan yang dibutuhkan untuk mencapai tujuan, beserta perilaku awal (entry behaviors)",
-    ["Daftar harga perangkat media", "Rumusan evaluasi sumatif", "Naskah dan storyboard media", "Jadwal pelaksanaan kelas"],
+    "Peta keterampilan dan subketerampilan untuk mencapai tujuan, beserta perilaku awal",
+    ["Daftar harga perangkat media", "Rumusan tujuan umum pembelajaran dan daftar media yang akan diproduksi tim", "Naskah dan storyboard media", "Jadwal pelaksanaan kelas"],
     "Analisis instruksional menguraikan tujuan menjadi langkah, keterampilan bawahan, dan perilaku awal yang harus sudah dimiliki siswa sebelum pembelajaran."
   ],
   [
@@ -193,32 +193,32 @@ export default [
   ],
   [
     "Pernyataan yang tepat tentang evaluasi sumatif dalam model Dick & Carey adalah ...",
-    "Menilai nilai dan efektivitas program setelah selesai, umumnya dilakukan evaluator eksternal dan dianggap di luar inti proses desain",
-    ["Dilakukan bersama tiga siswa untuk menemukan salah ketik", "Selalu menjadi langkah pertama sebelum analisis", "Bertujuan memperbaiki draf materi selama pengembangan", "Hanya mengukur kepuasan perancang terhadap produk"],
+    "Menilai nilai dan efektivitas program setelah selesai, umumnya oleh evaluator eksternal, di luar inti proses desain",
+    ["Dilakukan bersama tiga siswa untuk menemukan salah ketik", "Dilakukan perancang di tengah pengembangan untuk menguji kejelasan petunjuk kepada kelompok kecil", "Bertujuan memperbaiki draf materi selama pengembangan", "Hanya mengukur kepuasan perancang terhadap produk"],
     "Dick & Carey membedakan evaluasi formatif (untuk revisi) dari evaluasi sumatif (untuk keputusan nilai program). Evaluasi sumatif biasanya dilakukan pihak luar setelah program stabil."
   ],
   [
     "Data evaluasi formatif menunjukkan banyak siswa gagal pada satu subketerampilan karena belum menguasai prasyaratnya. Revisi yang paling sesuai dengan model Dick & Carey adalah ...",
-    "Meninjau kembali analisis instruksional dan perilaku awal, lalu menyesuaikan strategi dan materi",
-    ["Hanya mengganti warna dan huruf pada modul", "Menurunkan kriteria kelulusan pada tes", "Menghapus subketerampilan itu dari tes", "Mengulang evaluasi sumatif"],
+    "Meninjau ulang analisis instruksional dan perilaku awal, lalu menyesuaikan strategi dan materi",
+    ["Hanya mengganti warna dan huruf pada modul", "Menurunkan kriteria kelulusan pada tes", "Menghapus subketerampilan itu dari tes", "Menambah jumlah latihan soal pada keterampilan akhir tanpa meninjau prasyaratnya"],
     "Langkah revisi Dick & Carey memakai data formatif untuk memeriksa semua langkah sebelumnya. Kegagalan karena prasyarat menunjukkan masalah pada analisis instruksional dan perilaku awal."
   ],
   [
     "Jenis tes yang dikembangkan pada langkah pengembangan instrumen asesmen dalam Dick & Carey adalah ...",
     "Tes acuan kriteria (criterion-referenced test)",
-    ["Tes acuan norma (norm-referenced test)", "Tes bakat skolastik", "Tes kepribadian", "Angket kepuasan peserta"],
+    ["Tes acuan norma (norm-referenced test)", "Tes bakat skolastik", "Tes diagnostik gaya belajar (learning style inventory)", "Angket kepuasan peserta"],
     "Dick & Carey menekankan tes acuan kriteria: kinerja siswa dibandingkan dengan kriteria pada tujuan kinerja, bukan dengan kinerja siswa lain."
   ],
   [
     "Komponen strategi pembelajaran dalam model Dick & Carey meliputi ...",
     "Kegiatan pra-pembelajaran, penyajian isi, partisipasi peserta, asesmen, dan tindak lanjut",
-    ["Analisis kebutuhan, produksi, dan distribusi", "Preview, prepare, dan provide", "Define, design, develop, dan disseminate", "Reaksi, belajar, perilaku, dan hasil"],
+    ["Analisis kebutuhan, produksi, dan distribusi", "Penetapan tujuan, pemilihan media, produksi, dan uji coba di kelas oleh guru", "Define, design, develop, dan disseminate", "Reaksi, belajar, perilaku, dan hasil"],
     "Strategi pembelajaran Dick & Carey disusun dari lima komponen tersebut. 5P milik ASSURE, 4D milik Thiagarajan, dan reaksi–perilaku–hasil adalah level Kirkpatrick."
   ],
   [
     "Model Dick & Carey disebut pendekatan sistem karena ...",
-    "Komponennya saling terkait: keluaran satu langkah menjadi masukan langkah lain, dan revisi dilakukan berdasarkan data",
-    ["Wajib menggunakan komputer di setiap langkah", "Hanya dapat diterapkan oleh tim sistem informasi", "Tidak memerlukan analisis pembelajar", "Langkahnya dapat dikerjakan secara acak"],
+    "Komponennya saling terkait: keluaran satu langkah menjadi masukan langkah lain, dan revisi berbasis data",
+    ["Wajib menggunakan komputer di setiap langkah", "Hanya dapat diterapkan oleh tim sistem informasi", "Seluruh langkahnya berasal dari teori sistem komputer sehingga cocok untuk e-learning", "Model ini dikembangkan khusus untuk merancang sistem manajemen pembelajaran berbasis komputer di sekolah dasar"],
     "Pendekatan sistem memandang pembelajaran sebagai kesatuan komponen yang saling memengaruhi; perubahan pada satu komponen berdampak pada komponen lain."
   ],
   [
@@ -232,7 +232,7 @@ export default [
   [
     "Dalam penelitian pengembangan e-modul, tahap terakhir peneliti adalah menyebarluaskan produk yang sudah divalidasi ke sekolah lain. Model yang memiliki tahap ini secara eksplisit adalah ...",
     "4D (Define, Design, Develop, Disseminate)",
-    ["ASSURE", "Dick & Carey", "Kemp", "Model evaluasi Kirkpatrick"],
+    ["ASSURE", "Dick & Carey", "ADDIE (Analysis, Design, Development, Implementation)", "Model evaluasi Kirkpatrick"],
     "Model 4D dari Thiagarajan diakhiri tahap Disseminate (penyebarluasan). Model ini sering dipakai dalam penelitian pengembangan di Indonesia."
   ],
   [
@@ -249,8 +249,8 @@ export default [
   ],
   [
     "Perbedaan utama model ADDIE dan Dick & Carey adalah ...",
-    "ADDIE berupa kerangka umum lima tahap, sedangkan Dick & Carey lebih rinci dan preskriptif dengan sepuluh langkah",
-    ["ADDIE tidak memiliki tahap evaluasi, sedangkan Dick & Carey memilikinya", "Dick & Carey hanya untuk media cetak, ADDIE untuk media digital", "ADDIE dimulai dari evaluasi, Dick & Carey dari produksi", "Keduanya identik, hanya berbeda nama"],
+    "ADDIE kerangka umum lima tahap; Dick & Carey lebih rinci dan preskriptif dengan sepuluh langkah",
+    ["ADDIE tidak memiliki tahap evaluasi, sedangkan Dick & Carey memilikinya", "Dick & Carey hanya untuk media cetak, ADDIE untuk media digital", "ADDIE dimulai dari evaluasi, Dick & Carey dari produksi", "ADDIE mewajibkan evaluasi sumatif di setiap tahap, sedangkan Dick & Carey hanya di akhir"],
     "ADDIE adalah kerangka generik yang mendasari banyak model. Dick & Carey memerinci langkah, misalnya asesmen sebelum strategi dan evaluasi formatif tiga tahap."
   ],
   [

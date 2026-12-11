@@ -3,8 +3,8 @@
 export default [
   [
     "Seorang pegawai baru bertanya mengapa Pengembang Teknologi Pembelajaran digolongkan sebagai jabatan fungsional kategori keahlian, bukan keterampilan. Penjelasan yang paling tepat adalah ...",
-    "Pelaksanaan tugasnya menuntut penguasaan pengetahuan, metodologi, dan teknis analisis di bidang teknologi pembelajaran yang diperoleh dari pendidikan tinggi",
-    ["Tugasnya bersifat operasional dan prosedural sehingga cukup dengan pelatihan teknis", "Jabatan ini hanya dapat diisi oleh lulusan pendidikan profesi guru", "Jabatan ini berada langsung di bawah menteri sehingga statusnya lebih tinggi", "Seluruh kegiatannya berupa produksi media yang memerlukan keterampilan tangan"],
+    "Tugasnya menuntut penguasaan pengetahuan, metodologi, dan analisis teknologi pembelajaran yang diperoleh dari pendidikan tinggi",
+    ["Tugasnya bersifat operasional dan prosedural sehingga cukup dibekali pelatihan teknis tanpa latar pendidikan tinggi", "Jabatan ini hanya dapat diisi oleh lulusan pendidikan profesi guru yang telah bersertifikat pendidik", "Jabatan ini berada langsung di bawah menteri sehingga statusnya lebih tinggi daripada jabatan keterampilan", "Seluruh kegiatannya berupa produksi media yang terutama memerlukan keterampilan tangan dan peralatan"],
     "Jabatan fungsional keahlian menuntut kualifikasi profesional dengan dasar pengetahuan, metodologi, dan teknis analisis dari pendidikan tinggi. PTP melakukan analisis, perancangan, pengembangan, hingga evaluasi teknologi pembelajaran, sehingga termasuk kategori keahlian, bukan keterampilan yang bersifat operasional-prosedural."
   ],
   [
@@ -21,8 +21,8 @@ export default [
   ],
   [
     "Seorang PTP Ahli Pertama yang telah mencapai pangkat Penata Muda Tingkat I (III/b) ingin naik ke pangkat Penata (III/c). Konsekuensi yang harus dipahaminya adalah ...",
-    "Kenaikan ke III/c sekaligus merupakan kenaikan jenjang ke Ahli Muda, sehingga selain angka kredit juga harus memenuhi uji kompetensi dan ketersediaan kebutuhan jabatan",
-    ["Cukup memenuhi angka kredit kenaikan pangkat tanpa syarat lain", "Kenaikan pangkat ke III/c tidak memerlukan angka kredit karena berlaku otomatis setiap empat tahun", "Ia harus pindah ke jabatan pelaksana terlebih dahulu sebelum naik ke III/c", "Kenaikan ke III/c hanya dapat diberikan melalui pengangkatan inpassing"],
+    "Kenaikan ke III/c sekaligus kenaikan jenjang ke Ahli Muda, sehingga juga mensyaratkan uji kompetensi dan ketersediaan kebutuhan jabatan",
+    ["Cukup memenuhi angka kredit kenaikan pangkat, karena perpindahan ke III/c masih berada dalam jenjang Ahli Pertama", "Kenaikan ke III/c tidak memerlukan angka kredit karena berlaku otomatis setiap empat tahun masa kerja", "Ia harus pindah ke jabatan pelaksana terlebih dahulu, lalu kembali ke JF PTP setelah pangkatnya naik", "Kenaikan ke III/c hanya dapat diberikan melalui pengangkatan inpassing yang ditetapkan instansi pembina"],
     "Pangkat III/c merupakan pangkat awal jenjang Ahli Muda. Karena itu kenaikannya adalah kenaikan jenjang yang menurut ketentuan manajemen JF mensyaratkan angka kredit kumulatif kenaikan jenjang, lulus uji kompetensi, dan tersedianya kebutuhan (formasi) pada jenjang yang dituju."
   ],
   [
@@ -34,19 +34,19 @@ export default [
   [
     "Seorang PTP Ahli Pertama mendapat surat edaran instansi pembina mengenai pedoman teknis pelaksanaan tugas PTP. Salah satu tugas instansi pembina yang tercermin dari kegiatan tersebut adalah ...",
     "Menyusun pedoman formasi, standar kompetensi, dan petunjuk pelaksanaan serta petunjuk teknis jabatan fungsional",
-    ["Menetapkan besaran tunjangan jabatan fungsional setiap pegawai", "Menetapkan predikat kinerja tahunan setiap PTP di seluruh instansi", "Menerbitkan Nomor Induk Pegawai bagi PTP yang baru diangkat", "Memberhentikan PTP yang melanggar disiplin di instansi daerah"],
+    ["Menetapkan besaran tunjangan jabatan fungsional setiap pegawai berdasarkan hasil penilaian instansi pembina", "Menetapkan predikat kinerja tahunan setiap PTP di seluruh instansi pusat dan daerah secara terpusat", "Menerbitkan Nomor Induk Pegawai bagi PTP yang baru diangkat dari formasi CPNS", "Memberhentikan PTP yang melanggar disiplin di instansi daerah tanpa melalui pejabat pembina kepegawaian"],
     "Instansi pembina bertugas antara lain menyusun pedoman formasi, standar kompetensi, petunjuk pelaksanaan dan teknis, menyelenggarakan uji kompetensi, serta pembinaan. Tunjangan ditetapkan melalui Perpres, NIP oleh BKN, predikat kinerja oleh pejabat penilai di instansi masing-masing, dan pemberhentian oleh PPK instansi."
   ],
   [
     "Kedudukan PTP dalam struktur organisasi menurut ketentuan jabatan fungsional adalah ...",
-    "Berkedudukan sebagai pelaksana teknis fungsional di bidang teknologi pembelajaran yang bertanggung jawab kepada pejabat yang memiliki keterkaitan dengan pelaksanaan tugasnya",
-    ["Berkedudukan sebagai pejabat struktural yang memimpin unit kerja teknologi pembelajaran", "Berkedudukan langsung di bawah menteri tanpa melalui pejabat lain", "Berkedudukan sebagai staf administrasi yang membantu pejabat pengawas", "Berkedudukan sebagai tenaga pendidik yang bertanggung jawab kepada kepala sekolah"],
+    "Pelaksana teknis fungsional di bidang teknologi pembelajaran yang bertanggung jawab kepada pejabat terkait pelaksanaan tugasnya",
+    ["Pejabat struktural yang memimpin unit kerja teknologi pembelajaran dan membawahi para pelaksana teknis", "Pejabat yang berkedudukan langsung di bawah menteri tanpa melalui pejabat pimpinan tinggi di unit kerjanya", "Staf administrasi yang membantu pejabat pengawas dalam urusan ketatausahaan dan kearsipan unit kerja", "Tenaga pendidik yang bertanggung jawab kepada kepala sekolah atas pelaksanaan pembelajaran di kelas"],
     "Pejabat fungsional PTP berkedudukan sebagai pelaksana teknis fungsional dan bertanggung jawab langsung kepada pejabat pimpinan tinggi pratama, administrator, atau pengawas yang tugasnya berkaitan dengan pelaksanaan tugas JF PTP. PTP bukan jabatan struktural, bukan staf administrasi, dan bukan pendidik."
   ],
   [
     "Rudi, PTP Ahli Pertama, diminta kepala sekolah mitra untuk menggantikan guru yang sakit mengajar matematika selama satu semester penuh, dan berharap kegiatan itu dihitung sebagai kinerja PTP. Tanggapan yang paling tepat adalah ...",
-    "Mengajar di kelas bukan tugas jabatan PTP, sehingga fokus kinerja tetap pada kegiatan pengembangan teknologi pembelajaran sesuai SKP yang disepakati dengan atasan",
-    ["Menerima karena seluruh kegiatan di sekolah otomatis termasuk tugas PTP", "Menerima dan mencatatnya sebagai unsur utama dengan angka kredit tertinggi", "Menolak semua bentuk kerja sama dengan sekolah karena PTP hanya bekerja di kantor", "Menerima dan meminta sekolah mengeluarkan SK sebagai guru tetap"],
+    "Mengajar di kelas bukan tugas jabatan PTP, sehingga kinerja tetap difokuskan pada pengembangan teknologi pembelajaran sesuai SKP",
+    ["Menerima, karena seluruh kegiatan yang dilakukan di sekolah mitra otomatis dihitung sebagai tugas jabatan PTP", "Menerima dan mencatatnya sebagai unsur utama dengan angka kredit tertinggi karena berlangsung satu semester penuh", "Menolak semua bentuk kerja sama dengan sekolah karena PTP hanya boleh bekerja di lingkungan kantornya sendiri", "Menerima dan meminta sekolah mengeluarkan SK guru tetap agar kegiatan mengajar itu diakui sebagai kinerja"],
     "Tugas PTP adalah menganalisis, merancang, mengembangkan, menerapkan, mendifusikan, dan mengevaluasi teknologi pembelajaran, bukan mengajar mata pelajaran. Kerja sama dengan sekolah tetap relevan bila berbentuk pendampingan penerapan teknologi pembelajaran yang tercantum dalam SKP."
   ],
   [
@@ -87,14 +87,14 @@ export default [
   ],
   [
     "Seorang PTP Ahli Pertama sudah mengumpulkan angka kredit lebih dari 100 dan telah berpangkat III/b. Namun, instansinya belum memiliki kebutuhan (formasi) jabatan Ahli Muda. Kondisi yang paling tepat menggambarkan statusnya adalah ...",
-    "Ia belum dapat naik jenjang meskipun angka kredit cukup, karena kenaikan jenjang juga mensyaratkan ketersediaan kebutuhan jabatan dan lulus uji kompetensi",
-    ["Ia otomatis naik jenjang ke Ahli Muda karena angka kredit merupakan satu-satunya syarat", "Kelebihan angka kreditnya hangus dan harus dikumpulkan ulang dari nol", "Ia wajib pindah ke jabatan pelaksana sampai formasi tersedia", "Ia dapat langsung naik ke Ahli Madya untuk mengejar ketertinggalan"],
+    "Ia belum dapat naik jenjang meski angka kredit cukup, karena kenaikan jenjang juga mensyaratkan kebutuhan jabatan dan uji kompetensi",
+    ["Ia otomatis naik jenjang ke Ahli Muda karena angka kredit merupakan satu-satunya syarat kenaikan jenjang", "Kelebihan angka kreditnya hangus dan harus dikumpulkan ulang dari nol setelah formasi jabatan tersedia", "Ia wajib pindah ke jabatan pelaksana sampai formasi Ahli Muda tersedia di instansinya", "Ia dapat langsung naik ke Ahli Madya untuk mengejar ketertinggalan karena angka kreditnya sudah melampaui batas"],
     "Kenaikan jenjang JF mensyaratkan angka kredit kumulatif, lulus uji kompetensi, dan tersedianya kebutuhan jabatan. Tanpa formasi, kenaikan jenjang belum dapat dilakukan meskipun AK sudah memenuhi."
   ],
   [
     "PermenPANRB Nomor 1 Tahun 2023 mengubah cara memperoleh angka kredit jabatan fungsional. Perubahan paling mendasar dibandingkan pola sebelumnya adalah ...",
     "Angka kredit diperoleh dari konversi predikat kinerja tahunan, tidak lagi dari akumulasi butir kegiatan yang diajukan melalui DUPAK",
-    ["Angka kredit dihapus sepenuhnya sehingga kenaikan pangkat berlaku otomatis", "Angka kredit hanya dapat diperoleh dari pendidikan formal dan pelatihan", "Angka kredit ditetapkan oleh BKN berdasarkan masa kerja", "Angka kredit dihitung dari jumlah jam kerja yang tercatat pada presensi"],
+    ["Angka kredit dihapus sepenuhnya sehingga kenaikan pangkat berlaku otomatis berdasarkan masa kerja pegawai", "Angka kredit hanya dapat diperoleh dari pendidikan formal dan pelatihan yang diikuti selama satu tahun", "Angka kredit ditetapkan oleh BKN berdasarkan masa kerja dan golongan, tanpa melihat kinerja pegawai", "Angka kredit tetap diajukan melalui DUPAK, tetapi kini dinilai oleh atasan langsung tanpa Tim Penilai dan tanpa batas waktu pengajuan"],
     "PermenPANRB 1/2023 menyederhanakan penilaian JF: angka kredit berasal dari konversi predikat kinerja hasil evaluasi SKP. Mekanisme DUPAK berbasis butir kegiatan tidak lagi menjadi dasar utama."
   ],
   [
@@ -123,26 +123,26 @@ export default [
   ],
   [
     "Pada awal tahun, atasan menyampaikan bahwa ia mengharapkan PTP menghasilkan tiga prototipe multimedia interaktif yang lolos uji ahli. Dalam siklus pengelolaan kinerja PermenPANRB 6/2022, tahap ini disebut ...",
-    "Perencanaan kinerja, yaitu penyusunan SKP termasuk ekspektasi pimpinan",
-    ["Evaluasi kinerja periodik", "Pembinaan disiplin pegawai", "Penilaian angka kredit oleh tim penilai", "Pemberian penghargaan kinerja"],
+    "Perencanaan kinerja, yaitu penyusunan SKP beserta ekspektasi pimpinan",
+    ["Evaluasi kinerja periodik yang dilakukan pada akhir setiap triwulan", "Pembinaan disiplin pegawai sesuai ketentuan PP 94 Tahun 2021", "Penilaian angka kredit oleh tim penilai jabatan fungsional", "Pemberian penghargaan kinerja kepada pegawai yang berprestasi"],
     "Siklus pengelolaan kinerja meliputi perencanaan, pelaksanaan (dengan pemantauan dan pembinaan), serta penilaian/evaluasi kinerja. Penetapan ekspektasi dan target hasil kerja di awal periode merupakan bagian dari perencanaan kinerja (penyusunan SKP)."
   ],
   [
     "Di pertengahan tahun, atasan PTP rutin melakukan dialog untuk membahas hambatan produksi video dan memberikan umpan balik. Praktik ini dalam pengelolaan kinerja ASN disebut ...",
-    "Pembinaan kinerja melalui bimbingan kinerja dan umpan balik berkelanjutan",
-    ["Penjatuhan hukuman disiplin ringan", "Penilaian akhir kinerja tahunan", "Penetapan angka kredit kumulatif", "Pengusulan kenaikan jenjang"],
+    "Pembinaan kinerja melalui bimbingan dan umpan balik berkelanjutan",
+    ["Penjatuhan hukuman disiplin ringan berupa teguran lisan", "Penilaian akhir kinerja tahunan oleh pejabat penilai", "Penetapan angka kredit kumulatif oleh tim penilai", "Pengusulan kenaikan jenjang kepada pejabat yang berwenang"],
     "PermenPANRB 6/2022 menekankan dialog kinerja dan umpan balik berkelanjutan selama tahap pelaksanaan sebagai bentuk pembinaan kinerja, bukan sekadar penilaian di akhir tahun."
   ],
   [
     "Seorang PTP Ahli Pertama ingin menyusun indikator kinerja pada SKP untuk kegiatan pengembangan video pembelajaran. Rumusan indikator yang paling baik adalah ...",
-    "Tersusunnya 4 video pembelajaran yang lolos telaah ahli materi dan ahli media dengan skor minimal kategori layak",
-    ["Melaksanakan pengembangan video pembelajaran dengan sebaik-baiknya", "Hadir di kantor setiap hari kerja", "Mengikuti seluruh rapat yang diselenggarakan unit kerja", "Membantu atasan dalam kegiatan kantor"],
+    "Tersusunnya 4 video pembelajaran yang lolos telaah ahli materi dan ahli media dengan kategori minimal layak",
+    ["Melaksanakan pengembangan video pembelajaran dengan sebaik-baiknya sesuai arahan dan kebijakan pimpinan", "Hadir di kantor setiap hari kerja dan mengisi presensi elektronik tepat waktu selama satu tahun", "Mengikuti seluruh rapat koordinasi yang diselenggarakan unit kerja terkait pengembangan media", "Membantu atasan dalam seluruh kegiatan kantor agar target unit kerja dapat tercapai dengan baik"],
     "Indikator kinerja yang baik bersifat spesifik dan terukur dari sisi kuantitas dan kualitas hasil kerja. Rumusan lain hanya menggambarkan aktivitas atau kehadiran, bukan hasil kerja yang dapat diverifikasi."
   ],
   [
     "Menurut UU Nomor 20 Tahun 2023 tentang ASN, pegawai ASN terdiri atas ...",
     "Pegawai Negeri Sipil dan Pegawai Pemerintah dengan Perjanjian Kerja",
-    ["Pegawai Negeri Sipil, TNI, dan Polri", "Pegawai tetap dan pegawai honorer", "Pejabat struktural dan pejabat fungsional", "Pegawai pusat dan pegawai daerah"],
+    ["Pegawai Negeri Sipil, prajurit TNI, dan anggota Polri", "Pegawai tetap instansi pemerintah dan pegawai honorer", "Pejabat struktural, pejabat fungsional, dan pelaksana", "Pegawai Negeri Sipil, Pegawai Pemerintah Non-Pegawai Negeri, dan tenaga honorer daerah"],
     "UU ASN Nomor 20 Tahun 2023 menegaskan bahwa ASN terdiri atas PNS dan PPPK. TNI/Polri diatur tersendiri, sedangkan pegawai honorer tidak termasuk kategori ASN."
   ],
   [
@@ -178,7 +178,7 @@ export default [
   [
     "Menurut PermenPANRB Nomor 3 Tahun 2021, standar kompetensi Jabatan Fungsional Pengembang Teknologi Pembelajaran terdiri atas ...",
     "Kompetensi teknis, kompetensi manajerial, dan kompetensi sosial kultural",
-    ["Kompetensi pedagogik, profesional, sosial, dan kepribadian", "Kompetensi dasar, inti, dan lanjutan", "Kompetensi akademik dan kompetensi vokasi", "Kompetensi literasi, numerasi, dan karakter"],
+    ["Kompetensi pedagogik, profesional, sosial, dan kepribadian", "Kompetensi dasar, kompetensi inti, dan kompetensi lanjutan", "Kompetensi akademik, kompetensi vokasi, dan kompetensi profesi", "Kompetensi literasi, numerasi, karakter, dan kecakapan digital"],
     "Standar kompetensi jabatan ASN, termasuk JF PTP dalam PermenPANRB 3/2021, terdiri atas kompetensi teknis, manajerial, dan sosial kultural. Empat kompetensi pedagogik-profesional-sosial-kepribadian adalah kompetensi guru."
   ],
   [
@@ -202,7 +202,7 @@ export default [
   [
     "Berikut yang termasuk delapan kompetensi manajerial ASN sebagaimana digunakan dalam standar kompetensi jabatan adalah ...",
     "Integritas, kerja sama, komunikasi, orientasi pada hasil, pelayanan publik, pengembangan diri dan orang lain, mengelola perubahan, pengambilan keputusan",
-    ["Pedagogik, profesional, sosial, kepribadian, literasi, numerasi, digital, karakter", "Analisis, perancangan, pengembangan, penerapan, difusi, evaluasi, pengendalian, pelaporan", "Kepemimpinan, kreativitas, inovasi, ketelitian, kedisiplinan, kejujuran, loyalitas, keberanian", "Perencanaan, pengorganisasian, pelaksanaan, pengawasan, pelaporan, penganggaran, pengadaan, pengarsipan"],
+    ["Pedagogik, profesional, sosial, kepribadian, literasi, numerasi, kecakapan digital, dan penguatan karakter peserta didik", "Pedagogik, profesional, sosial, kepribadian, literasi digital, numerasi, kecakapan teknologi, kolaborasi, dan penguatan karakter peserta didik", "Kepemimpinan, kreativitas, inovasi, ketelitian, kedisiplinan, kejujuran, loyalitas, dan keberanian mengambil risiko", "Perencanaan, pengorganisasian, pelaksanaan, pengawasan, pelaporan, penganggaran, pengadaan barang/jasa, pengarsipan"],
     "Kompetensi manajerial ASN terdiri atas delapan kompetensi: integritas, kerja sama, komunikasi, orientasi pada hasil, pelayanan publik, pengembangan diri dan orang lain, mengelola perubahan, serta pengambilan keputusan."
   ],
   [
@@ -214,19 +214,19 @@ export default [
   [
     "Menurut PP Nomor 94 Tahun 2021, hukuman disiplin sedang bagi PNS berbentuk ...",
     "Pemotongan tunjangan kinerja sebesar 25% selama 6, 9, atau 12 bulan",
-    ["Teguran lisan dan teguran tertulis", "Penundaan kenaikan gaji berkala selama satu tahun", "Penurunan pangkat setingkat lebih rendah selama tiga tahun", "Pemberhentian dengan hormat tidak atas permintaan sendiri"],
+    ["Teguran lisan, teguran tertulis, dan pernyataan tidak puas secara tertulis", "Penundaan kenaikan gaji berkala selama satu tahun dan penundaan kenaikan pangkat", "Penurunan pangkat setingkat lebih rendah selama tiga tahun", "Pemberhentian dengan hormat tidak atas permintaan sendiri sebagai PNS"],
     "PP 94/2021 menetapkan hukuman disiplin sedang berupa pemotongan tunjangan kinerja 25% selama 6, 9, atau 12 bulan. Penundaan KGB dan penurunan pangkat adalah bentuk hukuman pada PP 53/2010 yang telah dicabut."
   ],
   [
     "Seorang PTP Ahli Pertama menjelang pemilihan kepala daerah mengunggah dukungan terhadap salah satu calon di media sosial dan ikut membagikan materi kampanye. Tindakan ini bertentangan dengan prinsip ...",
-    "Netralitas ASN yang mewajibkan ASN bebas dari pengaruh dan intervensi semua golongan dan partai politik",
-    ["Kebebasan berekspresi yang dijamin tanpa batas bagi ASN", "Asas profesionalitas yang hanya berlaku di jam kerja", "Asas efisiensi penggunaan anggaran", "Prinsip kolaborasi antarinstansi"],
+    "Netralitas ASN, yang mewajibkan ASN bebas dari pengaruh dan intervensi semua golongan dan partai politik",
+    ["Kebebasan berekspresi yang dijamin tanpa batas bagi ASN di luar jam kerja dan di akun media sosial pribadi", "Asas profesionalitas yang hanya berlaku pada jam kerja, sehingga unggahan di luar jam kerja tidak terikat aturan", "Asas efisiensi penggunaan anggaran, karena kampanye di media sosial menggunakan fasilitas internet kantor", "Prinsip kolaborasi antarinstansi yang mewajibkan ASN mendukung program calon dari instansi asalnya"],
     "UU ASN menetapkan asas netralitas: ASN tidak berpihak dari segala bentuk pengaruh dan tidak memihak kepentingan siapa pun, termasuk dalam kontestasi politik. Aktivitas dukungan di media sosial dapat dikategorikan pelanggaran netralitas."
   ],
   [
     "Seorang PTP Ahli Pertama diberhentikan sementara dari jabatannya karena ditahan aparat penegak hukum atas dugaan tindak pidana. Implikasi yang paling tepat terhadap jabatan fungsionalnya adalah ...",
-    "Ia diberhentikan sementara dari JF PTP dan tidak menjalankan tugas jabatan selama masa pemberhentian sementara",
-    ["Ia tetap menjalankan tugas dan memperoleh angka kredit seperti biasa", "Ia langsung diberhentikan tidak dengan hormat sebelum ada putusan", "Ia dipindahkan menjadi pejabat struktural selama proses hukum", "Ia otomatis naik jenjang setelah proses hukum selesai"],
+    "Ia diberhentikan sementara dari JF PTP dan tidak menjalankan tugas jabatan selama masa itu",
+    ["Ia tetap menjalankan tugas dan memperoleh angka kredit seperti biasa sampai ada putusan pengadilan", "Ia langsung diberhentikan tidak dengan hormat sebelum ada putusan yang berkekuatan hukum tetap", "Ia dipindahkan menjadi pejabat struktural sementara selama proses hukum berjalan", "Ia otomatis naik jenjang setelah proses hukum selesai sebagai kompensasi masa penahanan"],
     "Ketentuan JF mengatur pemberhentian sementara, antara lain bila ditahan karena menjadi tersangka tindak pidana. Selama masa itu ia tidak melaksanakan tugas jabatan; pemberhentian tetap baru dilakukan berdasarkan putusan berkekuatan hukum tetap."
   ],
   [
@@ -237,44 +237,44 @@ export default [
   ],
   [
     "Seorang pranata komputer yang bekerja di unit TIK sebuah balai ingin beralih menjadi PTP karena sering terlibat produksi media pembelajaran. Mekanisme pengangkatan yang sesuai adalah ...",
-    "Perpindahan dari jabatan lain dengan memenuhi persyaratan kualifikasi, kompetensi, dan ketersediaan kebutuhan",
-    ["Pengangkatan pertama melalui seleksi CPNS ulang", "Inpassing otomatis tanpa uji kompetensi", "Promosi langsung ke jenjang Ahli Madya", "Penunjukan oleh kepala balai tanpa syarat"],
+    "Perpindahan dari jabatan lain dengan memenuhi syarat kualifikasi, kompetensi, dan ketersediaan kebutuhan",
+    ["Pengangkatan pertama melalui seleksi CPNS ulang pada formasi Pengembang Teknologi Pembelajaran", "Inpassing otomatis tanpa uji kompetensi karena ia sudah sering terlibat dalam produksi media pembelajaran", "Promosi langsung ke jenjang Ahli Madya karena pengalamannya di unit TIK sudah cukup lama", "Penunjukan oleh kepala balai tanpa syarat karena kepala balai adalah pejabat pembina di unit kerjanya"],
     "PNS dari jabatan lain dapat diangkat dalam JF PTP melalui perpindahan dengan syarat antara lain kualifikasi pendidikan, lulus uji kompetensi, dan tersedianya kebutuhan jabatan. Inpassing hanya berlaku pada masa penyesuaian tertentu."
   ],
   [
     "Perpres Nomor 108 Tahun 2021 berkaitan dengan Jabatan Fungsional Pengembang Teknologi Pembelajaran dalam hal ...",
     "Tunjangan jabatan fungsional Pengembang Teknologi Pembelajaran",
-    ["Standar kompetensi jabatan fungsional", "Uji kompetensi kenaikan jenjang", "Angka kredit dan butir kegiatan", "Pembentukan instansi pembina"],
+    ["Standar kompetensi jabatan fungsional Pengembang Teknologi Pembelajaran", "Uji kompetensi kenaikan jenjang jabatan Pengembang Teknologi Pembelajaran", "Angka kredit dan butir kegiatan Pengembang Teknologi Pembelajaran", "Pembentukan instansi pembina jabatan Pengembang Teknologi Pembelajaran"],
     "Perpres 108/2021 mengatur tunjangan jabatan fungsional Pengembang Teknologi Pembelajaran. Standar kompetensi diatur PermenPANRB 3/2021, sedangkan uji kompetensi diatur peraturan instansi pembina."
   ],
   [
     "Permendikbudristek Nomor 35 Tahun 2023 mengatur penyelenggaraan uji kompetensi PTP. Tujuan utama uji kompetensi dalam konteks jabatan fungsional adalah ...",
     "Mengukur kesesuaian kompetensi pegawai dengan standar kompetensi jenjang jabatan yang akan diduduki",
-    ["Menentukan besaran tunjangan kinerja bulanan", "Menggantikan penilaian kinerja tahunan", "Menyeleksi PNS yang akan diberhentikan", "Menetapkan formasi jabatan di setiap instansi"],
+    ["Menentukan besaran tunjangan kinerja bulanan pegawai berdasarkan nilai hasil uji kompetensi", "Menggantikan penilaian kinerja tahunan sehingga SKP tidak perlu disusun bagi pejabat fungsional", "Menyeleksi PNS yang akan diberhentikan karena tidak memenuhi target kinerja selama dua tahun", "Menetapkan formasi jabatan fungsional di setiap instansi berdasarkan jumlah peserta yang lulus"],
     "Uji kompetensi dimaksudkan untuk memastikan pegawai memiliki kompetensi teknis, manajerial, dan sosial kultural sesuai standar jenjang yang akan diduduki, misalnya dalam pengangkatan dan kenaikan jenjang."
   ],
   [
     "Seorang PTP Ahli Pertama menggunakan foto dari internet tanpa izin dan tanpa mencantumkan sumber dalam e-modul yang disebarluaskan instansi. Dari sisi regulasi, tindakan ini berisiko melanggar ...",
-    "Undang-Undang Hak Cipta karena menggunakan ciptaan orang lain tanpa hak",
-    ["Undang-Undang Sistem Pendidikan Nasional tentang kurikulum", "Peraturan tentang netralitas ASN", "Peraturan tentang disiplin kehadiran PNS", "Peraturan tentang standar kompetensi jabatan"],
+    "Undang-Undang Hak Cipta, karena menggunakan ciptaan orang lain tanpa hak",
+    ["Undang-Undang Sistem Pendidikan Nasional tentang penyusunan kurikulum", "Peraturan tentang netralitas ASN dalam penyebarluasan informasi publik", "Peraturan tentang disiplin kehadiran PNS di lingkungan instansi pemerintah", "Peraturan tentang standar kompetensi jabatan fungsional PTP"],
     "Foto merupakan ciptaan yang dilindungi UU Hak Cipta (UU 28/2014). Penggunaan untuk penyebarluasan memerlukan izin atau lisensi yang sesuai, misalnya lisensi Creative Commons, disertai atribusi."
   ],
   [
     "PTP mengelola LMS yang menyimpan nama, NIK, dan nomor telepon ribuan guru peserta pelatihan. Kewajiban yang paling relevan berdasarkan UU Nomor 27 Tahun 2022 adalah ...",
-    "Memproses data pribadi secara terbatas sesuai tujuan, menjaga keamanannya, dan tidak membagikannya tanpa dasar yang sah",
-    ["Mempublikasikan data peserta agar transparan", "Menjual data peserta kepada pihak ketiga untuk menambah PNBP", "Menghapus seluruh data setiap hari agar aman", "Membiarkan seluruh admin sekolah mengunduh data tanpa batas"],
+    "Memproses data pribadi secara terbatas sesuai tujuan, menjaga keamanannya, dan tidak membagikannya tanpa dasar sah",
+    ["Mempublikasikan data peserta di laman instansi agar penyelenggaraan pelatihan transparan dan akuntabel", "Menjual data peserta kepada pihak ketiga yang terpercaya untuk menambah penerimaan negara bukan pajak", "Menghapus seluruh data peserta setiap hari agar tidak ada data yang dapat dicuri oleh pihak luar", "Membiarkan seluruh admin sekolah mengunduh data tanpa batas karena mereka juga bagian dari penyelenggara"],
     "UU 27/2022 tentang Pelindungan Data Pribadi mewajibkan pengendali data memproses data pribadi secara terbatas, spesifik, sah, dan menjaga keamanannya dari akses yang tidak sah."
   ],
   [
     "Atasan meminta PTP Ahli Pertama mengerjakan analisis kebutuhan, padahal PTP tersebut menilai tugas itu terlalu sulit dan memilih hanya mengerjakan editing video. Sikap profesional yang seharusnya diambil adalah ...",
     "Menerima tugas sesuai jabatan, mengidentifikasi kebutuhan pengembangan kompetensinya, dan berkonsultasi dengan atasan atau PTP senior",
-    ["Menolak tugas karena tidak sesuai minat pribadi", "Menyerahkan tugas kepada rekan tanpa sepengetahuan atasan", "Mengerjakan seadanya agar cepat selesai", "Meminta pindah ke jabatan lain"],
+    ["Menolak tugas karena tidak sesuai minat pribadi dan meminta atasan memberikan tugas editing video saja", "Menyerahkan tugas kepada rekan kerja tanpa sepengetahuan atasan agar hasilnya tetap selesai tepat waktu", "Mengerjakan seadanya agar cepat selesai, lalu kembali fokus pada kegiatan editing video yang dikuasainya", "Menerima tugas tetapi mengerjakannya tanpa berkonsultasi dengan siapa pun, lalu meminta atasan memindahkan tugas analisis kebutuhan itu ke PTP lain"],
     "Analisis kebutuhan merupakan bagian dari tugas PTP. Sikap profesional sesuai nilai Kompeten dan Akuntabel adalah melaksanakan tugas sambil mengembangkan diri, bukan menghindari tugas."
   ],
   [
     "Seorang PTP Ahli Pertama ingin mengembangkan kompetensinya di bidang desain instruksional. Menurut UU ASN, pengembangan kompetensi bagi PNS merupakan ...",
-    "Hak setiap PNS yang dilaksanakan secara terencana dan menjadi bagian dari pengembangan karier",
-    ["Kegiatan sukarela yang tidak berkaitan dengan karier", "Kewajiban yang hanya berlaku bagi pejabat struktural", "Kegiatan yang hanya dapat dilakukan melalui pendidikan formal", "Fasilitas yang diberikan setelah mencapai jenjang Ahli Madya"],
+    "Hak setiap PNS yang dilaksanakan secara terencana sebagai bagian dari pengembangan karier",
+    ["Kegiatan sukarela yang tidak berkaitan dengan karier sehingga biayanya ditanggung pegawai sendiri", "Kewajiban yang hanya berlaku bagi pejabat struktural yang memimpin unit kerja", "Kegiatan yang hanya dapat dilakukan melalui pendidikan formal bergelar di perguruan tinggi", "Fasilitas yang baru diberikan setelah pegawai mencapai jenjang Ahli Madya"],
     "UU ASN menempatkan pengembangan kompetensi sebagai hak PNS yang dilakukan secara terencana melalui pendidikan maupun pelatihan, termasuk pelatihan nonklasikal seperti e-learning, coaching, dan magang."
   ],
   [
@@ -285,8 +285,8 @@ export default [
   ],
   [
     "Seorang PTP Ahli Pertama yang telah mencapai batas usia pensiun pejabat fungsional keahlian jenjang Ahli Pertama akan ...",
-    "Diberhentikan dari jabatan karena mencapai batas usia pensiun yaitu 58 tahun",
-    ["Tetap menjabat hingga usia 65 tahun", "Otomatis naik ke jenjang Ahli Muda", "Diangkat menjadi pejabat struktural", "Diberhentikan pada usia 55 tahun"],
+    "Diberhentikan dari jabatan karena mencapai batas usia pensiun, yaitu 58 tahun",
+    ["Tetap menjabat hingga usia 65 tahun seperti jenjang Ahli Utama", "Otomatis naik ke jenjang Ahli Muda sebelum masa pensiun tiba", "Diangkat menjadi pejabat struktural hingga mencapai usia 60 tahun", "Diberhentikan pada usia 55 tahun sesuai ketentuan jabatan keterampilan"],
     "Batas usia pensiun PNS yang menduduki JF Ahli Pertama dan Ahli Muda adalah 58 tahun, Ahli Madya 60 tahun, dan Ahli Utama 65 tahun, sebagaimana diatur dalam ketentuan manajemen PNS."
   ],
 ]

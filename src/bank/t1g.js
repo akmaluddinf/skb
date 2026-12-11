@@ -6,13 +6,13 @@ export default [
   [
     "Menurut Pasal 1 PermenPANRB 28/2017, pengembangan teknologi pembelajaran didefinisikan sebagai suatu proses ...",
     "Analisis dan pengkajian, perancangan, produksi, implementasi, pengendalian dan evaluasi model teknologi pembelajaran",
-    ["Pengadaan, distribusi, dan pemeliharaan perangkat TIK di satuan pendidikan", "Penyusunan kurikulum, silabus, dan RPP untuk seluruh jenjang pendidikan", "Pelatihan guru dalam penggunaan komputer dan internet", "Produksi media pembelajaran audio dan video untuk siaran televisi pendidikan"],
+    ["Pengadaan, distribusi, dan pemeliharaan perangkat TIK di seluruh satuan pendidikan negeri dan swasta", "Penyusunan kurikulum, silabus, dan RPP untuk seluruh jenjang pendidikan dasar dan menengah", "Pelatihan guru dan tenaga kependidikan dalam penggunaan komputer, internet, dan aplikasi perkantoran", "Produksi media pembelajaran audio dan video untuk siaran televisi pendidikan nasional"],
     "Pasal 1 angka 10 PermenPANRB 28/2017 mendefinisikan pengembangan teknologi pembelajaran sebagai proses analisis dan pengkajian, perancangan, produksi, implementasi, pengendalian dan evaluasi model teknologi pembelajaran. Pilihan lain hanya menyentuh sebagian aspek atau berada di luar lingkup jabatan."
   ],
   [
     "PermenPANRB 28/2017 memuat definisi teknologi pembelajaran. Rumusan yang sesuai dengan definisi tersebut adalah ...",
     "Studi dan etika praktek untuk memfasilitasi pembelajaran dan meningkatkan kinerja dengan menciptakan, menggunakan, dan mengelola proses teknologi dan sumber daya yang tepat",
-    ["Penggunaan perangkat keras komputer dan jaringan internet dalam kegiatan belajar mengajar", "Seperangkat aplikasi digital yang dipakai guru untuk menyampaikan materi pelajaran", "Ilmu tentang perancangan perangkat elektronik untuk kebutuhan sekolah", "Kegiatan produksi media audio visual untuk siaran pendidikan nasional"],
+    ["Penggunaan perangkat keras komputer dan jaringan internet dalam kegiatan belajar mengajar untuk meningkatkan efisiensi penyampaian materi", "Seperangkat aplikasi digital yang dipakai guru untuk menyampaikan materi pelajaran secara daring maupun luring", "Kegiatan pengelolaan perpustakaan dan sumber belajar cetak di satuan pendidikan", "Ilmu tentang perancangan perangkat elektronik, jaringan internet, dan aplikasi digital yang digunakan untuk meningkatkan efisiensi penyampaian materi di sekolah"],
     "Pasal 1 angka 11 mendefinisikan teknologi pembelajaran sebagai studi dan etika praktek untuk memfasilitasi pembelajaran dan meningkatkan kinerja dengan menciptakan, menggunakan, dan mengelola proses teknologi dan sumber daya yang tepat. Definisi ini menekankan proses dan sumber daya, bukan sekadar perangkat."
   ],
   [
@@ -23,8 +23,8 @@ export default [
   ],
   [
     "Kedudukan Pengembang Teknologi Pembelajaran menurut Pasal 3 PermenPANRB 28/2017 adalah ...",
-    "Pelaksana teknis fungsional di bidang pengembangan teknologi pembelajaran pada Instansi Pusat dan Daerah, dan merupakan jabatan karir PNS",
-    ["Pejabat struktural yang memimpin unit pengembangan media pembelajaran", "Tenaga pendidik yang mengajar mata pelajaran TIK di satuan pendidikan", "Staf pelaksana administrasi pada unit kepegawaian", "Tenaga ahli kontrak yang diangkat berdasarkan kebutuhan proyek"],
+    "Pelaksana teknis fungsional di bidang pengembangan teknologi pembelajaran pada Instansi Pusat dan Daerah, serta jabatan karir PNS",
+    ["Pejabat struktural yang memimpin unit pengembangan media pembelajaran dan bertanggung jawab atas anggarannya", "Tenaga pendidik yang mengajar mata pelajaran TIK di satuan pendidikan dan memperoleh tunjangan profesi", "Staf pelaksana administrasi pada unit kepegawaian yang mengelola data jabatan fungsional", "Tenaga ahli kontrak yang diangkat berdasarkan kebutuhan proyek pengembangan media"],
     "Pasal 3 menegaskan bahwa PTP berkedudukan sebagai pelaksana teknis fungsional di bidang pengembangan teknologi pembelajaran pada Instansi Pusat dan Daerah, dan jabatan ini merupakan jabatan karir PNS."
   ],
   [
@@ -36,7 +36,7 @@ export default [
   [
     "Seorang PTP Ahli Pertama yang baru dilantik menanyakan apakah keanggotaan di APTPI bersifat sukarela. Jawaban yang sesuai PermenPANRB 28/2017 adalah ...",
     "Wajib, karena Pasal 41 menyatakan Pengembang Teknologi Pembelajaran wajib menjadi anggota APTPI",
-    ["Sukarela, karena keanggotaan organisasi profesi adalah hak asasi setiap pegawai", "Wajib hanya bagi PTP jenjang Ahli Madya dan Ahli Utama", "Wajib hanya bagi PTP yang menjadi anggota Tim Penilai", "Sukarela, tetapi menjadi syarat untuk naik ke jenjang Ahli Muda"],
+    ["Sukarela, karena keanggotaan organisasi profesi adalah hak asasi setiap pegawai", "Wajib hanya bagi PTP jenjang Ahli Madya dan Ahli Utama", "Sukarela, karena PermenPANRB 28/2017 tidak mengatur organisasi profesi dan menyerahkannya kepada instansi", "Sukarela, tetapi menjadi syarat untuk naik ke jenjang Ahli Muda"],
     "Pasal 41 ayat (2) PermenPANRB 28/2017 menyatakan Pengembang Teknologi Pembelajaran wajib menjadi anggota APTPI. Kewajiban ini berlaku untuk semua jenjang."
   ],
   [
@@ -62,7 +62,7 @@ export default [
   [
     "Tugas Jabatan Fungsional Pengembang Teknologi Pembelajaran menurut Pasal 5 PermenPANRB 28/2017 adalah melaksanakan kegiatan ...",
     "Analisis dan pengkajian, perancangan, produksi, implementasi, pengendalian, dan evaluasi untuk pengembangan teknologi pembelajaran",
-    ["Perencanaan, pengadaan, dan pemeliharaan sarana TIK pendidikan", "Pengajaran, pembimbingan, dan penilaian hasil belajar peserta didik", "Penelitian, pengabdian, dan publikasi ilmiah di bidang pendidikan", "Pengawasan akademik dan manajerial pada satuan pendidikan"],
+    ["Penyusunan kurikulum, standar isi, dan standar penilaian pendidikan nasional", "Pengajaran, pembimbingan, dan penilaian hasil belajar peserta didik pada satuan pendidikan", "Penelitian, pengabdian kepada masyarakat, dan publikasi ilmiah di bidang pendidikan", "Perencanaan, pengadaan, distribusi, pemasangan, dan pemeliharaan sarana TIK pendidikan serta pelatihan operator di satuan pendidikan"],
     "Pasal 5 menyatakan tugas JF PTP yaitu melaksanakan kegiatan analisis dan pengkajian, perancangan, produksi, implementasi, pengendalian, dan evaluasi untuk pengembangan teknologi pembelajaran."
   ],
   [
@@ -80,7 +80,7 @@ export default [
   [
     "Kegiatan berikut yang termasuk sub-unsur pengembangan profesi menurut PermenPANRB 28/2017 adalah ...",
     "Penyusunan buku pedoman atau ketentuan teknis di bidang pengembangan teknologi pembelajaran",
-    ["Keanggotaan dalam organisasi profesi APTPI", "Mengikuti diklat prajabatan", "Melakukan uji coba prototipa media video", "Menjadi pengajar pada diklat fungsional PTP"],
+    ["Keanggotaan aktif dalam organisasi profesi APTPI sebagai pengurus wilayah", "Mengikuti diklat prajabatan dan memperoleh Surat Tanda Tamat Pendidikan dan Pelatihan", "Melakukan uji coba prototipa media video kepada pengguna sasaran di sekolah mitra", "Menjadi pengajar pada diklat fungsional PTP yang diselenggarakan instansi pembina"],
     "Pasal 6 ayat (3) huruf c menyebut sub-unsur pengembangan profesi meliputi pembuatan karya tulis/karya ilmiah, penerjemahan/penyaduran buku, dan penyusunan buku pedoman/ketentuan pelaksanaan/ketentuan teknis di bidang pengembangan teknologi pembelajaran."
   ],
   [
@@ -94,7 +94,7 @@ export default [
   [
     "Menurut Pasal 7 PermenPANRB 28/2017, jenis media yang menjadi lingkup kegiatan PTP Ahli Pertama adalah ...",
     "Media sederhana, audio, video, multimedia, multimedia interaktif, dan modul",
-    ["Hypermedia dan aplikasi e-pembelajaran", "Model pembelajaran kompleks dan inovasi teknologi pembelajaran", "Hanya media sederhana dan modul cetak", "Aplikasi pembelajaran berbasis TIK skala nasional"],
+    ["Media siaran radio dan televisi nasional", "Model pembelajaran kompleks dan inovasi teknologi pembelajaran", "Seluruh jenis media pembelajaran, termasuk hypermedia dan aplikasi e-pembelajaran", "Aplikasi pembelajaran berbasis TIK skala nasional"],
     "Uraian kegiatan Ahli Pertama mencakup media sederhana, audio, video, multimedia, multimedia interaktif, dan modul. Hypermedia adalah lingkup Ahli Muda, e-pembelajaran lingkup Ahli Madya, dan pembelajaran kompleks atau inovasi teknologi pembelajaran lingkup Ahli Utama."
   ],
   [
@@ -117,20 +117,20 @@ export default [
   ],
   [
     "Seorang PTP Ahli Pertama ditugasi menyutradarai produksi video pembelajaran. Berdasarkan uraian kegiatan PermenPANRB 28/2017, analisis yang tepat adalah ...",
-    "Menyutradarai/memimpin/menyelia produksi media adalah kegiatan Ahli Muda, sehingga Ahli Pertama hanya dapat melakukannya berdasarkan penugasan tertulis bila unit kerja tidak memiliki PTP jenjang tersebut",
-    ["Kegiatan itu memang tugas utama Ahli Pertama sehingga tidak perlu penugasan khusus", "Kegiatan itu hanya boleh dilakukan Ahli Utama", "Kegiatan itu bukan tugas PTP dan harus diserahkan kepada pihak ketiga", "Ahli Pertama boleh melakukannya tanpa penugasan asalkan disetujui rekan sejawat"],
+    "Menyutradarai produksi media adalah kegiatan Ahli Muda; Ahli Pertama hanya dapat melakukannya dengan penugasan tertulis bila unit tidak memiliki PTP jenjang itu",
+    ["Kegiatan itu memang tugas utama Ahli Pertama untuk media video sehingga tidak memerlukan penugasan khusus dari pimpinan unit kerja", "Kegiatan itu hanya boleh dilakukan oleh Ahli Utama karena menyangkut pengendalian mutu produksi", "Kegiatan itu bukan tugas PTP dan harus diserahkan kepada pihak ketiga melalui pengadaan jasa", "Kegiatan itu merupakan tugas Ahli Pertama dan Ahli Muda secara bersamaan, sehingga dapat dibagi bebas sesuai kesepakatan tim produksi di unit kerja"],
     "Pasal 7 menempatkan kegiatan menyutradarai/memimpin/menyelia produksi media sebagai kegiatan Ahli Muda. Pasal 9 memungkinkan PTP satu tingkat di bawah melakukannya berdasarkan penugasan tertulis pimpinan unit kerja bila tidak terdapat PTP pada jenjang yang sesuai."
   ],
   [
     "Seorang PTP Ahli Pertama menyusun Garis Besar Isi Media (GBIM), lalu jabaran materi, flowchart, dan storyboard untuk video pembelajaran. Menurut PermenPANRB 28/2017, kegiatan tersebut ...",
     "Termasuk uraian kegiatan Ahli Pertama untuk media sederhana, audio, video, multimedia, multimedia interaktif, dan modul",
-    ["Hanya dapat dilakukan oleh Ahli Muda", "Termasuk unsur penunjang", "Hanya berlaku untuk media hypermedia", "Merupakan kegiatan pengembangan profesi"],
+    ["Hanya dapat dilakukan oleh Ahli Muda karena penyusunan storyboard termasuk kegiatan perancangan tingkat lanjut", "Termasuk unsur penunjang sehingga tidak dinilai sebagai kegiatan utama pengembangan teknologi pembelajaran", "Hanya berlaku untuk pengembangan hypermedia pembelajaran", "Merupakan kegiatan pengembangan profesi berupa penyusunan pedoman teknis"],
     "Pasal 7 ayat (1) huruf a angka 6 dan 7 mencantumkan penyusunan GBIM serta rancangan berupa jabaran materi (JM)/flowchart/storyboard sebagai kegiatan PTP Ahli Pertama."
   ],
   [
     "Kegiatan rembuk naskah (script conference) dalam uraian kegiatan PTP Ahli Pertama menurut PermenPANRB 28/2017 dilakukan untuk produksi ...",
     "Audio, video, multimedia, dan multimedia interaktif",
-    ["Media sederhana dan modul cetak saja", "Hypermedia saja", "Seluruh jenis media termasuk modul cetak", "Aplikasi e-pembelajaran"],
+    ["Media sederhana dan modul cetak saja", "Media sederhana, modul, hypermedia, dan aplikasi e-pembelajaran", "Seluruh jenis media termasuk modul cetak", "Siaran radio pendidikan"],
     "Pasal 7 ayat (1) huruf a angka 14 sampai 17 mencantumkan rembuk naskah untuk produksi audio, video, multimedia, dan multimedia interaktif. Rembuk naskah tidak dicantumkan untuk media sederhana dan modul."
   ],
   [
@@ -141,8 +141,8 @@ export default [
   ],
   [
     "Urutan kegiatan pengembangan media video yang paling logis berdasarkan rangkaian uraian kegiatan PTP Ahli Pertama dalam PermenPANRB 28/2017 adalah ...",
-    "Analisis kebutuhan, menyusun GBIM, menyusun JM/storyboard, menyusun naskah, rembuk naskah, previu hasil produksi, uji coba prototipa",
-    ["Menyusun naskah, analisis kebutuhan, uji coba prototipa, menyusun GBIM, previu", "Uji coba prototipa, rembuk naskah, menyusun GBIM, analisis kebutuhan, previu", "Menyusun GBIM, previu, analisis kebutuhan, menyusun naskah, rembuk naskah", "Rembuk naskah, menyusun naskah, menyusun GBIM, uji coba prototipa, analisis kebutuhan"],
+    "Analisis kebutuhan, GBIM, JM/storyboard, naskah, rembuk naskah, previu hasil produksi, uji coba prototipa",
+    ["Naskah, analisis kebutuhan, uji coba prototipa, GBIM, previu hasil produksi, JM/storyboard, rembuk naskah", "Uji coba prototipa, rembuk naskah, GBIM, analisis kebutuhan, previu hasil produksi, naskah, JM/storyboard", "GBIM, previu hasil produksi, analisis kebutuhan, naskah, rembuk naskah, JM/storyboard, uji coba prototipa", "Rembuk naskah, naskah, GBIM, uji coba prototipa, analisis kebutuhan, JM/storyboard, previu hasil produksi"],
     "Rangkaian dalam Pasal 7 dimulai dari analisis kebutuhan, lalu perancangan (GBIM, JM/flowchart/storyboard), penyusunan naskah, rembuk naskah sebelum produksi, previu hasil produksi, kemudian uji coba prototipa."
   ],
   [
@@ -160,7 +160,7 @@ export default [
   [
     "Untuk mengevaluasi pemanfaatan media pembelajaran, rangkaian kegiatan PTP Ahli Pertama menurut PermenPANRB 28/2017 adalah ...",
     "Menyusun desain evaluasi, menyusun instrumen evaluasi, lalu melakukan evaluasi pemanfaatan media",
-    ["Melakukan evaluasi terlebih dahulu, lalu menyusun desain dan instrumen", "Menyerahkan evaluasi sepenuhnya kepada pengguna media", "Hanya menyusun instrumen tanpa desain evaluasi", "Menyusun laporan keuangan produksi media"],
+    ["Melakukan evaluasi terlebih dahulu, lalu menyusun desain dan instrumen berdasarkan hasil evaluasi itu", "Menyerahkan evaluasi sepenuhnya kepada pengguna media melalui angket kepuasan yang disediakan sekolah", "Hanya menyusun instrumen evaluasi tanpa desain evaluasi karena instrumen sudah memuat tujuan", "Menyusun laporan keuangan produksi media sebagai dasar evaluasi pemanfaatan"],
     "Pasal 7 ayat (1) huruf a angka 41 sampai 43 mencantumkan penyusunan desain evaluasi, penyusunan instrumen evaluasi, dan pelaksanaan evaluasi untuk pemanfaatan media pembelajaran."
   ],
   [
@@ -171,8 +171,8 @@ export default [
   ],
   [
     "Di sebuah unit kerja tidak ada PTP Ahli Muda, padahal ada pekerjaan pengembangan hypermedia. Menurut PermenPANRB 28/2017, solusi yang sah adalah ...",
-    "PTP satu tingkat di atas atau di bawah jenjang tersebut dapat melaksanakannya berdasarkan penugasan tertulis dari pimpinan unit kerja",
-    ["Pekerjaan wajib ditunda sampai ada PTP Ahli Muda", "Pekerjaan diserahkan kepada pegawai pelaksana mana saja", "PTP jenjang mana pun boleh mengerjakan tanpa penugasan", "Pekerjaan hanya boleh dialihkan ke PTP Ahli Utama"],
+    "PTP satu tingkat di atas atau di bawah jenjang itu dapat melaksanakannya dengan penugasan tertulis pimpinan unit kerja",
+    ["Pekerjaan wajib ditunda sampai instansi memperoleh formasi dan mengangkat PTP Ahli Muda yang baru", "Pekerjaan diserahkan kepada pegawai pelaksana mana saja yang memiliki keterampilan teknis multimedia", "PTP jenjang mana pun boleh mengerjakannya tanpa penugasan tertulis selama hasilnya dilaporkan", "Pekerjaan hanya boleh dialihkan kepada PTP Ahli Utama di instansi pembina"],
     "Pasal 9 mengatur bahwa bila unit kerja tidak memiliki PTP yang sesuai jenjangnya, PTP satu tingkat di atas atau satu tingkat di bawah dapat melakukan kegiatan itu berdasarkan penugasan tertulis dari pimpinan unit kerja."
   ],
   [
@@ -186,13 +186,13 @@ export default [
   [
     "PermenPANRB 28/2017 mengatur empat cara pengangkatan PNS ke dalam JF PTP, yaitu ...",
     "Pengangkatan pertama, perpindahan dari jabatan lain, penyesuaian (inpassing), dan promosi",
-    ["Seleksi terbuka, mutasi, rotasi, dan demosi", "Pengangkatan pertama, kontrak kerja, magang, dan promosi", "Penugasan, alih tugas, pengangkatan sementara, dan inpassing", "Seleksi CPNS, seleksi PPPK, tugas belajar, dan promosi"],
+    ["Seleksi terbuka, mutasi antarinstansi, rotasi jabatan, dan demosi", "Pengangkatan pertama, perpindahan antarinstansi, pengangkatan sementara (penugasan), dan seleksi terbuka", "Penugasan, alih tugas, pengangkatan sementara, dan inpassing", "Seleksi CPNS, seleksi PPPK, tugas belajar, dan promosi jabatan"],
     "Pasal 12 menyebut pengangkatan PNS ke dalam JF PTP dilakukan melalui pengangkatan pertama, perpindahan dari jabatan lain, penyesuaian (inpassing), dan promosi."
   ],
   [
     "Kualifikasi pendidikan yang dipersyaratkan untuk pengangkatan pertama dalam JF PTP menurut PermenPANRB 28/2017 adalah ...",
-    "Paling rendah S1/D-IV di bidang pendidikan, teknologi informasi/komputer, komunikasi/media, dan seni, atau kualifikasi lain yang ditentukan Instansi Pembina",
-    ["Paling rendah D-III di bidang teknologi informasi", "Paling rendah S2 Teknologi Pendidikan", "Paling rendah S1 Teknologi Pendidikan saja", "Paling rendah SMK jurusan multimedia dengan sertifikat kompetensi"],
+    "Paling rendah S1/D-IV bidang pendidikan, teknologi informasi/komputer, komunikasi/media, dan seni, atau kualifikasi lain dari Instansi Pembina",
+    ["Paling rendah D-III di bidang teknologi informasi atau multimedia dengan pengalaman kerja minimal dua tahun", "Paling rendah S2 Teknologi Pendidikan dari perguruan tinggi yang terakreditasi unggul", "Paling rendah S1 Teknologi Pendidikan saja, tanpa kemungkinan bidang ilmu lain", "Paling rendah S1 bidang psikologi atau manajemen, dengan sertifikat pendidik dan pengalaman mengajar minimal tiga tahun di satuan pendidikan formal"],
     "Pasal 13 ayat (1) huruf d menetapkan ijazah paling rendah S1/D-IV di bidang pendidikan, teknologi informasi/komputer, komunikasi/media, dan seni, atau kualifikasi pendidikan lain yang ditentukan oleh Instansi Pembina."
   ],
   [
@@ -204,7 +204,7 @@ export default [
   [
     "Budi diangkat sebagai PTP Ahli Pertama melalui pengangkatan pertama. Tiga tahun berlalu dan ia belum pernah mengikuti diklat fungsional PTP. Menurut PermenPANRB 28/2017, konsekuensinya adalah ...",
     "Diberhentikan dari jabatannya, karena diklat fungsional wajib diikuti dan lulus paling lama 3 tahun setelah diangkat",
-    ["Tidak ada konsekuensi karena diklat fungsional bersifat pilihan", "Diturunkan pangkatnya satu tingkat", "Diberhentikan sebagai PNS", "Diberi perpanjangan otomatis 3 tahun lagi"],
+    ["Tidak ada konsekuensi apa pun karena diklat fungsional bersifat pilihan dan dapat diikuti kapan saja", "Diturunkan pangkatnya satu tingkat sampai ia mengikuti dan lulus diklat fungsional PTP", "Diberhentikan sebagai PNS karena tidak memenuhi kewajiban pengembangan kompetensi", "Diberi perpanjangan otomatis selama 3 tahun lagi untuk mengikuti diklat fungsional"],
     "Pasal 13 ayat (4) dan (5) mewajibkan PTP hasil pengangkatan pertama mengikuti dan lulus diklat fungsional paling lama 3 tahun setelah diangkat. Yang belum mengikuti dan/atau tidak lulus diberhentikan dari jabatannya, bukan dari status PNS."
   ],
   [
@@ -216,7 +216,7 @@ export default [
   [
     "Seorang PNS berusia 54 tahun yang menduduki jabatan pelaksana ingin pindah ke JF PTP jenjang Ahli Pertama. Menurut PermenPANRB 28/2017, pengajuannya ...",
     "Tidak memenuhi syarat, karena usia paling tinggi untuk perpindahan ke Ahli Pertama dan Ahli Muda adalah 53 tahun",
-    ["Memenuhi syarat, karena batas usia perpindahan ke semua jenjang adalah 55 tahun", "Memenuhi syarat, karena batas usia hanya berlaku untuk Ahli Utama", "Tidak memenuhi syarat, karena batas usia perpindahan adalah 50 tahun", "Memenuhi syarat asalkan memiliki pengalaman 2 tahun"],
+    ["Memenuhi syarat, karena batas usia perpindahan ke semua jenjang jabatan fungsional keahlian adalah 55 tahun", "Memenuhi syarat, karena batas usia perpindahan hanya diberlakukan untuk jenjang Ahli Utama", "Tidak memenuhi syarat, karena batas usia perpindahan ke jenjang Ahli Pertama adalah 50 tahun", "Memenuhi syarat asalkan memiliki pengalaman di bidang teknologi pembelajaran paling sedikit 2 tahun"],
     "Pasal 14 ayat (1) huruf h menetapkan usia paling tinggi 53 tahun untuk Ahli Pertama dan Ahli Muda, 55 tahun untuk Ahli Madya, dan 60 tahun untuk Ahli Utama bagi PNS yang telah menduduki Jabatan Pimpinan Tinggi."
   ],
   [
@@ -227,14 +227,14 @@ export default [
   ],
   [
     "Dibanding pengangkatan pertama, persyaratan tambahan bagi PNS yang masuk JF PTP melalui perpindahan dari jabatan lain menurut PermenPANRB 28/2017 adalah ...",
-    "Pengalaman di bidang pengembangan teknologi pembelajaran paling sedikit 2 tahun, prestasi kerja paling sedikit baik dalam 2 tahun terakhir, dan batas usia tertentu",
-    ["Ijazah S2 dan sertifikat keahlian internasional", "Rekomendasi tertulis dari APTPI", "Pengalaman mengajar paling sedikit 5 tahun", "Lulus diklat kepemimpinan tingkat IV"],
+    "Pengalaman paling sedikit 2 tahun di bidang pengembangan teknologi pembelajaran, prestasi kerja baik 2 tahun terakhir, dan batas usia",
+    ["Ijazah S2 yang relevan, sertifikat keahlian internasional, dan rekomendasi dari pimpinan tinggi pratama", "Rekomendasi tertulis dari APTPI dan bukti keanggotaan aktif paling sedikit tiga tahun", "Pengalaman mengajar paling sedikit 5 tahun di satuan pendidikan formal, ijazah S2 yang relevan, dan rekomendasi pimpinan tinggi pratama", "Lulus diklat kepemimpinan tingkat IV dan memiliki pangkat paling rendah III/c"],
     "Pasal 14 menambahkan syarat pengalaman paling sedikit 2 tahun di bidang pengembangan teknologi pembelajaran, prestasi kerja baik dalam 2 tahun terakhir, dan batas usia paling tinggi sesuai jenjang. Pengangkatan pertama cukup prestasi kerja baik dalam 1 tahun terakhir."
   ],
   [
     "Seorang PNS golongan III/c pindah dari jabatan pelaksana ke JF PTP. Menurut PermenPANRB 28/2017, pangkat dan jenjang jabatannya ditetapkan dengan cara ...",
-    "Pangkat sama dengan pangkat yang dimiliki, sedangkan jenjang jabatan sesuai jumlah angka kredit yang ditetapkan pejabat berwenang",
-    ["Pangkat diturunkan ke III/a karena dianggap pegawai baru", "Jenjang otomatis Ahli Pertama tanpa memperhatikan angka kredit", "Pangkat dinaikkan satu tingkat sebagai insentif perpindahan", "Pangkat dan jenjang ditentukan sendiri oleh pegawai yang bersangkutan"],
+    "Pangkat sama dengan yang dimiliki, sedangkan jenjang jabatan sesuai angka kredit yang ditetapkan pejabat berwenang",
+    ["Pangkat diturunkan ke III/a karena ia dianggap sebagai pegawai baru dalam jabatan fungsional PTP", "Jenjang otomatis Ahli Pertama tanpa memperhatikan jumlah angka kredit yang dimilikinya", "Pangkat dinaikkan satu tingkat sebagai insentif bagi pegawai yang pindah ke jabatan fungsional", "Pangkat dan jenjang ditentukan sendiri oleh pegawai yang bersangkutan"],
     "Pasal 14 ayat (3) menyatakan pangkat yang ditetapkan sama dengan pangkat yang dimiliki, dan jenjang jabatan ditetapkan sesuai jumlah angka kredit yang ditetapkan oleh pejabat yang berwenang."
   ],
   [
@@ -245,14 +245,14 @@ export default [
   ],
   [
     "Pengangkatan melalui inpassing dalam PermenPANRB 28/2017 ditujukan bagi ...",
-    "PNS yang saat peraturan ditetapkan sudah berpengalaman dan masih melaksanakan tugas di bidang pengembangan teknologi pembelajaran berdasarkan keputusan pejabat berwenang",
-    ["CPNS yang baru lulus seleksi", "Lulusan baru S1 Teknologi Pendidikan", "PNS yang ingin mendapat kenaikan pangkat lebih cepat", "Pegawai non-PNS yang bekerja di unit media pembelajaran"],
+    "PNS yang saat peraturan ditetapkan sudah berpengalaman dan masih bertugas di bidang pengembangan teknologi pembelajaran",
+    ["CPNS yang baru lulus seleksi pada formasi Pengembang Teknologi Pembelajaran dan sedang mengikuti Latsar", "Lulusan baru S1 Teknologi Pendidikan yang belum berstatus PNS dan ingin langsung diangkat dalam jabatan", "PNS yang ingin memperoleh kenaikan pangkat lebih cepat melalui jalur jabatan fungsional", "Pegawai non-PNS yang bekerja di unit media pembelajaran"],
     "Pasal 15 ayat (2) menyatakan inpassing dapat dilakukan bagi PNS yang pada saat peraturan ditetapkan memiliki pengalaman dan masih melaksanakan tugas di bidang pengembangan teknologi pembelajaran berdasarkan keputusan Pejabat yang Berwenang."
   ],
   [
     "Persyaratan pengangkatan JF PTP melalui promosi menurut PermenPANRB 28/2017 adalah ...",
     "Lulus uji Kompetensi Teknis, Manajerial, dan Sosial Kultural, serta prestasi kerja paling sedikit baik dalam 2 tahun terakhir",
-    ["Lulus seleksi CPNS ulang", "Memiliki ijazah S3 dan publikasi internasional", "Masa kerja minimal 10 tahun", "Rekomendasi dari APTPI dan Kepala BKN"],
+    ["Lulus seleksi CPNS ulang pada formasi Pengembang Teknologi Pembelajaran sesuai jenjang yang dituju", "Memiliki ijazah S3 dan publikasi internasional di bidang teknologi pendidikan", "Memiliki masa kerja minimal 10 tahun di jabatan pelaksana atau jabatan fungsional lain", "Memiliki masa kerja minimal 10 tahun di jabatan pelaksana, ijazah S2 yang relevan, dan rekomendasi tertulis dari Kepala BKN"],
     "Pasal 16 ayat (1) mensyaratkan lulus uji kompetensi sesuai standar kompetensi dari Instansi Pembina dan nilai prestasi kerja paling sedikit baik dalam 2 tahun terakhir, dengan mempertimbangkan kebutuhan jenjang yang akan diduduki."
   ],
   [
@@ -264,7 +264,7 @@ export default [
   [
     "Setiap PNS yang diangkat menjadi pejabat fungsional PTP menurut PermenPANRB 28/2017 wajib ...",
     "Dilantik dan diambil sumpah/janji menurut agama atau kepercayaannya kepada Tuhan Yang Maha Esa",
-    ["Menandatangani kontrak kinerja lima tahunan dengan BKN", "Mengikuti magang di instansi pembina selama 6 bulan", "Menyerahkan karya ilmiah sebagai syarat pelantikan", "Membayar iuran keanggotaan APTPI sebelum dilantik"],
+    ["Menandatangani kontrak kinerja lima tahunan dengan BKN dan instansi pembina jabatan fungsional", "Mengikuti magang di instansi pembina selama 6 bulan sebelum menjalankan tugas jabatannya", "Menyerahkan karya ilmiah di bidang teknologi pembelajaran sebagai syarat pelantikan", "Membayar iuran keanggotaan APTPI untuk lima tahun sebelum dilantik"],
     "Pasal 18 mewajibkan setiap PNS yang diangkat menjadi pejabat fungsional PTP dilantik dan diambil sumpah/janji menurut agama atau kepercayaannya kepada Tuhan Yang Maha Esa."
   ],
 
@@ -278,13 +278,13 @@ export default [
   [
     "Prinsip penilaian kinerja JF PTP menurut Pasal 20 PermenPANRB 28/2017 adalah ...",
     "Objektif, terukur, akuntabel, partisipatif, dan transparan",
-    ["Rahasia, cepat, dan hierarkis", "Kekeluargaan, musyawarah, dan mufakat", "Kuantitatif, tertutup, dan final", "Efisien, efektif, dan ekonomis"],
+    ["Efisien, efektif, ekonomis, rahasia, dan berjenjang", "Kekeluargaan, musyawarah, dan mufakat", "Kuantitatif, tertutup, dan bersifat final", "Efisien, efektif, ekonomis, dan berjenjang"],
     "Pasal 20 ayat (3) menyatakan penilaian kinerja dilakukan secara objektif, terukur, akuntabel, partisipatif, dan transparan, dengan tujuan menjamin objektivitas pembinaan berdasarkan sistem prestasi dan sistem karir."
   ],
   [
     "Susunan keanggotaan Tim Penilai kinerja JF PTP yang sesuai dengan PermenPANRB 28/2017 adalah ...",
-    "Seorang ketua merangkap anggota, seorang sekretaris merangkap anggota, dan paling sedikit 3 anggota, dengan jumlah keseluruhan ganjil",
-    ["Seorang ketua dan 2 anggota dengan jumlah genap", "Seorang ketua, seorang sekretaris, dan 1 anggota", "Paling sedikit 10 anggota tanpa ketua", "Seorang ketua merangkap sekretaris dan paling banyak 2 anggota"],
+    "Seorang ketua merangkap anggota, seorang sekretaris merangkap anggota, dan paling sedikit 3 anggota, berjumlah ganjil",
+    ["Seorang ketua dan 2 anggota dengan jumlah keseluruhan genap agar keputusan dapat diambil bersama", "Seorang ketua, seorang sekretaris, dan 1 anggota yang berasal dari unsur kepegawaian", "Tiga orang anggota tetap yang seluruhnya berasal dari unsur kepegawaian dan diangkat untuk masa jabatan lima tahun berturut-turut", "Seorang ketua merangkap sekretaris dan paling banyak 2 anggota dari unsur teknis"],
     "Pasal 32 ayat (2) dan (3) mengatur susunan Tim Penilai: seorang Ketua merangkap anggota, seorang Sekretaris merangkap anggota, dan paling sedikit 3 orang anggota, dengan jumlah anggota ganjil."
   ],
   [
@@ -296,13 +296,13 @@ export default [
   [
     "Ketua Tim Penilai JF PTP menurut PermenPANRB 28/2017 paling rendah adalah ...",
     "Pejabat Pimpinan Tinggi Pratama atau PTP Ahli Madya",
-    ["PTP Ahli Pertama yang paling senior", "Pejabat Pengawas", "PTP Ahli Muda", "Pejabat Administrator bidang kepegawaian"],
+    ["PTP Ahli Pertama yang paling senior", "Pejabat Pengawas", "Pejabat Administrator atau PTP Ahli Muda paling senior", "Pejabat Administrator bidang kepegawaian"],
     "Pasal 32 ayat (4) menetapkan Ketua Tim Penilai paling rendah Pejabat Pimpinan Tinggi Pratama atau Pengembang Teknologi Pembelajaran Ahli Madya."
   ],
   [
     "Sebuah pemerintah kabupaten hanya memiliki satu PTP, padahal Tim Penilai membutuhkan paling sedikit 2 anggota dari PTP. Menurut PermenPANRB 28/2017, solusinya adalah ...",
-    "Mengangkat PNS lain yang memiliki kompetensi untuk menilai kinerja PTP sebagai anggota Tim Penilai",
-    ["Membatalkan pembentukan Tim Penilai", "Menunjuk pegawai honorer sebagai anggota", "Meminta APTPI menunjuk anggota dari luar instansi pemerintah", "Membiarkan tim berjumlah genap"],
+    "Mengangkat PNS lain yang berkompeten menilai kinerja PTP sebagai anggota Tim Penilai",
+    ["Membatalkan pembentukan Tim Penilai dan menyerahkan penilaian kepada instansi pembina di pusat", "Menunjuk pegawai honorer yang berpengalaman di bidang media sebagai anggota Tim Penilai", "Meminta APTPI menunjuk anggota dari luar instansi pemerintah, misalnya praktisi swasta", "Membiarkan Tim Penilai berjumlah genap karena hanya ada satu PTP"],
     "Pasal 32 ayat (8) menyatakan bila jumlah anggota tidak dapat dipenuhi dari PTP, anggota Tim Penilai dapat diangkat dari PNS lain yang memiliki kompetensi untuk menilai kinerja PTP."
   ],
   [
@@ -314,13 +314,13 @@ export default [
   [
     "Selain pelatihan, PTP dapat mengembangkan kompetensi melalui program lain. Bentuk program tersebut menurut PermenPANRB 28/2017 adalah ...",
     "Maintain rating, seminar, lokakarya (workshop), atau konferensi",
-    ["Cuti besar, cuti sakit, atau cuti alasan penting", "Tugas belajar ke luar negeri saja", "Magang di perusahaan swasta selama 1 tahun", "Mutasi rutin antarinstansi"],
+    ["Cuti besar, cuti sakit, atau cuti alasan penting", "Tugas belajar ke luar negeri saja", "Magang di perusahaan swasta selama 1 tahun", "Penugasan khusus sebagai operator aplikasi kepegawaian di unit kerja"],
     "Pasal 36 ayat (5) menyebut program pengembangan kompetensi lain dapat berbentuk maintain rating, seminar, lokakarya (workshop), atau konferensi."
   ],
   [
     "Sebuah dinas pendidikan provinsi menghitung kebutuhan PTP. Menurut PermenPANRB 28/2017, indikator beban kerja yang digunakan adalah ...",
-    "Jumlah model pembelajaran yang dikembangkan; jenis dan jumlah media yang dikembangkan; serta jumlah jenjang, jalur, dan jenis pendidikan yang dilayani",
-    ["Jumlah sekolah dan jumlah guru di wilayah tersebut saja", "Besar anggaran TIK dan jumlah perangkat komputer", "Jumlah pegawai struktural di dinas tersebut", "Jumlah siswa yang mengikuti ujian nasional"],
+    "Jumlah model pembelajaran dan media yang dikembangkan, serta jumlah jenjang, jalur, dan jenis pendidikan yang dilayani",
+    ["Jumlah sekolah dan jumlah guru di wilayah provinsi tersebut tanpa memperhatikan kegiatan pengembangan", "Besaran anggaran TIK dan jumlah perangkat komputer yang dimiliki dinas dan sekolah binaan", "Jumlah pegawai struktural di dinas tersebut", "Jumlah siswa yang mengikuti asesmen nasional di wilayah tersebut"],
     "Pasal 37 ayat (1) menetapkan kebutuhan PTP dihitung berdasarkan beban kerja dengan indikator jumlah model pembelajaran yang dikembangkan, jenis dan jumlah media pembelajaran yang dikembangkan, serta jumlah jenjang, jalur, dan jenis pendidikan yang dilayani."
   ],
   [
@@ -334,13 +334,13 @@ export default [
   [
     "Berdasarkan Pasal 38 PermenPANRB 28/2017, keadaan berikut yang menyebabkan PTP diberhentikan dari jabatannya adalah ...",
     "Ditugaskan secara penuh pada jabatan Administrator",
-    ["Mengikuti tugas belajar selama 4 bulan", "Mengikuti seminar nasional selama 3 hari", "Menjadi anggota Tim Penilai", "Menjalani cuti tahunan"],
+    ["Mengikuti tugas belajar selama 4 bulan", "Mengikuti seminar nasional selama 3 hari", "Menjadi anggota Tim Penilai", "Mengikuti pelatihan teknis lebih dari enam bulan di dalam negeri"],
     "Pasal 38 ayat (1) menyebut PTP diberhentikan dari jabatan bila mengundurkan diri, diberhentikan sementara sebagai PNS, menjalani CLTN, menjalani tugas belajar lebih dari 6 bulan, ditugaskan penuh pada JPT, Administrator, Pengawas, atau Pelaksana, atau tidak memenuhi persyaratan jabatan. Tugas belajar 4 bulan belum melewati batas 6 bulan."
   ],
   [
     "Seorang PTP Ahli Muda diberhentikan dari jabatan karena menjalani cuti di luar tanggungan negara. Setelah kembali bekerja, menurut PermenPANRB 28/2017 ia ...",
-    "Dapat diangkat kembali sesuai jenjang jabatan terakhir apabila tersedia kebutuhan jabatan, dengan memakai angka kredit terakhir",
-    ["Harus memulai lagi dari jenjang Ahli Pertama", "Tidak dapat lagi diangkat dalam JF PTP", "Otomatis naik ke jenjang Ahli Madya", "Hanya dapat diangkat kembali melalui seleksi CPNS"],
+    "Dapat diangkat kembali sesuai jenjang terakhir bila tersedia kebutuhan jabatan, dengan angka kredit terakhir",
+    ["Harus memulai lagi dari jenjang Ahli Pertama karena masa cuti menghapus seluruh angka kreditnya", "Tidak dapat lagi diangkat dalam JF PTP dan dialihkan menjadi pejabat pelaksana", "Otomatis naik ke jenjang Ahli Madya sebagai kompensasi masa cuti yang panjang", "Hanya dapat diangkat kembali melalui seleksi CPNS"],
     "Pasal 38 ayat (2) dan (3) menyatakan PTP yang diberhentikan karena alasan huruf b sampai e, termasuk CLTN, dapat diangkat kembali sesuai jenjang terakhir apabila tersedia kebutuhan, menggunakan angka kredit terakhir dan dapat ditambah angka kredit pengembangan profesi."
   ],
   [
@@ -358,7 +358,7 @@ export default [
   [
     "Tugas berikut yang menjadi tugas Instansi Pembina JF PTP menurut Pasal 40 PermenPANRB 28/2017 adalah ...",
     "Menyusun standar kompetensi, menyelenggarakan uji kompetensi, dan menyusun kurikulum pelatihan JF PTP",
-    ["Menetapkan formasi CPNS seluruh instansi pengguna", "Menetapkan besaran tunjangan jabatan fungsional", "Melantik seluruh PTP di instansi daerah", "Menetapkan kode etik profesi tanpa melibatkan APTPI"],
+    ["Menetapkan formasi CPNS jabatan fungsional PTP di seluruh instansi pengguna pusat dan daerah", "Menetapkan besaran tunjangan jabatan fungsional bagi setiap jenjang PTP", "Melantik dan mengambil sumpah seluruh PTP di instansi daerah", "Menetapkan kode etik profesi PTP tanpa melibatkan APTPI"],
     "Pasal 40 ayat (2) memuat tugas Instansi Pembina, antara lain menyusun pedoman kebutuhan, standar kompetensi, petunjuk pelaksanaan dan teknis, kurikulum pelatihan, menyelenggarakan pelatihan dan uji kompetensi, serta memfasilitasi organisasi profesi dan kode etik."
   ],
   [
@@ -390,19 +390,19 @@ export default [
   [
     "Menurut PermenPANRB 3/2021, Standar Kompetensi JF PTP meliputi tiga komponen, yaitu ...",
     "Identitas jabatan, kompetensi jabatan, dan persyaratan jabatan",
-    ["Pendidikan, pelatihan, dan pengalaman", "Pengetahuan, keterampilan, dan sikap", "Kompetensi teknis, angka kredit, dan pangkat", "Tugas pokok, fungsi, dan wewenang"],
+    ["Pendidikan, pelatihan, dan pengalaman kerja", "Pengetahuan, keterampilan, dan sikap kerja", "Kompetensi teknis, angka kredit, dan pangkat", "Uraian tugas, hasil kerja, bahan kerja, dan perangkat kerja jabatan"],
     "Pasal 4 ayat (2) PermenPANRB 3/2021 menyebut Standar Kompetensi JF PTP meliputi identitas jabatan, kompetensi jabatan, dan persyaratan jabatan."
   ],
   [
     "Dalam PermenPANRB 3/2021, identitas jabatan paling sedikit terdiri atas ...",
     "Nama jabatan, uraian/ikhtisar jabatan, dan kode jabatan",
-    ["Pangkat, golongan, dan masa kerja", "Nama pegawai, NIP, dan unit kerja", "Kualifikasi pendidikan dan jenis pelatihan", "Indikator kinerja dan target angka kredit"],
+    ["Nama jabatan, jenjang jabatan, dan instansi pembina jabatan", "Nama pegawai, NIP, dan unit kerja", "Kualifikasi pendidikan dan jenis pelatihan", "Indikator kinerja dan target angka kredit"],
     "Pasal 5 ayat (1) menyebut identitas jabatan paling sedikit terdiri atas nama jabatan, uraian/ikhtisar jabatan, dan kode jabatan."
   ],
   [
     "Persyaratan jabatan dalam standar kompetensi JF PTP menurut PermenPANRB 3/2021 paling sedikit terdiri atas ...",
     "Pangkat, kualifikasi pendidikan, jenis pelatihan, ukuran kinerja jabatan, dan pengalaman kerja",
-    ["Integritas, kerja sama, dan komunikasi", "Nama jabatan, kode jabatan, dan ikhtisar jabatan", "Kompetensi teknis, manajerial, dan sosial kultural", "Usia, kesehatan, dan domisili"],
+    ["Integritas, kerja sama, komunikasi, dan orientasi pada hasil", "Ikhtisar jabatan, uraian tugas, hasil kerja, dan perangkat kerja yang digunakan", "Kompetensi teknis, kompetensi manajerial, dan kompetensi sosial kultural", "Usia, kesehatan jasmani, domisili, dan status kepegawaian"],
     "Pasal 5 ayat (3) menyebut persyaratan jabatan paling sedikit terdiri atas pangkat, kualifikasi pendidikan, jenis pelatihan, ukuran kinerja jabatan, dan pengalaman kerja."
   ],
   [
@@ -414,7 +414,7 @@ export default [
   [
     "Kompetensi manajerial JF PTP dalam PermenPANRB 3/2021 terdiri atas delapan kompetensi. Pilihan berikut yang seluruhnya termasuk di dalamnya adalah ...",
     "Integritas, kerja sama, komunikasi, dan orientasi pada hasil",
-    ["Integritas, perekat bangsa, dan nasionalisme", "Analisis, perancangan, dan produksi media", "Kreativitas, inovasi, dan kewirausahaan", "Kepemimpinan visioner, negosiasi, dan diplomasi"],
+    ["Integritas, perekat bangsa, dan nasionalisme", "Analisis, perancangan, dan produksi media", "Integritas, kerja sama, nasionalisme, dan wawasan kebangsaan", "Kepemimpinan visioner, negosiasi, dan diplomasi"],
     "Pasal 6 ayat (2) menyebut kompetensi manajerial: integritas, kerja sama, komunikasi, orientasi pada hasil, pelayanan publik, pengembangan diri dan orang lain, mengelola perubahan, serta pengambilan keputusan. Perekat bangsa adalah kompetensi sosial kultural."
   ],
   [
@@ -426,13 +426,13 @@ export default [
   [
     "Menurut PermenPANRB 3/2021, Standar Kompetensi JF PTP disusun berdasarkan ...",
     "Kamus Kompetensi Teknis, Kamus Kompetensi Manajerial, dan Kamus Kompetensi Sosial Kultural",
-    ["Hasil survei kepuasan pengguna media", "Rekomendasi APTPI dan perguruan tinggi", "Standar Nasional Pendidikan", "Kerangka Kualifikasi Nasional Indonesia saja"],
+    ["Hasil survei kepuasan pengguna media pembelajaran di seluruh instansi", "Rekomendasi APTPI dan asosiasi perguruan tinggi penyelenggara program studi teknologi pendidikan", "Standar Nasional Pendidikan yang berlaku untuk satuan pendidikan", "Kerangka Kualifikasi Nasional Indonesia saja"],
     "Pasal 7 PermenPANRB 3/2021 menyatakan Standar Kompetensi JF PTP berdasarkan kamus Kompetensi Teknis, kamus Kompetensi Manajerial, dan kamus Kompetensi Sosial Kultural."
   ],
   [
     "Menurut PermenPANRB 3/2021, penempatan PTP dalam peta jabatan ditetapkan berdasarkan ...",
     "Analisis tugas dan fungsi unit kerja, analisis jabatan, dan analisis beban kerja",
-    ["Usulan pegawai yang bersangkutan", "Jumlah lulusan Teknologi Pendidikan di daerah", "Ketersediaan anggaran tunjangan saja", "Hasil undian formasi nasional"],
+    ["Usulan pegawai yang bersangkutan dan persetujuan atasan langsung", "Jumlah lulusan Teknologi Pendidikan yang tersedia di daerah tersebut", "Ketersediaan anggaran tunjangan jabatan fungsional saja", "Hasil undian formasi nasional yang diselenggarakan BKN"],
     "Pasal 2 ayat (3) PermenPANRB 3/2021 menyatakan PTP ditetapkan dalam peta jabatan berdasarkan analisis tugas dan fungsi unit kerja, analisis jabatan, dan analisis beban kerja."
   ],
   [
@@ -449,20 +449,20 @@ export default [
   ],
   [
     "Indikator kompetensi integritas level 2 bagi PTP Ahli Pertama dalam PermenPANRB 3/2021 antara lain ...",
-    "Menerapkan nilai dan norma secara konsisten, memberikan informasi yang dapat dipercaya, dan mengingatkan rekan kerja untuk bertindak sesuai etika organisasi",
-    ["Memastikan seluruh anggota tim yang dipimpin bertindak sesuai nilai organisasi dan melakukan monitoring integritas unit", "Menciptakan budaya etika di tingkat nasional", "Hanya bertindak jujur ketika diawasi atasan", "Menyusun kebijakan anti-korupsi lintas instansi"],
+    "Menerapkan nilai dan norma secara konsisten, memberi informasi yang dapat dipercaya, dan mengingatkan rekan kerja bertindak sesuai etika",
+    ["Memastikan seluruh anggota tim yang dipimpin bertindak sesuai nilai organisasi dan memantau integritas unit", "Menciptakan budaya etika di tingkat nasional dan menjadi rujukan integritas lintas instansi", "Hanya bertindak jujur ketika diawasi atasan dan ada konsekuensi yang jelas", "Memastikan seluruh anggota tim yang dipimpin bertindak sesuai nilai organisasi, memantau integritas unit, dan menindak pelanggaran etika"],
     "Indikator integritas level 2 meliputi menerapkan nilai dan norma secara konsisten, memberikan informasi yang dapat dipercaya, mengingatkan rekan kerja, dan mengajak orang lain bertindak sesuai etika dan kode etik. Memastikan anggota tim yang dipimpin adalah ciri level 3."
   ],
   [
     "Level kompetensi teknis PTP Ahli Pertama dalam lampiran PermenPANRB 3/2021 untuk difusi hasil pengembangan serta pengendalian dan evaluasi adalah level 3, sedangkan empat kompetensi teknis lainnya level 2. Implikasi yang paling tepat bagi persiapan seorang calon PTP Ahli Pertama adalah ...",
-    "Ia perlu menguasai tidak hanya pelaksanaan prosedur, tetapi juga analisis strategi penyebarluasan serta pemantauan dan evaluasi efektivitas pemanfaatan media",
-    ["Ia cukup menguasai produksi media karena difusi bukan tugas Ahli Pertama", "Ia tidak perlu memahami evaluasi karena itu tugas Ahli Utama", "Seluruh kompetensi teknis Ahli Pertama berada pada level 1", "Level kompetensi teknis tidak berpengaruh pada tugas"],
+    "Ia perlu menguasai bukan hanya prosedur, tetapi juga analisis strategi penyebarluasan serta evaluasi efektivitas pemanfaatan media",
+    ["Ia cukup menguasai produksi media, karena difusi dan evaluasi bukan tugas Ahli Pertama melainkan tugas jenjang di atasnya", "Ia tidak perlu memahami evaluasi karena kegiatan itu menjadi tugas Ahli Utama", "Seluruh kompetensi teknis Ahli Pertama sebenarnya berada pada level 1", "Level kompetensi teknis tidak berpengaruh apa pun terhadap pelaksanaan tugas"],
     "Lampiran PermenPANRB 3/2021 menempatkan difusi serta pengendalian dan evaluasi pada level 3 untuk Ahli Pertama. Indikatornya meliputi merancang peta jalan dan menilai strategi penyebarluasan, serta memantau kesesuaian dan mengevaluasi efektivitas pemanfaatan media."
   ],
   [
     "Salah satu indikator kompetensi teknis difusi hasil pengembangan teknologi pembelajaran bagi PTP Ahli Pertama dalam PermenPANRB 3/2021 adalah mampu ...",
-    "Mendesain/merancang peta jalan serta melaksanakan dan menilai strategi penyebarluasan dan pemanfaatan hasil pengembangan media pembelajaran",
-    ["Memimpin pembuatan aplikasi e-pembelajaran nasional", "Menetapkan kebijakan kurikulum nasional", "Menyusun anggaran pengadaan perangkat TIK", "Mengangkat dan memberhentikan anggota Tim Penilai"],
+    "Merancang peta jalan serta melaksanakan dan menilai strategi penyebarluasan hasil pengembangan media pembelajaran",
+    ["Memimpin pembuatan aplikasi e-pembelajaran berskala nasional bersama tim lintas kementerian", "Menetapkan kebijakan kurikulum nasional berdasarkan hasil difusi media pembelajaran", "Menyusun anggaran pengadaan perangkat TIK untuk seluruh satuan pendidikan sasaran", "Menetapkan standar nasional penyebarluasan media pembelajaran dan mengevaluasi kinerja PTP di seluruh instansi"],
     "Indikator difusi level 3 untuk Ahli Pertama meliputi merancang peta jalan dan menilai strategi penyebarluasan, menyosialisasikan serta membimbing pihak yang memanfaatkan hasil pengembangan, dan memecahkan masalah teknis penyebarluasan."
   ],
   [
@@ -480,13 +480,13 @@ export default [
   [
     "Bidang ilmu pendidikan yang tercantum dalam persyaratan jabatan PTP Ahli Pertama pada lampiran PermenPANRB 3/2021 adalah ...",
     "Ilmu pendidikan, teknologi informasi/komputer, komunikasi/media, dan seni",
-    ["Hanya teknologi pendidikan", "Ilmu hukum dan administrasi negara", "Ekonomi, akuntansi, dan manajemen", "Kedokteran dan kesehatan masyarakat"],
+    ["Hanya teknologi pendidikan, tanpa bidang lain", "Hanya teknologi pendidikan atau kurikulum dan teknologi pendidikan", "Ekonomi, akuntansi, dan manajemen keuangan", "Kedokteran dan kesehatan masyarakat"],
     "Lampiran mensyaratkan pendidikan minimal Sarjana atau Diploma Empat di bidang ilmu pendidikan, teknologi informasi/komputer, komunikasi/media, dan seni. Ini selaras dengan kualifikasi pengangkatan dalam PermenPANRB 28/2017."
   ],
   [
     "Ukuran kinerja jabatan PTP Ahli Pertama dalam lampiran PermenPANRB 3/2021 dinyatakan dalam bentuk ...",
-    "Jumlah keluaran kerja, misalnya jumlah laporan analisis, rancangan media, program media, laporan bimbingan, laporan statistik penyebarluasan, serta laporan pengendalian dan evaluasi",
-    ["Jumlah jam mengajar per minggu", "Jumlah peserta didik yang lulus ujian", "Besarnya anggaran yang diserap", "Jumlah kehadiran di kantor"],
+    "Jumlah keluaran kerja, misalnya laporan analisis, rancangan media, program media, laporan bimbingan, dan laporan evaluasi",
+    ["Jumlah jam mengajar per minggu di satuan pendidikan tempat PTP melakukan pendampingan", "Jumlah peserta didik yang lulus ujian setelah memanfaatkan media yang dikembangkan", "Jumlah kegiatan yang tercantum dalam DUPAK, dihitung dari akumulasi angka kredit setiap butir kegiatan yang dilaporkan", "Jumlah sertifikat pelatihan dan penghargaan yang diperoleh PTP selama satu tahun penilaian kinerja"],
     "Indikator kinerja jabatan Ahli Pertama meliputi jumlah laporan hasil analisis dan pengkajian, jumlah rancangan media, jumlah program media, jumlah laporan bimbingan penerapan model, jumlah laporan statistik penyebarluasan, serta jumlah laporan pengendalian dan evaluasi pemanfaatan media."
   ],
   [
@@ -503,8 +503,8 @@ export default [
   ],
   [
     "Menurut PermenPANRB 28/2017, rincian standar kompetensi setiap jenjang JF PTP ditetapkan oleh Instansi Pembina. Bagaimana kedudukan PermenPANRB 3/2021 dalam kaitan tersebut?",
-    "PermenPANRB 3/2021 menetapkan standar kompetensi JF PTP per jenjang sebagai acuan bagi uji kompetensi dan pengembangan karier",
-    ["PermenPANRB 3/2021 mencabut seluruh ketentuan PermenPANRB 28/2017", "PermenPANRB 3/2021 hanya mengatur besaran tunjangan jabatan", "PermenPANRB 3/2021 mengatur tata cara seleksi CPNS", "PermenPANRB 3/2021 hanya berlaku bagi PTP jenjang Ahli Utama"],
+    "Menetapkan standar kompetensi JF PTP per jenjang sebagai acuan uji kompetensi dan pengembangan karier",
+    ["PermenPANRB 3/2021 mencabut seluruh ketentuan PermenPANRB 28/2017 dan menggantinya dengan aturan baru", "PermenPANRB 3/2021 hanya mengatur besaran tunjangan jabatan fungsional PTP", "PermenPANRB 3/2021 mengatur tata cara seleksi CPNS formasi PTP", "PermenPANRB 3/2021 hanya berlaku bagi PTP jenjang Ahli Utama"],
     "PermenPANRB 3/2021 merujuk PermenPANRB 28/2017 dalam konsiderannya dan menetapkan standar kompetensi per jenjang (Ahli Pertama sampai Ahli Utama). Standar ini menjadi acuan uji kompetensi untuk pengangkatan dan kenaikan jenjang. Peraturan ini tidak mencabut PermenPANRB 28/2017."
   ],
 ]

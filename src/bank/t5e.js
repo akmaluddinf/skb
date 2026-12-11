@@ -2,14 +2,14 @@
 export default [
   [
     "Sintaks model Problem Based Learning (PBL) yang umum digunakan dalam Kurikulum Merdeka secara berurutan adalah ...",
-    "Orientasi pada masalah, mengorganisasi siswa, membimbing penyelidikan, mengembangkan dan menyajikan hasil, menganalisis dan mengevaluasi proses",
-    ["Stimulasi, identifikasi masalah, pengumpulan data, pengolahan data, pembuktian, generalisasi", "Pertanyaan mendasar, perencanaan proyek, jadwal, monitoring, pengujian hasil, evaluasi", "Engage, explore, explain, elaborate, evaluate", "Mengamati, menanya, mencoba, menalar, mengomunikasikan"],
+    "Orientasi masalah, mengorganisasi siswa, membimbing penyelidikan, menyajikan hasil, menganalisis-mengevaluasi proses",
+    ["Stimulasi, identifikasi masalah, pengumpulan data, pengolahan data, pembuktian, dan generalisasi", "Pertanyaan mendasar, perencanaan proyek, penyusunan jadwal, monitoring, pengujian hasil, evaluasi", "Engage, explore, explain, elaborate, evaluate", "Mengamati, menanya, mencoba, menalar, mengomunikasikan"],
     "Lima fase PBL (Arends) diawali orientasi masalah dan diakhiri analisis-evaluasi proses pemecahan masalah."
   ],
   [
     "Dalam fase “membimbing penyelidikan” PBL berbasis TIK, peran teknologi yang paling tepat adalah ...",
-    "Membantu siswa mencari, mengumpulkan, dan mengolah data dari berbagai sumber digital yang kredibel",
-    ["Menayangkan jawaban akhir masalah", "Menggantikan diskusi kelompok", "Menilai sikap siswa otomatis", "Menghibur siswa saat istirahat"],
+    "Membantu siswa mencari, mengumpulkan, dan mengolah data dari sumber digital kredibel",
+    ["Menayangkan jawaban akhir masalah agar siswa dapat membandingkan dengan hasil kelompoknya", "Menggantikan diskusi kelompok", "Menilai sikap siswa otomatis", "Menghibur siswa saat istirahat"],
     "Pada fase penyelidikan, TIK berfungsi sebagai alat riset dan pengolahan data."
   ],
   [
@@ -21,7 +21,7 @@ export default [
   [
     "Dalam PjBL, guru menggunakan aplikasi manajemen tugas (papan Kanban) untuk setiap kelompok. Fase PjBL yang paling didukung aplikasi ini adalah ...",
     "Menyusun jadwal dan memonitor kemajuan proyek",
-    ["Penentuan pertanyaan mendasar", "Pengujian hasil", "Evaluasi pengalaman", "Orientasi masalah"],
+    ["Penentuan pertanyaan mendasar proyek", "Pengujian hasil proyek oleh guru", "Evaluasi pengalaman", "Mengumpulkan data dan menganalisis temuan secara mandiri"],
     "Papan tugas membantu perencanaan, pembagian tugas, dan pemantauan kemajuan proyek."
   ],
   [
@@ -51,37 +51,37 @@ export default [
   [
     "Sintaks discovery learning yang benar adalah ...",
     "Stimulation, problem statement, data collection, data processing, verification, generalization",
-    ["Orientasi masalah, organisasi, penyelidikan, penyajian, evaluasi", "Engage, explore, explain, elaborate, evaluate", "Perencanaan, pelaksanaan, pengamatan, refleksi", "Presentasi, latihan terbimbing, latihan mandiri"],
+    ["Orientasi masalah, organisasi siswa, penyelidikan, penyajian hasil, analisis dan evaluasi proses", "Engage, explore, explain, elaborate, evaluate", "Perencanaan, pelaksanaan, pengamatan, refleksi", "Presentasi, latihan terbimbing, latihan mandiri"],
     "Enam langkah discovery learning dari stimulasi hingga generalisasi."
   ],
   [
     "Pada tahap “verification” dalam discovery learning berbasis TIK, kegiatan siswa yang paling tepat adalah ...",
-    "Membandingkan hasil temuan dengan sumber rujukan atau data lain untuk membuktikan hipotesis",
-    ["Menonton video stimulasi", "Merumuskan pertanyaan awal", "Mengumpulkan data pertama kali", "Menyusun jadwal proyek"],
+    "Membandingkan temuan dengan sumber rujukan atau data lain untuk membuktikan hipotesis",
+    ["Menonton video stimulasi dan mencatat hal-hal yang menarik perhatian", "Merumuskan pertanyaan awal", "Mengumpulkan data pertama kali", "Menyusun laporan akhir proyek dan mempresentasikan produk kepada warga sekolah tanpa menguji dugaan"],
     "Verifikasi memeriksa kebenaran hipotesis dengan bukti."
   ],
   [
     "Dalam model kooperatif Student Teams Achievement Division (STAD) berbantuan kuis daring, skor kelompok dihitung berdasarkan ...",
-    "Poin peningkatan individu dibanding skor dasar masing-masing anggota",
-    ["Skor tertinggi anggota kelompok", "Skor terendah anggota", "Jumlah anggota yang hadir", "Kecepatan menjawab kuis"],
+    "Poin peningkatan individu dibanding skor dasar tiap anggota",
+    ["Skor tertinggi yang diperoleh salah satu anggota kelompok", "Skor terendah anggota", "Jumlah anggota yang hadir", "Kecepatan menjawab kuis"],
     "STAD menggunakan skor peningkatan sehingga semua anggota dapat berkontribusi."
   ],
   [
     "Guru menerapkan model Teams Games Tournament (TGT) menggunakan aplikasi kuis. Ciri khas TGT adalah ...",
-    "Siswa bertanding di meja turnamen dengan lawan berkemampuan setara untuk menyumbang poin bagi timnya",
-    ["Siswa bekerja individual tanpa tim", "Hanya siswa terbaik yang bertanding", "Siswa saling menilai esai", "Guru memberi ceramah selama permainan"],
+    "Siswa bertanding di meja turnamen melawan siswa setara untuk menyumbang poin tim",
+    ["Siswa bekerja individual tanpa tim dan bersaing untuk peringkat kelas", "Hanya siswa terbaik yang bertanding", "Siswa saling menilai esai", "Guru memberi ceramah selama permainan"],
     "TGT menempatkan siswa pada turnamen homogen agar kesempatan menyumbang poin setara."
   ],
   [
     "Dalam model Numbered Heads Together (NHT) daring, guru memanggil nomor acak menggunakan aplikasi pengundi. Tujuan pemanggilan acak adalah ...",
-    "Memastikan setiap anggota kelompok siap menjawab sehingga ada akuntabilitas individu",
-    ["Mempercepat pelajaran", "Memilih siswa terpintar", "Mengurangi diskusi", "Menghibur siswa"],
+    "Setiap anggota siap menjawab sehingga ada akuntabilitas individu",
+    ["Mempercepat pelajaran karena guru tidak perlu memilih siswa", "Memilih siswa terpintar", "Mengurangi diskusi", "Menghibur siswa"],
     "NHT mendorong semua anggota memahami jawaban kelompok karena siapa pun dapat dipanggil."
   ],
   [
     "Model Group Investigation berbasis TIK paling cocok untuk ...",
     "Topik luas yang dapat dibagi menjadi subtopik untuk diselidiki kelompok lalu dipresentasikan",
-    ["Latihan hafalan fakta", "Drill keterampilan motorik", "Ujian sumatif", "Penjelasan rumus singkat"],
+    ["Latihan hafalan fakta dan istilah yang perlu diulang setiap hari secara mandiri", "Drill keterampilan motorik", "Ujian sumatif", "Penjelasan rumus singkat"],
     "Group Investigation melibatkan perencanaan penyelidikan kelompok dan presentasi hasil."
   ],
   [
@@ -93,13 +93,13 @@ export default [
   [
     "Dalam peer instruction, hasil polling menunjukkan hanya 15% siswa menjawab benar. Tindakan yang paling tepat adalah ...",
     "Menjelaskan ulang konsep dengan pendekatan berbeda sebelum diskusi",
-    ["Langsung lanjut ke topik berikutnya", "Meminta siswa berdiskusi tanpa intervensi", "Memberikan nilai buruk kepada kelas", "Mengulang soal yang sama tanpa penjelasan"],
+    ["Langsung lanjut ke topik berikutnya karena waktu terbatas", "Meminta siswa berdiskusi tanpa intervensi", "Memberikan nilai buruk kepada kelas", "Mengulang soal yang sama tanpa penjelasan"],
     "Jawaban benar sangat rendah menunjukkan pemahaman belum cukup untuk diskusi sejawat yang produktif."
   ],
   [
     "Model Teaching at the Right Level (TaRL) berbantuan TIK diterapkan dengan cara ...",
-    "Mengelompokkan siswa berdasarkan hasil asesmen kemampuan, bukan usia/kelas, lalu memberi aktivitas sesuai level",
-    ["Mengajar semua siswa dengan materi kelas yang sama", "Mengelompokkan siswa berdasarkan abjad nama", "Menggunakan satu video untuk seluruh sekolah", "Memberi tugas sama tanpa asesmen"],
+    "Mengelompokkan siswa menurut hasil asesmen kemampuan, bukan usia/kelas, lalu memberi aktivitas sesuai level",
+    ["Mengajar semua siswa dengan materi kelas yang sama", "Mengelompokkan siswa menurut minat dan gaya belajar yang dipilih sendiri, lalu memberi video yang sama untuk semua kelompok", "Menggunakan satu video untuk seluruh sekolah", "Memberi siswa berprestasi materi tambahan sementara siswa lain mengulang materi kelas"],
     "TaRL menyesuaikan pembelajaran dengan tingkat kemampuan aktual siswa berdasarkan asesmen."
   ],
   [
@@ -122,8 +122,8 @@ export default [
   ],
   [
     "Guru melakukan asesmen diagnostik nonkognitif melalui angket daring di awal tahun. Informasi yang digali adalah ...",
-    "Kondisi psikologis, sosial-emosional, minat, dan gaya/preferensi belajar siswa",
-    ["Kemampuan berhitung", "Penguasaan materi kelas sebelumnya", "Nilai rapor semester lalu", "Hasil ujian nasional"],
+    "Kondisi psikologis, sosial-emosional, minat, dan preferensi belajar",
+    ["Kemampuan berhitung dan membaca dasar sebagai prasyarat materi", "Penguasaan materi kelas sebelumnya", "Nilai rapor semester lalu", "Hasil ujian nasional"],
     "Asesmen diagnostik nonkognitif menggali aspek di luar kemampuan akademik."
   ],
   [
@@ -158,122 +158,122 @@ export default [
   ],
   [
     "Pendekatan STEM berbasis TIK yang tepat dicirikan oleh ...",
-    "Integrasi sains, teknologi, rekayasa, dan matematika dalam memecahkan masalah nyata melalui proses desain",
-    ["Pengajaran empat mata pelajaran secara terpisah", "Penggunaan komputer untuk mengetik", "Hafalan rumus", "Menonton video sains saja"],
+    "Integrasi sains, teknologi, rekayasa, dan matematika untuk memecahkan masalah nyata lewat proses desain",
+    ["Pengajaran empat mata pelajaran secara terpisah oleh guru yang berbeda", "Penggunaan komputer untuk mengetik", "Kegiatan praktikum sains di laboratorium yang dilengkapi komputer dan proyektor", "Lomba merakit robot antarsekolah yang dinilai dari kecepatan dan kerapian, tanpa kaitan dengan masalah nyata"],
     "STEM menekankan integrasi disiplin dan proses rekayasa (engineering design process)."
   ],
   [
     "Dalam proyek STEM, siswa merancang alat penyaring air, mengujinya, lalu memperbaiki rancangan berdasarkan data. Proses yang diterapkan adalah ...",
     "Engineering design process yang iteratif",
-    ["Drill and practice", "Ceramah", "Hafalan prosedur", "Pembelajaran pasif"],
+    ["Drill and practice berulang", "Ceramah dan demonstrasi guru", "Pembelajaran berbasis demonstrasi guru dengan lembar kerja tertutup", "Pembelajaran pasif"],
     "Proses desain rekayasa meliputi identifikasi masalah, merancang, membuat prototipe, menguji, dan memperbaiki."
   ],
   [
     "Guru menerapkan model pembelajaran eksperiensial Kolb berbantuan TIK. Urutan siklus yang benar adalah ...",
     "Pengalaman konkret, observasi reflektif, konseptualisasi abstrak, eksperimentasi aktif",
-    ["Teori, latihan, ujian, sertifikat", "Ceramah, tanya jawab, tugas, nilai", "Perencanaan, tindakan, observasi, refleksi", "Orientasi, organisasi, penyelidikan, presentasi"],
+    ["Mengamati, menanya, mengumpulkan informasi, menalar, mengomunikasikan", "Konseptualisasi abstrak, pengalaman konkret, eksperimentasi aktif, lalu observasi reflektif di akhir siklus", "Perencanaan, tindakan, observasi, refleksi", "Orientasi, organisasi, penyelidikan, presentasi hasil karya"],
     "Siklus Kolb menggambarkan belajar dari pengalaman melalui refleksi dan konseptualisasi."
   ],
   [
     "Guru menerapkan WebQuest. Ciri utama WebQuest adalah ...",
-    "Tugas inkuiri berorientasi sumber daring terpilih dengan komponen pendahuluan, tugas, proses, sumber, evaluasi, dan kesimpulan",
-    ["Pencarian bebas di internet tanpa arahan", "Permainan daring kompetitif", "Video ceramah guru", "Ujian daring berbatas waktu"],
+    "Tugas inkuiri dengan sumber daring terpilih: pendahuluan, tugas, proses, sumber, evaluasi, kesimpulan",
+    ["Pencarian bebas di internet tanpa arahan", "Kuis daring bertingkat yang membuka level berikutnya setelah siswa menjawab semua soal sebelumnya dengan benar", "Kumpulan tautan bacaan yang dibaca siswa tanpa tugas dan tanpa evaluasi", "Ujian daring berbatas waktu"],
     "WebQuest (Dodge) mengarahkan siswa menggunakan sumber web terkurasi untuk tugas bermakna."
   ],
   [
     "Guru mengajak siswa melakukan kunjungan lapangan virtual ke museum luar negeri. Agar bermakna, langkah pendukung yang paling tepat adalah ...",
-    "Menyiapkan lembar pengamatan, pertanyaan pemandu, dan diskusi refleksi setelah kunjungan",
-    ["Membiarkan siswa menjelajah tanpa tujuan", "Menonton tanpa tindak lanjut", "Menggunakan hanya sebagai hiburan", "Menggantikan semua kunjungan nyata"],
+    "Lembar pengamatan, pertanyaan pemandu, dan diskusi refleksi setelah kunjungan",
+    ["Membiarkan siswa menjelajah tanpa tujuan agar pengalaman lebih bebas dan alami", "Menonton tanpa tindak lanjut", "Menggunakan hanya sebagai hiburan", "Menggantikan semua kunjungan nyata"],
     "Virtual field trip efektif bila dirancang dengan tujuan, panduan, dan refleksi."
   ],
   [
     "Guru menerapkan model Think Talk Write (TTW) berbantuan TIK. Penerapan yang tepat adalah ...",
-    "Siswa memikirkan masalah, mendiskusikannya dalam kelompok kecil daring, lalu menulis jawaban di dokumen bersama",
-    ["Siswa menulis tanpa berdiskusi", "Guru menulis jawaban di papan", "Siswa hanya menonton video", "Siswa langsung mengerjakan ujian"],
+    "Memikirkan masalah, mendiskusikannya dalam kelompok kecil daring, lalu menulis jawaban di dokumen bersama",
+    ["Siswa menulis tanpa berdiskusi", "Guru menuliskan pertanyaan di dokumen bersama, siswa menulis jawaban sendiri-sendiri, lalu diskusi dilakukan setelah nilai keluar", "Siswa menulis jawaban lebih dulu, lalu guru membahas secara klasikal", "Siswa langsung mengerjakan ujian"],
     "TTW menekankan alur berpikir, berdiskusi, dan menulis untuk membangun pemahaman."
   ],
   [
     "Guru matematika menerapkan langkah Polya dengan aplikasi geometri dinamis. Urutan langkah Polya adalah ...",
     "Memahami masalah, merencanakan penyelesaian, melaksanakan rencana, memeriksa kembali",
-    ["Menghafal, menghitung, menulis, mengumpulkan", "Mengamati, menanya, mencoba, menalar", "Membaca, merangkum, menyalin, menjawab", "Orientasi, organisasi, penyelidikan, presentasi"],
+    ["Menghafal rumus, menghitung, menulis jawaban, mengumpulkan hasil kepada guru", "Mengamati, menanya, mencoba, menalar", "Membaca, merangkum, menyalin, menjawab", "Orientasi, organisasi, penyelidikan, presentasi"],
     "Empat langkah pemecahan masalah Polya."
   ],
   [
     "Guru menerapkan pembelajaran “mendalam” dengan teknologi. Contoh pembelajaran yang bermakna (meaningful) adalah ...",
     "Siswa menerapkan konsep statistik untuk menganalisis data sampah sekolah dan mengusulkan solusi",
-    ["Siswa menghafal rumus statistik dari video", "Siswa menyalin contoh soal", "Siswa mengerjakan kuis hafalan", "Siswa menonton video tanpa tugas"],
+    ["Siswa menghafal rumus statistik dari video", "Siswa menonton tutorial statistik lalu mengerjakan latihan di buku paket", "Siswa membuat presentasi slide berisi definisi dan rumus statistik lalu membacakannya di depan kelas secara bergiliran", "Siswa menonton video tanpa tugas"],
     "Pembelajaran bermakna menghubungkan pengetahuan dengan konteks nyata dan penerapan."
   ],
   [
     "Guru ingin mengembangkan keterampilan abad 21 (4C) melalui proyek digital. Aktivitas yang paling lengkap mencakup 4C adalah ...",
-    "Tim siswa meneliti masalah lingkungan, merancang kampanye kreatif digital, dan mempresentasikannya kepada warga",
-    ["Siswa mengerjakan kuis individu", "Siswa menonton video dokumenter", "Siswa menyalin artikel", "Siswa mengetik ulang catatan"],
+    "Tim siswa meneliti masalah lingkungan, merancang kampanye digital kreatif, dan mempresentasikannya kepada warga",
+    ["Siswa mengerjakan kuis individu", "Siswa menggambar poster secara individu", "Siswa mencari artikel lingkungan secara individu lalu merangkumnya", "Siswa menonton video kampanye lingkungan, lalu masing-masing menjawab kuis pemahaman tanpa diskusi atau produk bersama"],
     "4C: critical thinking, creativity, collaboration, communication."
   ],
   [
     "Guru menggunakan mind mapping digital setelah pembelajaran topik ekosistem. Manfaat utama aktivitas ini adalah ...",
-    "Membantu siswa mengorganisasi dan menghubungkan konsep sehingga terbentuk pemahaman terstruktur",
-    ["Menggantikan semua penilaian", "Mempercepat menghafal tanpa pemahaman", "Mengurangi interaksi", "Menghias catatan"],
+    "Membantu mengorganisasi dan menghubungkan konsep menjadi pemahaman terstruktur",
+    ["Menggantikan semua penilaian karena peta konsep sudah menunjukkan pemahaman", "Mempercepat menghafal tanpa pemahaman", "Mengurangi interaksi", "Menghias catatan"],
     "Peta pikiran/konsep membantu organisasi pengetahuan dan menunjukkan hubungan antarkonsep."
   ],
   [
     "Guru menerapkan pembelajaran berbasis komputer (CBT) untuk ujian. Agar pelaksanaan lancar, langkah yang paling tepat adalah ...",
-    "Melakukan simulasi ujian, memeriksa perangkat dan jaringan, serta menyiapkan prosedur cadangan",
-    ["Langsung melaksanakan tanpa uji coba", "Menggunakan perangkat pribadi tanpa pengecekan", "Tidak menyiapkan cadangan", "Mengandalkan satu komputer server tanpa cadangan daya"],
+    "Simulasi ujian, pemeriksaan perangkat dan jaringan, serta prosedur cadangan",
+    ["Langsung melaksanakan tanpa uji coba agar siswa tidak bosan dengan latihan", "Menggunakan perangkat pribadi tanpa pengecekan", "Tidak menyiapkan cadangan", "Mengandalkan satu komputer server tanpa cadangan daya"],
     "Kesiapan teknis dan simulasi mengurangi risiko gangguan saat ujian."
   ],
   [
     "Guru menggunakan papan diskusi daring (misalnya Padlet) untuk refleksi. Agar diskusi tidak hanya berisi “setuju”, strategi yang paling tepat adalah ...",
-    "Memberikan pertanyaan pemantik terbuka dan format tanggapan seperti “Saya setuju/tidak karena…, contoh…”",
-    ["Membiarkan siswa menulis bebas tanpa arahan", "Menilai jumlah kata saja", "Melarang tanggapan", "Membatasi satu kata per siswa"],
+    "Pertanyaan pemantik terbuka dan format tanggapan seperti “Saya setuju/tidak karena…, contoh…”",
+    ["Membiarkan siswa menulis bebas tanpa arahan", "Mewajibkan setiap siswa menulis minimal tiga paragraf panjang tanpa perlu menanggapi unggahan teman lain", "Memberi nilai berdasarkan jumlah unggahan setiap siswa di papan", "Membatasi satu kata per siswa"],
     "Struktur respons mendorong argumentasi dan kedalaman refleksi."
   ],
   [
     "Guru menerapkan pembelajaran robotika sederhana untuk siswa SMP. Manfaat pedagogis utamanya adalah ...",
-    "Mengembangkan berpikir komputasional, pemecahan masalah, dan kolaborasi melalui pengalaman konkret",
-    ["Menghafal nama komponen elektronik", "Menghibur siswa semata", "Menggantikan pelajaran matematika", "Mengurangi kebutuhan guru"],
+    "Mengembangkan berpikir komputasional, pemecahan masalah, dan kolaborasi lewat pengalaman konkret",
+    ["Menghafal nama komponen elektronik", "Memperkenalkan siswa pada merek perangkat robotika yang populer", "Menggantikan pelajaran matematika", "Melatih siswa merakit robot sesuai buku panduan persis sama tanpa perlu memahami cara kerja programnya"],
     "Robotika pendidikan menyediakan konteks konkret untuk menerapkan algoritma dan konsep STEM."
   ],
   [
     "Guru menerapkan model pembelajaran berbasis maker space. Ciri pembelajaran yang tepat adalah ...",
     "Siswa merancang dan membuat produk nyata, bereksperimen, dan belajar dari kegagalan",
-    ["Siswa hanya mengamati demonstrasi guru", "Siswa menghafal prosedur", "Siswa membaca buku manual saja", "Siswa mengerjakan tes"],
+    ["Siswa hanya mengamati demonstrasi guru lalu menirukan langkah-langkahnya persis", "Siswa menghafal prosedur", "Siswa membaca buku manual saja", "Siswa mengerjakan tes"],
     "Maker education menekankan belajar melalui membuat (learning by making)."
   ],
   [
     "Guru menggunakan aplikasi lembar kerja elektronik untuk mengajarkan statistik. Aktivitas yang paling tepat agar siswa berpikir tingkat tinggi adalah ...",
-    "Siswa mengumpulkan data sendiri, menganalisisnya, membuat grafik, dan menarik kesimpulan",
-    ["Siswa menyalin rumus dari buku", "Siswa mengetik data yang diberikan tanpa analisis", "Siswa mewarnai sel", "Siswa menghafal nama fungsi"],
+    "Siswa mengumpulkan data sendiri, menganalisis, membuat grafik, dan menarik kesimpulan",
+    ["Siswa menyalin rumus dari buku", "Siswa mengetik data yang diberikan guru ke dalam tabel tanpa analisis lebih lanjut", "Siswa mewarnai sel", "Siswa menghafal nama fungsi"],
     "Siklus investigasi statistik melatih analisis dan interpretasi data."
   ],
   [
     "Guru menggunakan seminar Sokratik daring. Peran guru yang tepat adalah ...",
     "Memfasilitasi dialog dengan pertanyaan terbuka dan mendorong siswa saling menanggapi berdasarkan teks",
-    ["Memberi ceramah sepanjang sesi", "Menentukan jawaban benar sejak awal", "Menilai kecepatan berbicara", "Melarang perbedaan pendapat"],
+    ["Memberi ceramah sepanjang sesi", "Menentukan jawaban benar sejak awal", "Mengatur debat kompetitif dengan juri dan pemenang di akhir sesi", "Menyiapkan rangkuman materi lengkap lalu meminta siswa membacakannya bergiliran tanpa saling menanggapi"],
     "Seminar Sokratik berfokus pada dialog kritis yang dipimpin siswa dengan guru sebagai fasilitator."
   ],
   [
     "Guru menggunakan aplikasi kolaborasi dokumen untuk menulis cerita bersambung secara kelompok. Untuk menilai kontribusi individu secara adil, guru dapat ...",
-    "Menggunakan riwayat versi dan refleksi individu tentang kontribusinya",
-    ["Memberi nilai sama tanpa melihat kontribusi", "Menilai hanya ketua kelompok", "Menghapus riwayat versi", "Menilai panjang dokumen saja"],
+    "Riwayat versi dan refleksi individu tentang kontribusinya",
+    ["Memberi nilai sama untuk semua anggota tanpa melihat kontribusi", "Menilai hanya ketua kelompok", "Menghapus riwayat versi", "Menilai panjang dokumen saja"],
     "Riwayat versi memberikan bukti kontribusi masing-masing anggota."
   ],
   [
     "Guru menerapkan pembelajaran daring dan menyadari beberapa siswa jarang hadir karena harus membantu orang tua bekerja. Penerapan model yang paling adaptif adalah ...",
-    "Menyediakan bahan asinkron, tenggat fleksibel, dan kontak pendampingan individual",
-    ["Mewajibkan kehadiran sinkron setiap hari", "Memberi nilai nol bagi yang tidak hadir", "Mengeluarkan siswa dari kelas daring", "Mengabaikan kondisi siswa"],
+    "Bahan asinkron, tenggat fleksibel, dan kontak pendampingan individual",
+    ["Mewajibkan kehadiran sinkron setiap hari agar siswa tidak tertinggal materi", "Memberi nilai nol bagi yang tidak hadir", "Mengeluarkan siswa dari kelas daring", "Mengabaikan kondisi siswa"],
     "Fleksibilitas dan dukungan individual menjaga keterlibatan siswa dengan kendala sosial-ekonomi."
   ],
   [
     "Guru menerapkan pembelajaran kooperatif tipe “Make a Match” secara digital. Penerapan yang tepat adalah ...",
     "Siswa mencari pasangan kartu soal-jawaban di papan digital dalam batas waktu lalu menjelaskan alasannya",
-    ["Siswa menonton video", "Siswa mengerjakan esai panjang", "Guru menjodohkan kartu sendiri", "Siswa bekerja tanpa interaksi"],
+    ["Siswa menghafal pasangan soal-jawaban dari daftar lalu mengerjakan kuis", "Siswa mengerjakan esai panjang", "Guru menjodohkan kartu sendiri", "Guru menampilkan pasangan kartu soal-jawaban yang benar di layar, lalu siswa menyalinnya ke buku catatan masing-masing"],
     "Make a Match melibatkan pencarian pasangan konsep secara aktif dan menyenangkan."
   ],
   [
     "Guru ingin menggunakan TIK untuk mendukung pembelajaran yang menggembirakan (joyful) tanpa mengorbankan kedalaman. Penerapan yang paling tepat adalah ...",
-    "Aktivitas menantang dan bermakna dengan elemen kreativitas, pilihan, dan keberhasilan yang dirasakan siswa",
-    ["Permainan hiburan tanpa tujuan belajar", "Video lucu sepanjang pelajaran", "Hadiah setiap jawaban tanpa umpan balik", "Menghapus asesmen"],
+    "Aktivitas menantang dan bermakna dengan kreativitas, pilihan, dan keberhasilan yang dirasakan",
+    ["Permainan hiburan tanpa tujuan belajar", "Memutar musik dan permainan selingan setiap sepuluh menit agar siswa tidak bosan, meski materi tidak tuntas dibahas", "Hadiah setiap jawaban tanpa umpan balik", "Mengurangi materi pelajaran agar suasana kelas selalu santai"],
     "Kegembiraan belajar muncul dari tantangan yang sesuai, keterlibatan, dan rasa kompeten, bukan sekadar hiburan."
   ],
 ]

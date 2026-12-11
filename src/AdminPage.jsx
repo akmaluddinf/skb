@@ -298,8 +298,15 @@ function QuestionsTab({ notify, onBankChanged }) {
         seen.add(item.key)
         items.push(toServerItem(item, 'bawaan'))
       })
-      const r = await importInBatches(items, (done, all) => setProgress({ label: 'Mengisi bank soal bawaan', done, total: all }))
-      notify(`Bank soal bawaan: ${r.added.toLocaleString('id-ID')} soal ditambahkan, ${r.duplicates.toLocaleString('id-ID')} sudah ada.`, 'success', 7000)
+      const r = { added: 0, updated: 0, unchanged: 0, skipped: 0 }
+      for (let i = 0; i < items.length; i += 250) {
+        const part = await rpc('admin_sync_bank', { p_items: items.slice(i, i + 250) })
+        for (const k of Object.keys(r)) r[k] += part[k] || 0
+        setProgress({ label: 'Menyinkronkan bank soal bawaan', done: Math.min(items.length, i + 250), total: items.length })
+      }
+      const n = (v) => v.toLocaleString('id-ID')
+      notify(`Bank soal bawaan: ${n(r.added)} ditambahkan, ${n(r.updated)} diperbarui, ${n(r.unchanged)} sudah sesuai`
+        + (r.skipped ? `, ${n(r.skipped)} dilewati karena pernah diubah admin` : '') + '.', 'success', 9000)
       changed()
     } catch (e) {
       notify(`Gagal mengisi bank soal: ${errMsg(e)}`, 'error', 8000)
@@ -351,7 +358,7 @@ function QuestionsTab({ notify, onBankChanged }) {
         <button disabled={!!busy} onClick={() => fileRef.current?.click()} className={btn.secondary}>{busy === 'import' ? <LoaderCircle size={16} className="animate-spin" /> : <Upload size={16} />} Import JSON</button>
         <button disabled={!!busy} onClick={exportAll} className={btn.secondary}>{busy === 'export' ? <LoaderCircle size={16} className="animate-spin" /> : <Download size={16} />} Export JSON</button>
         <button onClick={() => downloadJSON(TEMPLATE_JSON, 'template-bank-soal-skb-ptp.json')} className={btn.secondary}><FileDown size={16} /> Template</button>
-        <button disabled={!!busy} onClick={seedDefault} className={btn.secondary} title="Menambahkan ±2.170 soal latihan bawaan; soal yang sudah ada dilewati">{busy === 'seed' ? <LoaderCircle size={16} className="animate-spin" /> : <Database size={16} />} Isi Soal Bawaan</button>
+        <button disabled={!!busy} onClick={seedDefault} className={btn.secondary} title="Menambahkan soal latihan bawaan yang belum ada dan memperbarui opsi soal bawaan lama (soal yang pernah diubah admin tidak disentuh)">{busy === 'seed' ? <LoaderCircle size={16} className="animate-spin" /> : <Database size={16} />} Isi Soal Bawaan</button>
       </div>
 
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_auto_auto]">

@@ -22,7 +22,7 @@ export default [
   [
     "Dalam konektivisme, ungkapan \"tahu di mana menemukan pengetahuan\" dianggap lebih penting daripada sekadar \"tahu apa\" yang dimiliki saat ini. Implikasi bagi desain pembelajaran adalah ...",
     "Melatih siswa mencari, menilai, dan menghubungkan sumber informasi yang terus berkembang",
-    ["Memperbanyak hafalan definisi", "Membatasi siswa hanya pada satu buku teks", "Melarang penggunaan internet saat belajar", "Mengutamakan drill and practice"],
+    ["Memperbanyak hafalan definisi agar pengetahuan tersimpan kuat di memori jangka panjang", "Membatasi siswa hanya pada satu buku teks", "Melarang penggunaan internet saat belajar", "Mengutamakan drill and practice"],
     "Karena pengetahuan cepat berubah dan tersebar di jaringan, kemampuan menemukan dan menilai sumber (know-where) menjadi kompetensi utama."
   ],
   [
@@ -34,25 +34,25 @@ export default [
   [
     "Menurut konektivisme, peran guru dalam pembelajaran daring yang paling tepat adalah ...",
     "Kurator dan fasilitator jaringan yang membantu siswa menemukan, menilai, dan menghubungkan sumber",
-    ["Satu-satunya sumber kebenaran yang materinya wajib dihafal", "Pemberi hadiah dan hukuman atas setiap respons", "Penyaji ceramah tanpa interaksi", "Pengawas ujian semata"],
+    ["Satu-satunya sumber kebenaran yang materinya wajib dihafal", "Pemberi hadiah dan hukuman atas setiap respons", "Pengawas jaringan yang membatasi akses siswa hanya pada satu situs resmi agar informasi tidak menyimpang", "Perancang kurikulum terpusat yang menetapkan semua sumber belajar siswa"],
     "Dalam konektivisme guru berperan sebagai kurator, model, dan fasilitator jejaring, karena pengetahuan tersebar di banyak simpul, bukan hanya pada guru."
   ],
   [
     "Konektivisme menyatakan bahwa belajar dapat berada pada perangkat non-manusia, seperti basis data dan komunitas daring. Contoh penerapannya adalah ...",
-    "PTP memanfaatkan repositori, basis data, dan forum praktisi sebagai bagian dari sistem belajar yang terus diperbarui",
-    ["Siswa dilarang menggunakan aplikasi apa pun", "Guru menulis ulang semua materi di papan tulis", "Pengetahuan hanya dianggap sah bila dihafal siswa", "Pembelajaran dilakukan tanpa interaksi"],
+    "PTP memanfaatkan repositori, basis data, dan forum praktisi sebagai bagian sistem belajar yang terus diperbarui",
+    ["Siswa mengunduh satu e-book lengkap dari situs resmi lalu menghafal isinya untuk persiapan ujian akhir semester", "Guru menulis ulang semua materi di papan tulis", "Pengetahuan hanya dianggap sah bila dihafal siswa", "Siswa menyalin materi dari satu situs ke buku catatan sebagai arsip pribadi"],
     "Salah satu prinsip konektivisme adalah learning may reside in non-human appliances: pengetahuan dapat tersimpan dan diakses dari jaringan teknologi."
   ],
   [
     "Seorang PTP menyadari bahwa panduan penggunaan aplikasi yang ia susun tahun lalu kini sudah usang. Menurut konektivisme, sikap yang paling tepat adalah ...",
-    "Memperbarui sumber secara berkala, karena kemutakhiran pengetahuan (currency) adalah tujuan aktivitas belajar",
-    ["Mempertahankan panduan lama karena sudah disahkan", "Menghapus panduan tanpa pengganti", "Meminta siswa menghafal panduan lama", "Menunggu lima tahun sebelum merevisi"],
+    "Memperbarui sumber berkala, karena kemutakhiran pengetahuan (currency) adalah tujuan belajar",
+    ["Mempertahankan panduan lama karena sudah disahkan pimpinan dan dipakai banyak guru", "Menghapus panduan tanpa pengganti", "Meminta siswa menghafal panduan lama", "Menunggu lima tahun sebelum merevisi"],
     "Konektivisme menekankan currency (kemutakhiran) dan menyadari bahwa jawaban yang benar hari ini bisa keliru besok karena lingkungan informasi berubah."
   ],
   [
     "Perbedaan utama konektivisme dengan konstruktivisme sosial adalah ...",
-    "Konektivisme menekankan jaringan luas antara manusia dan teknologi di luar individu, sedangkan konstruktivisme sosial menekankan interaksi dengan orang yang lebih mampu dalam ZPD",
-    ["Konektivisme menolak penggunaan teknologi", "Konstruktivisme sosial berasal dari Skinner", "Keduanya identik", "Konektivisme hanya membahas hafalan"],
+    "Konektivisme menekankan jaringan manusia dan teknologi di luar individu; konstruktivisme sosial menekankan interaksi dengan orang lebih mampu di ZPD",
+    ["Konektivisme menolak penggunaan teknologi", "Konstruktivisme sosial berasal dari Skinner", "Konektivisme berfokus pada pembentukan perilaku melalui penguatan, sedangkan konstruktivisme sosial pada hafalan", "Konstruktivisme sosial menekankan penggunaan jaringan internet, sedangkan konektivisme menekankan peran guru sebagai sumber utama"],
     "Konstruktivisme sosial (Vygotsky) berpusat pada interaksi sosial dan scaffolding dalam ZPD. Konektivisme memperluasnya ke jejaring yang melibatkan simpul manusia maupun nonmanusia."
   ],
   [
@@ -72,7 +72,7 @@ export default [
   [
     "Guru membebaskan siswa dari tugas pekerjaan rumah tambahan bila mereka menyelesaikan seluruh modul daring tepat waktu, sehingga ketepatan waktu siswa meningkat. Dalam behaviorisme, tindakan guru ini adalah ...",
     "Penguatan negatif (negative reinforcement)",
-    ["Hukuman positif", "Hukuman negatif", "Penguatan positif", "Pemadaman (extinction)"],
+    ["Hukuman positif (positive punishment)", "Hukuman negatif (negative punishment)", "Penguatan positif", "Pemadaman (extinction)"],
     "Penguatan negatif menghilangkan stimulus yang tidak menyenangkan (PR tambahan) untuk meningkatkan perilaku. Hukuman bertujuan menurunkan perilaku."
   ],
   [
@@ -118,13 +118,13 @@ export default [
   [
     "Dalam proyek membuat podcast, guru awalnya memberi templat naskah lengkap dan contoh, lalu perlahan mengurangi bantuan hingga siswa mampu menyusun naskah sendiri. Konsep yang diterapkan adalah ...",
     "Scaffolding dalam Zone of Proximal Development (Vygotsky)",
-    ["Penguatan rasio variabel (Skinner)", "Advance organizer (Ausubel)", "Prinsip redundansi (Mayer)", "Pengkondisian klasik (Pavlov)"],
+    ["Penguatan rasio variabel (Skinner)", "Advance organizer (Ausubel)", "Pembelajaran penemuan murni (Bruner) tanpa bantuan guru", "Pengkondisian klasik (Pavlov)"],
     "Scaffolding adalah bantuan sementara yang dikurangi bertahap (fading) saat kemampuan siswa berkembang di dalam ZPD-nya."
   ],
   [
     "Media pembelajaran yang paling sesuai dengan pandangan konstruktivistik adalah ...",
-    "Laboratorium virtual tempat siswa merancang percobaan sendiri untuk memecahkan masalah autentik dan mendiskusikan hasilnya",
-    ["Aplikasi drill and practice dengan umpan balik benar–salah", "Video ceramah satu arah tanpa aktivitas", "Lembar hafalan definisi", "Kuis pilihan ganda berwaktu tanpa pembahasan"],
+    "Laboratorium virtual tempat siswa merancang percobaan sendiri untuk masalah autentik dan mendiskusikan hasilnya",
+    ["Aplikasi drill and practice dengan umpan balik benar–salah", "Video tutorial langkah demi langkah yang diikuti siswa persis sama untuk menghasilkan produk yang seragam", "Presentasi slide berisi ringkasan materi yang dibagikan sebelum ujian", "Kuis pilihan ganda berwaktu tanpa pembahasan"],
     "Konstruktivisme menekankan pembelajar membangun pengetahuan melalui eksplorasi, pemecahan masalah autentik, dan interaksi sosial."
   ],
 ]

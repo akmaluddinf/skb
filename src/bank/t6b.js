@@ -3,7 +3,7 @@ export default [
   [
     "Model Concerns-Based Adoption Model (CBAM) membantu PTP memahami kekhawatiran guru saat mengadopsi inovasi. Komponen diagnostik utama CBAM adalah ...",
     "Stages of Concern, Levels of Use, dan Innovation Configurations",
-    ["Attention, Relevance, Confidence, Satisfaction", "Knowledge, Persuasion, Decision, Implementation", "Input, Process, Output, Outcome", "Reaction, Learning, Behavior, Results"],
+    ["Attention, Relevance, Confidence, dan Satisfaction", "Knowledge, Persuasion, Decision, Implementation, dan Confirmation", "Input, Process, Output, Outcome", "Reaction, Learning, Behavior, Results"],
     "CBAM (Hall & Hord) menggunakan tahapan kekhawatiran, tingkat penggunaan, dan konfigurasi inovasi untuk mendiagnosis proses perubahan."
   ],
   [
@@ -39,7 +39,7 @@ export default [
   [
     "Menurut CBAM, bantuan yang paling tepat bagi guru pada tahap kekhawatiran Management adalah ...",
     "Tips praktis, panduan langkah efisien, template, dan dukungan teknis",
-    ["Penjelasan filosofis tentang tujuan inovasi", "Data penelitian global tentang inovasi", "Kesempatan memimpin perubahan", "Penghargaan nasional"],
+    ["Penjelasan filosofis tentang tujuan dan latar belakang lahirnya inovasi", "Data penelitian global tentang inovasi", "Kesempatan memimpin perubahan", "Penghargaan nasional"],
     "Intervensi CBAM disesuaikan dengan tahap kekhawatiran; tahap Management membutuhkan solusi praktis atas masalah penggunaan."
   ],
   [
@@ -80,8 +80,8 @@ export default [
   ],
   [
     "Menurut Technology Acceptance Model (TAM), dua faktor utama yang memengaruhi niat guru menggunakan teknologi adalah ...",
-    "Persepsi kegunaan (perceived usefulness) dan persepsi kemudahan penggunaan (perceived ease of use)",
-    ["Harga dan merek", "Usia dan jenis kelamin", "Ukuran layar dan kecepatan prosesor", "Jumlah iklan dan promosi"],
+    "Persepsi kegunaan (perceived usefulness) dan persepsi kemudahan (perceived ease of use)",
+    ["Harga dan merek", "Usia dan jenis kelamin", "Pengaruh sosial (social influence) dan kondisi pendukung (facilitating conditions) saja", "Jumlah iklan dan promosi"],
     "TAM (Davis, 1989) menyatakan niat menggunakan teknologi ditentukan oleh persepsi kegunaan dan kemudahan penggunaan."
   ],
   [
@@ -92,20 +92,20 @@ export default [
   ],
   [
     "Geoffrey Moore memperkenalkan konsep “chasm” dalam adopsi teknologi. Konsep ini merujuk pada ...",
-    "Kesenjangan antara early adopters dan early majority yang perlu dijembatani dengan bukti manfaat praktis dan solusi lengkap",
-    ["Kesenjangan antara innovators dan pengembang", "Kesenjangan antara laggards dan late majority", "Kesenjangan antara sekolah negeri dan swasta", "Kesenjangan antara guru dan siswa"],
+    "Kesenjangan antara early adopters dan early majority yang dijembatani dengan bukti manfaat praktis",
+    ["Kesenjangan antara innovators dan pengembang", "Kesenjangan antara laggards dan late majority yang dijembatani dengan sanksi dan kewajiban", "Kesenjangan antara sekolah negeri dan swasta", "Kesenjangan antara guru dan siswa"],
     "Moore (Crossing the Chasm) menjelaskan bahwa early majority bersifat pragmatis sehingga membutuhkan bukti dan referensi dari pengguna sejenis."
   ],
   [
     "Seorang PTP ingin produk media interaktifnya diadopsi luas setelah berhasil di sekolah-sekolah inovatif. Strategi menjembatani “chasm” yang paling tepat adalah ...",
-    "Menyediakan paket solusi lengkap (panduan, pelatihan, dukungan) dan studi kasus dari sekolah dengan kondisi serupa",
-    ["Fokus terus pada sekolah inovatif yang sama", "Menambah fitur canggih yang rumit", "Menaikkan harga produk", "Menunggu adopsi spontan"],
+    "Menyediakan solusi lengkap (panduan, pelatihan, dukungan) dan studi kasus sekolah berkondisi serupa",
+    ["Fokus terus pada sekolah inovatif yang sama agar keberhasilan awal semakin kuat", "Menambah fitur canggih yang rumit", "Menurunkan harga lisensi untuk sekolah mana pun tanpa menyediakan pendampingan atau contoh penerapan di sekolah serupa", "Menunggu adopsi spontan"],
     "Early majority pragmatis membutuhkan solusi yang terbukti, mudah diimplementasikan, dan referensi relevan."
   ],
   [
     "Model perubahan Kurt Lewin terdiri atas tiga tahap, yaitu ...",
     "Unfreezing, changing (moving), dan refreezing",
-    ["Planning, doing, checking", "Knowledge, persuasion, decision", "Awareness, interest, adoption", "Analysis, design, evaluation"],
+    ["Awareness, desire, knowledge, ability, dan reinforcement", "Knowledge, persuasion, decision", "Awareness, interest, adoption", "Analysis, design, evaluation"],
     "Lewin: mencairkan kondisi lama (unfreezing), melakukan perubahan (moving), dan membekukan kembali kondisi baru (refreezing)."
   ],
   [
@@ -135,37 +135,37 @@ export default [
   [
     "Dalam implementasi platform pembelajaran di sebuah dinas pendidikan, PTP mempublikasikan keberhasilan awal di beberapa sekolah untuk membangun momentum. Langkah Kotter yang diterapkan adalah ...",
     "Menciptakan kemenangan jangka pendek (short-term wins)",
-    ["Membangun rasa urgensi", "Membentuk koalisi pemandu", "Melembagakan perubahan", "Menyusun visi strategis"],
+    ["Membangun rasa urgensi (sense of urgency)", "Membentuk koalisi pemandu (guiding coalition)", "Melembagakan perubahan", "Menyusun visi strategis"],
     "Kemenangan cepat yang terlihat memperkuat kredibilitas perubahan dan memotivasi pihak lain."
   ],
   [
     "Seorang PTP menyiapkan strategi diseminasi melalui media sosial resmi. Indikator keberhasilan yang paling bermakna adalah ...",
-    "Peningkatan pemanfaatan produk oleh sasaran (misalnya jumlah guru yang menerapkan), bukan hanya jumlah tayangan",
-    ["Jumlah tayangan semata", "Jumlah suka semata", "Jumlah unggahan", "Jumlah pengikut akun pribadi PTP"],
+    "Peningkatan pemanfaatan produk oleh sasaran, misalnya jumlah guru yang menerapkan",
+    ["Jumlah tayangan dan suka pada setiap unggahan sebagai ukuran jangkauan kampanye", "Biaya produksi konten kampanye", "Jumlah narasumber yang terlibat", "Jumlah pengikut akun pribadi PTP"],
     "Diseminasi berorientasi hasil diukur dari perubahan perilaku/adopsi sasaran, bukan sekadar metrik vanity."
   ],
   [
     "Komunitas belajar (kombel) guru di sekolah dapat menjadi wahana difusi inovasi karena ...",
     "Menyediakan ruang berbagi praktik, saling belajar, dan dukungan sejawat yang homofil",
-    ["Menggantikan seluruh pelatihan formal", "Mengurangi peran kepala sekolah", "Menghapus kebutuhan pendampingan", "Hanya untuk kegiatan sosial"],
+    ["Menggantikan seluruh pelatihan formal dan pendampingan dari dinas pendidikan", "Mengurangi peran kepala sekolah", "Menghapus kebutuhan pendampingan", "Hanya untuk kegiatan sosial"],
     "Komunitas praktik memfasilitasi komunikasi interpersonal antarsejawat yang efektif untuk persuasi dan implementasi inovasi."
   ],
   [
     "Seorang PTP diminta mendampingi sekolah yang sudah mengadopsi platform pembelajaran, tetapi penggunaannya menurun setelah tiga bulan. Langkah yang paling tepat adalah ...",
-    "Mengidentifikasi penyebab penurunan melalui wawancara dan data penggunaan, lalu memberikan dukungan yang tepat sasaran",
-    ["Menghentikan pendampingan", "Mengganti platform tanpa analisis", "Memberikan teguran kepada guru", "Menunggu hingga akhir tahun"],
+    "Mengidentifikasi penyebab lewat wawancara dan data penggunaan, lalu memberi dukungan tepat sasaran",
+    ["Menghentikan pendampingan", "Mengganti platform dengan yang lebih populer tanpa menganalisis penyebab penurunan", "Memberikan teguran kepada guru", "Menunggu hingga akhir tahun"],
     "Tahap konfirmasi rentan diskontinuansi. Diagnosis penyebab dan dukungan yang tepat menjaga keberlanjutan adopsi."
   ],
   [
     "Seorang PTP menyiapkan program pendampingan untuk guru sasaran yang tersebar di wilayah luas dengan anggaran terbatas. Model yang paling efisien adalah ...",
-    "Pendampingan daring terjadwal yang dikombinasikan dengan kunjungan lapangan terbatas berbasis prioritas",
-    ["Kunjungan ke seluruh sekolah setiap minggu", "Tanpa pendampingan", "Pendampingan melalui surat resmi saja", "Mengundang semua guru ke kantor pusat"],
+    "Pendampingan daring terjadwal dipadukan kunjungan lapangan terbatas berbasis prioritas",
+    ["Kunjungan tatap muka ke seluruh sekolah sasaran setiap minggu oleh tim pusat", "Tanpa pendampingan", "Pendampingan melalui surat resmi saja", "Mengundang semua guru ke kantor pusat"],
     "Model hybrid memaksimalkan jangkauan dengan anggaran terbatas sambil tetap menyediakan dukungan langsung bagi yang paling membutuhkan."
   ],
   [
     "Seorang PTP ingin mengukur efektivitas program diseminasi produk e-modul. Data yang paling relevan dikumpulkan adalah ...",
-    "Jumlah dan profil sekolah yang menerapkan, cara penerapan, kendala, dan dampaknya terhadap pembelajaran",
-    ["Jumlah brosur yang dicetak", "Jumlah spanduk yang dipasang", "Jumlah narasumber", "Jumlah konsumsi acara"],
+    "Jumlah dan profil sekolah penerap, cara penerapan, kendala, serta dampaknya pada pembelajaran",
+    ["Jumlah brosur, spanduk, dan materi promosi yang dicetak dan dibagikan selama kegiatan", "Jumlah hari pelaksanaan kegiatan", "Jumlah narasumber", "Jumlah konsumsi acara"],
     "Evaluasi diseminasi mengukur jangkauan, adopsi, implementasi, dan dampak, bukan sekadar output kegiatan."
   ],
   [
@@ -176,92 +176,92 @@ export default [
   ],
   [
     "Dalam kerangka RE-AIM, aspek “Maintenance” mengukur ...",
-    "Keberlanjutan penggunaan dan dampak program dalam jangka panjang",
-    ["Jumlah peserta awal", "Kepuasan peserta setelah pelatihan", "Biaya produksi", "Kecepatan internet"],
+    "Keberlanjutan penggunaan dan dampak program jangka panjang",
+    ["Jumlah peserta awal yang bersedia mengikuti program", "Kepuasan peserta setelah pelatihan", "Biaya produksi", "Kecepatan internet"],
     "Maintenance menilai apakah program tetap digunakan dan efeknya bertahan setelah periode tertentu."
   ],
   [
     "Seorang PTP menyosialisasikan produk melalui seminar nasional, namun tingkat adopsi tetap rendah. Penyebab yang paling mungkin menurut teori difusi adalah ...",
-    "Seminar menciptakan kesadaran (knowledge) tetapi kurang efektif untuk persuasi dan implementasi tanpa dukungan interpersonal",
-    ["Seminar terlalu efektif sehingga peserta jenuh", "Produk terlalu murah", "Peserta terlalu banyak", "Seminar dilakukan di hotel"],
+    "Seminar menciptakan kesadaran, tetapi kurang efektif untuk persuasi dan implementasi tanpa dukungan interpersonal",
+    ["Seminar terlalu efektif sehingga peserta jenuh", "Seminar terlalu singkat sehingga perlu diulang dengan durasi lebih panjang dan narasumber yang lebih terkenal", "Peserta terlalu banyak", "Seminar dilakukan di hotel"],
     "Saluran massa efektif untuk kesadaran, tetapi perubahan sikap dan penerapan membutuhkan saluran interpersonal dan pendampingan."
   ],
   [
     "Seorang PTP memanfaatkan guru penggerak di setiap kabupaten sebagai penghubung diseminasi. Alasan strategis yang paling tepat adalah ...",
-    "Guru penggerak berperan sebagai pemimpin opini lokal yang homofil dan dipercaya rekan sejawat",
-    ["Guru penggerak memiliki wewenang memberi sanksi", "Guru penggerak tidak memiliki beban mengajar", "Guru penggerak bertugas sebagai vendor", "Guru penggerak menggantikan pengawas"],
+    "Guru penggerak berperan sebagai pemimpin opini lokal yang homofil dan dipercaya sejawat",
+    ["Guru penggerak memiliki wewenang resmi memberi sanksi kepada guru yang tidak mengadopsi", "Guru penggerak tidak memiliki beban mengajar", "Guru penggerak bertugas sebagai vendor", "Guru penggerak menggantikan pengawas"],
     "Opinion leader lokal mempercepat penyebaran melalui pengaruh informal dan kesamaan konteks."
   ],
   [
     "Inovasi yang dapat dicoba sebagian terlebih dahulu (misalnya satu fitur LMS di satu kelas) cenderung lebih cepat diadopsi. Strategi difusi yang memanfaatkan prinsip ini adalah ...",
     "Menyediakan uji coba terbatas, akun sandbox, atau modul pemula sebelum adopsi penuh",
-    ["Mewajibkan adopsi penuh sejak hari pertama", "Melarang uji coba agar tidak membingungkan", "Memberikan semua fitur sekaligus", "Meminta pembayaran sebelum uji coba"],
+    ["Mewajibkan adopsi penuh seluruh fitur sejak hari pertama agar tidak setengah-setengah", "Melarang uji coba agar tidak membingungkan", "Memberikan semua fitur sekaligus", "Meminta pembayaran sebelum uji coba"],
     "Trialability mengurangi ketidakpastian; uji coba terbatas meningkatkan kepercayaan calon pengadopsi."
   ],
   [
     "Seorang PTP memproduksi video pendek berisi testimoni guru dan siswa tentang manfaat media pembelajaran. Fungsi utama video ini dalam strategi difusi adalah ...",
     "Meningkatkan observability dan memperkuat persuasi melalui bukti sosial",
-    ["Menggantikan pelatihan teknis", "Mengurangi kompatibilitas", "Meningkatkan kerumitan", "Menghapus kebutuhan pendampingan"],
+    ["Menggantikan pelatihan teknis sehingga pendampingan tidak lagi diperlukan", "Mengurangi kompatibilitas", "Meningkatkan kerumitan", "Menghapus kebutuhan pendampingan"],
     "Testimoni menjadikan hasil inovasi terlihat dan memberi bukti sosial yang persuasif."
   ],
   [
     "Seorang PTP menyiapkan rencana diseminasi yang mempertimbangkan perbedaan karakteristik daerah. Prinsip yang paling tepat adalah ...",
-    "Segmentasi sasaran dan penyesuaian pesan, saluran, serta dukungan berdasarkan karakteristik setiap segmen",
-    ["Satu pesan dan satu saluran untuk semua daerah", "Hanya menargetkan kota besar", "Menghindari daerah terpencil", "Menyamakan strategi demi efisiensi"],
+    "Segmentasi sasaran serta penyesuaian pesan, saluran, dan dukungan bagi setiap segmen",
+    ["Satu pesan dan satu saluran yang sama untuk semua daerah demi keseragaman dan efisiensi", "Hanya menargetkan kota besar", "Menghindari daerah terpencil", "Menyamakan strategi demi efisiensi"],
     "Segmentasi audiens meningkatkan relevansi dan efektivitas komunikasi inovasi."
   ],
   [
     "Seorang PTP menghadapi guru yang menolak inovasi karena pengalaman buruk dengan program teknologi sebelumnya yang dihentikan tiba-tiba. Strategi yang paling tepat adalah ...",
-    "Mengakui pengalaman tersebut, menjelaskan rencana keberlanjutan program, dan memulai dengan langkah kecil yang terbukti",
-    ["Mengabaikan pengalaman masa lalu", "Memaksa guru menggunakan", "Menjanjikan hal yang tidak pasti", "Menghindari guru tersebut"],
+    "Mengakui pengalaman itu, menjelaskan rencana keberlanjutan, dan memulai dari langkah kecil yang terbukti",
+    ["Mengabaikan pengalaman masa lalu", "Langsung memulai program secara besar-besaran di seluruh kelas agar guru melihat keseriusan instansi sejak awal", "Menjanjikan bahwa program ini pasti berjalan selamanya apa pun kondisi anggarannya", "Menghindari guru tersebut"],
     "Resistensi karena pengalaman buruk diatasi dengan empati, transparansi, dan membangun kepercayaan bertahap."
   ],
   [
     "Seorang PTP menemukan bahwa guru-guru menolak inovasi karena takut teknologi menggantikan peran mereka. Pendekatan komunikasi yang paling tepat adalah ...",
-    "Menegaskan peran guru sebagai pengambil keputusan pedagogis dan menunjukkan bagaimana teknologi mendukung, bukan menggantikan",
-    ["Mengatakan bahwa ketakutan tersebut tidak berdasar tanpa penjelasan", "Menghindari pembahasan", "Memperkenalkan teknologi yang lebih otomatis", "Mengurangi peran guru dalam pelatihan"],
+    "Menegaskan peran guru sebagai pengambil keputusan pedagogis; teknologi mendukung, bukan menggantikan",
+    ["Mengatakan bahwa ketakutan tersebut tidak berdasar tanpa memberi penjelasan lebih lanjut", "Menghindari pembahasan", "Memperkenalkan teknologi yang lebih otomatis", "Mengurangi peran guru dalam pelatihan"],
     "Kekhawatiran personal (CBAM tahap Personal) perlu ditanggapi dengan penjelasan peran dan dampak terhadap guru."
   ],
   [
     "Rogers menyebut bahwa change agent sering mengalami bias pro-inovasi. Bias ini berarti ...",
-    "Anggapan bahwa inovasi harus diadopsi oleh semua orang tanpa mempertimbangkan kemungkinan penolakan yang rasional atau modifikasi",
-    ["Kecenderungan menolak semua inovasi", "Kecenderungan menyalahkan pengembang", "Kecenderungan memilih inovasi termurah", "Kecenderungan mengabaikan pengembang"],
+    "Anggapan bahwa inovasi harus diadopsi semua orang tanpa mempertimbangkan penolakan rasional atau modifikasi",
+    ["Anggapan bahwa inovasi yang lebih lama selalu lebih baik sehingga perubahan perlu dihindari sejauh mungkin", "Kecenderungan menyalahkan pengembang", "Kecenderungan memilih inovasi termurah meskipun tidak sesuai dengan kebutuhan pengguna", "Kecenderungan mengabaikan pengembang"],
     "Pro-innovation bias membuat penolakan atau re-invensi dianggap negatif, padahal dapat rasional sesuai konteks pengguna."
   ],
   [
     "Rogers juga menyebut “bias menyalahkan individu” (individual-blame bias) dalam difusi. Implikasinya bagi PTP adalah ...",
-    "Tidak serta-merta menyalahkan guru atas rendahnya adopsi; periksa juga faktor sistem seperti infrastruktur, kebijakan, dan desain inovasi",
-    ["Selalu menyalahkan guru yang tidak mengadopsi", "Mengabaikan faktor individu", "Mengganti seluruh guru", "Menghentikan semua inovasi"],
+    "Tidak serta-merta menyalahkan guru; periksa juga faktor sistem seperti infrastruktur, kebijakan, dan desain inovasi",
+    ["Selalu menyalahkan guru yang tidak mengadopsi karena keputusan adopsi sepenuhnya ada pada individu", "Mengabaikan faktor individu", "Mengganti seluruh guru", "Menghentikan semua inovasi"],
     "Individual-blame bias mengabaikan faktor sistemik; analisis menyeluruh diperlukan untuk memahami hambatan adopsi."
   ],
   [
     "Seorang PTP mengembangkan panduan implementasi untuk produk media pembelajaran yang akan didiseminasikan. Isi panduan yang paling penting adalah ...",
-    "Tujuan penggunaan, langkah-langkah penerapan di kelas, contoh skenario, kebutuhan teknis, dan solusi masalah umum",
-    ["Riwayat hidup pengembang", "Laporan keuangan proyek", "Daftar hadir rapat", "Foto tim pengembang"],
+    "Tujuan, langkah penerapan di kelas, contoh skenario, kebutuhan teknis, dan solusi masalah umum",
+    ["Riwayat hidup pengembang, laporan keuangan proyek, dan foto dokumentasi kegiatan tim", "Daftar istilah teknis aplikasi", "Daftar hadir rapat", "Spesifikasi server yang dipakai"],
     "Panduan implementasi menurunkan kerumitan dan membantu pengguna menerapkan inovasi secara tepat."
   ],
   [
     "Seorang PTP menggunakan pendekatan “top-down” dan “bottom-up” secara bersamaan dalam difusi LMS. Gabungan ini disebut ...",
-    "Pendekatan campuran yang memadukan dukungan kebijakan pimpinan dengan inisiatif dan partisipasi guru",
-    ["Pendekatan otoriter", "Pendekatan laissez-faire", "Pendekatan pasif", "Pendekatan tanpa perencanaan"],
+    "Pendekatan campuran: dukungan kebijakan pimpinan dipadukan dengan inisiatif dan partisipasi guru",
+    ["Pendekatan otoriter", "Pendekatan laissez-faire yang menyerahkan sepenuhnya keputusan adopsi kepada setiap guru", "Pendekatan pasif", "Pendekatan tanpa perencanaan"],
     "Kombinasi dukungan kebijakan dan keterlibatan akar rumput meningkatkan legitimasi sekaligus penerimaan inovasi."
   ],
   [
     "Seorang PTP menyusun strategi difusi produk aplikasi belajar untuk siswa. Pihak yang paling berpengaruh dalam keputusan adopsi di sekolah dasar adalah ...",
-    "Guru dan orang tua sebagai pengambil keputusan dan pendamping penggunaan",
-    ["Siswa kelas 1 secara mandiri", "Vendor perangkat", "Penjaga sekolah", "Pengawas kantin"],
+    "Guru dan orang tua sebagai pengambil keputusan dan pendamping",
+    ["Siswa kelas 1 secara mandiri tanpa pendampingan", "Vendor perangkat", "Komite sekolah dan dinas pendidikan melalui surat edaran tanpa melibatkan guru", "Pengawas kantin"],
     "Pada jenjang dasar, guru dan orang tua memegang peran kunci dalam keputusan dan pendampingan penggunaan teknologi."
   ],
   [
     "Seorang PTP mendapati bahwa inovasinya diadopsi luas di sekolah perkotaan tetapi tidak di sekolah pedesaan. Konsep yang paling menjelaskan fenomena ini adalah ...",
     "Kesenjangan digital (digital divide) yang memengaruhi akses dan kemampuan adopsi",
-    ["Massa kritis", "Homofili sempurna", "Re-invensi", "Bias pro-inovasi"],
+    ["Massa kritis (critical mass) yang sudah tercapai di semua daerah secara merata", "Homofili sempurna", "Re-invensi", "Bias pro-inovasi"],
     "Perbedaan akses infrastruktur, sumber daya, dan keterampilan memengaruhi distribusi adopsi inovasi."
   ],
   [
     "Seorang PTP ingin agar inovasi pembelajaran tetap digunakan setelah program pendampingan berakhir. Strategi keberlanjutan yang paling tepat adalah ...",
-    "Membangun kapasitas lokal, mengintegrasikan inovasi ke dalam kebijakan dan rencana sekolah, serta membentuk jejaring dukungan sejawat",
-    ["Mengakhiri pendampingan tanpa transisi", "Bergantung sepenuhnya pada PTP", "Menghapus panduan", "Mengganti inovasi setiap tahun"],
+    "Membangun kapasitas lokal, memasukkan inovasi ke kebijakan dan rencana sekolah, serta jejaring dukungan sejawat",
+    ["Mengakhiri pendampingan tanpa transisi", "Bergantung sepenuhnya pada PTP sebagai satu-satunya pendamping dan sumber dukungan teknis", "Memperpanjang kontrak pendamping dari luar setiap tahun agar sekolah selalu memiliki tenaga ahli khusus", "Mengganti inovasi setiap tahun"],
     "Keberlanjutan (institutionalization) dicapai bila inovasi menjadi bagian dari sistem dan kapasitas lokal terbangun."
   ],
 ]
