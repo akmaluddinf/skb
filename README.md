@@ -13,7 +13,7 @@ Frontend React (GitHub Pages) dengan backend **Supabase** (Auth + Postgres + Row
 - **Kunci jawaban dilindungi**: soal dikirim tanpa kunci; penilaian dilakukan di database (`submit_exam`), kunci & pembahasan baru dikirim setelah ujian dikumpulkan.
 - Hasil, penguasaan per topik, pembahasan, ulangi soal yang salah; riwayat tersimpan di akun.
 - **Ringkasan materi cepat** (`#/materi`): cheat sheet 4 pilar (model desain instruksional, teori belajar, 12 prinsip multimedia Mayer, regulasi jabatan PTP) dengan tombol latihan soal per bagian. Isinya ada di `src/materi.js`.
-- **Panel admin** (`#/admin`): dasbor statistik, kelola soal (tambah/ubah/nonaktifkan/hapus, cari, filter), import/export JSON, isi ±2.080 soal bawaan, kelola peserta (riwayat, jadikan admin, nonaktifkan).
+- **Panel admin** (`#/admin`): dasbor statistik, kelola soal (tambah/ubah/nonaktifkan/hapus, cari, filter), import/export JSON, isi ±2.170 soal bawaan, kelola peserta (riwayat, jadikan admin, nonaktifkan).
 - Mode gelap, responsif untuk HP.
 
 ## Pemasangan Supabase (sekali saja)

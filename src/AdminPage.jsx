@@ -351,7 +351,7 @@ function QuestionsTab({ notify, onBankChanged }) {
         <button disabled={!!busy} onClick={() => fileRef.current?.click()} className={btn.secondary}>{busy === 'import' ? <LoaderCircle size={16} className="animate-spin" /> : <Upload size={16} />} Import JSON</button>
         <button disabled={!!busy} onClick={exportAll} className={btn.secondary}>{busy === 'export' ? <LoaderCircle size={16} className="animate-spin" /> : <Download size={16} />} Export JSON</button>
         <button onClick={() => downloadJSON(TEMPLATE_JSON, 'template-bank-soal-skb-ptp.json')} className={btn.secondary}><FileDown size={16} /> Template</button>
-        <button disabled={!!busy} onClick={seedDefault} className={btn.secondary} title="Menambahkan ±2.080 soal latihan bawaan; soal yang sudah ada dilewati">{busy === 'seed' ? <LoaderCircle size={16} className="animate-spin" /> : <Database size={16} />} Isi Soal Bawaan</button>
+        <button disabled={!!busy} onClick={seedDefault} className={btn.secondary} title="Menambahkan ±2.170 soal latihan bawaan; soal yang sudah ada dilewati">{busy === 'seed' ? <LoaderCircle size={16} className="animate-spin" /> : <Database size={16} />} Isi Soal Bawaan</button>
       </div>
 
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_auto_auto]">
@@ -373,7 +373,7 @@ function QuestionsTab({ notify, onBankChanged }) {
         ) : rows.length === 0 ? (
           <div className={`${card} text-center text-sm text-slate-500 dark:text-slate-400`}>
             {total === 0 && !debounced && !topic && !status
-              ? <>Bank soal masih kosong. Klik <b>Isi Soal Bawaan</b> untuk menambahkan ±2.080 soal latihan, atau <b>Import JSON</b>.</>
+              ? <>Bank soal masih kosong. Klik <b>Isi Soal Bawaan</b> untuk menambahkan ±2.170 soal latihan, atau <b>Import JSON</b>.</>
               : 'Tidak ada soal yang cocok dengan filter.'}
           </div>
         ) : rows.map((row) => {

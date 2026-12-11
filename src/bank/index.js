@@ -1,4 +1,4 @@
-// Bank soal latihan bawaan (~2.000 soal HOTS orisinal) untuk 7 materi pokok SKB PTP Ahli Pertama.
+// Bank soal latihan bawaan (~2.160 soal HOTS orisinal) untuk 7 materi pokok SKB PTP Ahli Pertama.
 // Format sumber tiap butir: [pertanyaan, jawabanBenar, [4 pengecoh], pembahasan].
 // Posisi kunci jawaban diacak secara deterministik dan seimbang (A–E merata per blok 5 soal).
 import t1a from './t1a.js'
@@ -22,6 +22,7 @@ import t3d from './t3d.js'
 import t3e from './t3e.js'
 import t3f from './t3f.js'
 import t3g from './t3g.js'
+import t3h from './t3h.js'
 import t4a from './t4a.js'
 import t4b from './t4b.js'
 import t4c from './t4c.js'
@@ -29,6 +30,7 @@ import t4d from './t4d.js'
 import t4e from './t4e.js'
 import t4f from './t4f.js'
 import t4g from './t4g.js'
+import t4h from './t4h.js'
 import t5a from './t5a.js'
 import t5b from './t5b.js'
 import t5c from './t5c.js'
@@ -36,6 +38,7 @@ import t5d from './t5d.js'
 import t5e from './t5e.js'
 import t5f from './t5f.js'
 import t5g from './t5g.js'
+import t5h from './t5h.js'
 import t6a from './t6a.js'
 import t6b from './t6b.js'
 import t6c from './t6c.js'
@@ -64,9 +67,9 @@ const TOPIC_NAMES = [
 const SOURCES = [
   [t1a, t1b, t1c, t1d, t1e, t1f, t1g],
   [t2a, t2b, t2c, t2d, t2e, t2f, t2g],
-  [t3a, t3b, t3c, t3d, t3e, t3f, t3g],
-  [t4a, t4b, t4c, t4d, t4e, t4f, t4g],
-  [t5a, t5b, t5c, t5d, t5e, t5f, t5g],
+  [t3a, t3b, t3c, t3d, t3e, t3f, t3g, t3h],
+  [t4a, t4b, t4c, t4d, t4e, t4f, t4g, t4h],
+  [t5a, t5b, t5c, t5d, t5e, t5f, t5g, t5h],
   [t6a, t6b, t6c, t6d, t6e, t6f, t6g],
   [t7a, t7b, t7c, t7d, t7e, t7f, t7g],
 ]
