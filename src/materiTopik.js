@@ -96,7 +96,55 @@ export const MATERI_TOPIK = [
           '**UU 8/2016**: media pembelajaran harus aksesibel bagi penyandang disabilitas (takarir, bahasa isyarat, teks alternatif).',
         ],
       },
-      { type: 'box', tone: 'note', title: 'Aturan yang baru berubah', text: '**Permendikdasmen 6/2026** mencabut Permendikbudristek 46/2023 (TPPK dan Satgas). **Permendikdasmen 13/2025** mengubah P5 menjadi kegiatan kokurikuler. Pengawasan sistem merit: Putusan MK 121/PUU-XXII/2024 mewajibkan **lembaga independen** paling lama dua tahun sejak putusan. Bila soal menyebut nomor peraturannya, jawab sesuai isi peraturan itu.' },
+
+      { type: 'h', text: 'Aturan pendukung: pendidikan' },
+      {
+        type: 'table',
+        head: ['Aturan', 'Yang perlu diingat'],
+        rows: [
+          ['**UU 20/2003** Sisdiknas', '**Pembelajaran** = proses interaksi peserta didik dengan pendidik dan sumber belajar pada suatu lingkungan belajar. Jalur pendidikan: formal, nonformal, informal. **PJJ** dapat diselenggarakan pada semua jalur, jenjang, dan jenis pendidikan'],
+          ['**PP 57/2021 jo. PP 4/2022** SNP', 'SNP = **kriteria minimal** sistem pendidikan. Delapan standar: kompetensi lulusan, isi, proses, penilaian pendidikan, tenaga kependidikan, sarana dan prasarana, pengelolaan, pembiayaan'],
+          ['**Standar proses** (bagian SNP)', 'Perencanaan, pelaksanaan, dan penilaian proses pembelajaran. Suasananya interaktif, inspiratif, menyenangkan, menantang, memotivasi partisipasi aktif, serta memberi ruang bagi prakarsa, kreativitas, dan kemandirian'],
+          ['**Permendikbud 119/2014** PJJ dasar dan menengah', 'Bercirikan terbuka, belajar mandiri, belajar tuntas, dan memakai TIK. Media lebih dominan daripada pendidik; tatap muka **tetap boleh secara terbatas**'],
+          ['**Permendikbudristek 35/2023** uji kompetensi PTP', 'Untuk perpindahan jabatan, promosi, dan kenaikan jenjang. Metode: tes tertulis, portofolio, wawancara, dan/atau diskusi kelompok terpumpun. Nilai lulus minimal **70**; bobot teknis **70%**, manajerial dan sosial kultural **30%**'],
+        ],
+      },
+      {
+        type: 'list',
+        title: 'Modus penyelenggaraan PJJ (Permendikbud 119/2014)',
+        items: [
+          '**Tunggal**: satuan pendidikan hanya memakai moda jarak jauh.',
+          '**Ganda**: satuan pendidikan menyelenggarakan tatap muka dan jarak jauh.',
+          '**Konsorsium**: jejaring kerja sama lintas satuan pendidikan, lingkup nasional dan/atau internasional.',
+        ],
+      },
+
+      { type: 'h', text: 'Aturan pendukung: tata kelola pemerintahan' },
+      {
+        type: 'table',
+        head: ['Aturan', 'Yang perlu diingat'],
+        rows: [
+          ['**UU 25/2009** Pelayanan Publik', 'Cakupan: barang, jasa, dan layanan administratif. Penyelenggara wajib menyusun **standar pelayanan** (antara lain persyaratan, prosedur, jangka waktu, biaya, penanganan pengaduan) dan **maklumat pelayanan**'],
+          ['**UU 14/2008** Keterbukaan Informasi Publik', 'Layanan informasi dikelola **PPID**. Informasi publik pada dasarnya terbuka; pengecualiannya ketat dan terbatas, misalnya rahasia pribadi'],
+          ['**Perpres 95/2018** SPBE', 'Tujuh prinsip: efektivitas, keterpaduan, kesinambungan, efisiensi, akuntabilitas, interoperabilitas, keamanan. **Aplikasi umum** dipakai bersama; **aplikasi khusus** untuk kebutuhan instansi tertentu'],
+          ['**Perpres 39/2019** Satu Data Indonesia', 'Empat prinsip: **standar data, metadata, interoperabilitas data, kode referensi dan/atau data induk**. Produsen data menghasilkan data; walidata mengumpulkan, memeriksa, mengelola, dan menyebarluaskan'],
+          ['**PP 60/2008** SPIP', 'Lima unsur: **lingkungan pengendalian, penilaian risiko, kegiatan pengendalian, informasi dan komunikasi, pemantauan pengendalian intern**'],
+          ['**Perpres 29/2014** SAKIP', 'Rencana strategis, perjanjian kinerja, pengukuran kinerja, pengelolaan data kinerja, pelaporan kinerja, reviu dan evaluasi kinerja'],
+          ['**PP 11/2017** Manajemen PNS', 'Masa percobaan CPNS **1 tahun**. Pengembangan kompetensi PNS minimal **20 jam pelajaran per tahun**. Batas usia pensiun: ahli pertama dan ahli muda **58**, ahli madya **60**, ahli utama **65**'],
+          ['**Gratifikasi** (aturan KPK)', 'Pemberian yang berhubungan dengan jabatan ditolak; bila terlanjur diterima, dilaporkan paling lambat **30 hari kerja** sejak diterima'],
+        ],
+      },
+      {
+        type: 'list',
+        title: 'Batas waktu permohonan informasi publik (UU 14/2008)',
+        items: [
+          '**Jawaban badan publik**: 10 hari kerja, dapat diperpanjang 7 hari kerja dengan alasan tertulis.',
+          '**Keberatan pemohon**: tertulis kepada **atasan PPID**, paling lambat 30 hari kerja.',
+          '**Sengketa**: diajukan ke **Komisi Informasi**, paling lambat 14 hari kerja setelah tanggapan tertulis atasan PPID diterima.',
+        ],
+      },
+      { type: 'box', tone: 'trap', title: 'Kata kunci yang sering tertukar', text: '**SPIP** = pengendalian intern dan risiko. **SAKIP** = akuntabilitas kinerja. **SPBE** = layanan pemerintahan secara elektronik. **Satu Data** = mutu dan keterpaduan data. Dalam SPIP, mengenali kemungkinan kebocoran data adalah **penilaian risiko**; memasang enkripsi dan pembatasan akses adalah **kegiatan pengendalian**.' },
+      { type: 'box', tone: 'note', title: 'Aturan yang baru berubah', text: '**Permendikdasmen 6/2026** mencabut Permendikbudristek 46/2023 (TPPK dan Satgas). **Permendikdasmen 13/2025** mengubah P5 menjadi kegiatan kokurikuler. Pengawasan sistem merit: Putusan MK 121/PUU-XXII/2024 mewajibkan **lembaga independen** paling lama dua tahun sejak putusan. Pengganti **Permendikbud 119/2014** (PJJ) sedang disiapkan kementerian; hingga Desember 2026 belum ditemukan terbit. Bila soal menyebut nomor peraturannya, jawab sesuai isi peraturan itu.' },
     ],
   },
 
@@ -394,6 +442,28 @@ export const MATERI_TOPIK = [
         ],
       },
       { type: 'box', tone: 'tip', title: 'By design atau by utilization?', text: '**By design**: sengaja dibuat untuk pembelajaran (modul, video pembelajaran). **By utilization**: tidak dibuat untuk itu tetapi dimanfaatkan (museum, pasar, petani sebagai narasumber).' },
+
+      { type: 'h', text: 'Kerucut Pengalaman Edgar Dale' },
+      { type: 'p', text: 'Dale menyusun pengalaman belajar dari yang paling **konkret** (dasar kerucut) sampai yang paling **abstrak** (puncak). Makin terbatas pengalaman peserta tentang suatu topik, makin perlu pengalaman yang konkret.' },
+      {
+        type: 'table',
+        title: 'Sebelas tingkat, dari konkret ke abstrak',
+        head: ['Tingkat', 'Contoh'],
+        rows: [
+          ['1. **Pengalaman langsung**', 'Guru merekam dan menyunting videonya sendiri'],
+          ['2. **Pengalaman tiruan**', 'Model, mock-up, simulator'],
+          ['3. **Dramatisasi**', 'Bermain peran, sosiodrama'],
+          ['4. **Demonstrasi**', 'Mengamati instruktur memperagakan langkah kerja'],
+          ['5. **Karyawisata**', 'Kunjungan ke studio atau museum'],
+          ['6. **Pameran**', 'Pajangan karya atau benda'],
+          ['7. **Televisi pendidikan**', 'Siaran program pembelajaran'],
+          ['8. **Gambar hidup**', 'Film, video'],
+          ['9. **Rekaman, radio, gambar diam**', 'Podcast, foto'],
+          ['10. **Simbol visual**', 'Diagram, grafik, peta'],
+          ['11. **Simbol verbal**', 'Teks tertulis, penjelasan lisan'],
+        ],
+      },
+      { type: 'box', tone: 'trap', title: 'Mitos 10%, 20%, 90%', text: 'Angka "kita mengingat 10% dari yang dibaca, 90% dari yang dilakukan" **bukan dari Dale** dan tidak didukung bukti empiris. Kerucut ini juga bukan peringkat media terbaik: media abstrak tetap tepat bila sesuai dengan tujuan dan kesiapan peserta.' },
 
       { type: 'h', text: 'Memilih format berkas' },
       {
