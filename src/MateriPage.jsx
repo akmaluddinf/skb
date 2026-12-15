@@ -129,18 +129,26 @@ function Block({ b, accent }) {
 export default function MateriPage({ target, onBack, onPractice, busy }) {
   const tab = tabOf(target)
   const [showTop, setShowTop] = useState(false)
-  const jump = (id, behavior = 'smooth') => document.getElementById(`materi-${id}`)?.scrollIntoView({ behavior, block: 'start' })
+  const [activeId, setActiveId] = useState(tab.sections[0].id)
+  const active = tab.sections.find((s) => s.id === activeId) || tab.sections[0]
+  const jump = (id) => document.getElementById(`materi-${id}`)?.scrollIntoView({ block: 'start' })
 
   useEffect(() => {
-    if (target && document.getElementById(`materi-${target}`)) jump(target, 'auto')
+    if (target && document.getElementById(`materi-${target}`)) jump(target)
     else window.scrollTo(0, 0)
   }, [target])
 
   useEffect(() => {
-    const onScroll = () => setShowTop(window.scrollY > 600)
+    // Sorot bagian yang sedang dibaca: bagian terakhir yang judulnya sudah melewati bilah navigasi.
+    const onScroll = () => {
+      setShowTop(window.scrollY > 600)
+      const passed = tab.sections.filter((s) => (document.getElementById(`materi-${s.id}`)?.getBoundingClientRect().top ?? Infinity) <= 200)
+      setActiveId((passed.at(-1) || tab.sections[0]).id)
+    }
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  }, [tab])
 
   return (
     <div className="min-h-screen">
@@ -167,13 +175,19 @@ export default function MateriPage({ target, onBack, onPractice, busy }) {
             ))}
           </div>
         </div>
-        <div className="mx-auto flex max-w-4xl gap-2 overflow-x-auto px-4 py-2.5 [scrollbar-width:none]">
-          {tab.sections.map((s, i) => (
-            <button key={s.id} onClick={() => jump(s.id)} className="inline-flex shrink-0 items-center gap-2 rounded-full bg-slate-100 dark:bg-slate-800 px-3 py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 transition hover:bg-slate-200 dark:hover:bg-slate-700">
-              <span className={`flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold text-white ${accentOf(tab, i)}`}>{s.no}</span>
-              {s.title}
-            </button>
-          ))}
+        <div className="mx-auto max-w-4xl px-4 py-2">
+          <div className="grid gap-1" style={{ gridTemplateColumns: `repeat(${tab.sections.length}, minmax(0, 1fr))` }}>
+            {tab.sections.map((s, i) => {
+              const on = s.id === active.id
+              return (
+                <button key={s.id} onClick={() => jump(s.id)} title={s.title} aria-label={`${s.no}. ${s.title}`} aria-current={on ? 'true' : undefined} className={`flex min-h-11 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-xs font-semibold transition ${on ? 'bg-blue-100 dark:bg-blue-900/60 text-blue-800 dark:text-blue-100 ring-1 ring-blue-400 dark:ring-blue-500' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`}>
+                  <span className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold text-white ${accentOf(tab, i)}`}>{s.no}</span>
+                  <span className="hidden max-w-full truncate sm:block">{s.nav || s.title}</span>
+                </button>
+              )
+            })}
+          </div>
+          <p className="mt-1 truncate text-center text-xs font-semibold text-slate-700 dark:text-slate-200 sm:hidden">{active.no}. {active.title}</p>
         </div>
       </nav>
 
@@ -187,7 +201,7 @@ export default function MateriPage({ target, onBack, onPractice, busy }) {
           const accent = accentOf(tab, i)
           const see = (s.see || []).map((id) => MATERI.find((m) => m.id === id)).filter(Boolean)
           return (
-            <section key={s.id} id={`materi-${s.id}`} className="scroll-mt-32 rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-sm ring-1 ring-slate-200 dark:ring-slate-800 sm:p-6 print:break-inside-auto print:shadow-none">
+            <section key={s.id} id={`materi-${s.id}`} className="scroll-mt-36 rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-sm ring-1 ring-slate-200 dark:ring-slate-800 sm:p-6 print:break-inside-auto print:shadow-none">
               <div className="flex items-start gap-3">
                 <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg font-bold text-white ${accent}`}>{s.no}</span>
                 <div className="min-w-0">

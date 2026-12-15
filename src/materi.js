@@ -5,6 +5,7 @@
 export const MATERI = [
   {
     id: 'desain',
+    nav: 'Desain Instruksional',
     no: 1,
     title: 'Model Desain Instruksional',
     short: 'ADDIE • ASSURE • Dick & Carey',
@@ -80,6 +81,7 @@ export const MATERI = [
 
   {
     id: 'teori',
+    nav: 'Teori Belajar',
     no: 2,
     title: 'Empat Aliran Teori Belajar',
     short: 'Behavioristik • Kognitivistik • Konstruktivistik • Konektivisme',
@@ -142,6 +144,7 @@ export const MATERI = [
 
   {
     id: 'mayer',
+    nav: 'Prinsip Mayer',
     no: 3,
     title: '12 Prinsip Multimedia Mayer',
     short: 'Cognitive Theory of Multimedia Learning',
@@ -186,6 +189,7 @@ export const MATERI = [
 
   {
     id: 'regulasi',
+    nav: 'Regulasi PTP',
     no: 4,
     title: 'Regulasi Jabatan PTP',
     short: 'PermenPANRB 28/2017 • 3/2021 • 1/2023',

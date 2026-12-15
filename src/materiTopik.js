@@ -5,6 +5,7 @@
 export const MATERI_TOPIK = [
   {
     id: 'topik-1',
+    nav: 'Regulasi',
     no: 1,
     title: 'Regulasi Jabatan Fungsional PTP',
     short: 'Manajemen ASN • SKP & angka kredit • Disiplin • Data pribadi & hak cipta',
@@ -150,6 +151,7 @@ export const MATERI_TOPIK = [
 
   {
     id: 'topik-2',
+    nav: 'Analisis',
     no: 2,
     title: 'Analisis Pengembangan Teknologi Pembelajaran',
     short: 'Analisis kebutuhan • Akar masalah • Karakteristik pembelajar • Tujuan',
@@ -294,6 +296,7 @@ export const MATERI_TOPIK = [
 
   {
     id: 'topik-3',
+    nav: 'Perancangan',
     no: 3,
     title: 'Perancangan Sumber Belajar',
     short: 'GBIM • JM • Flowchart • Storyboard • Naskah • UDL',
@@ -421,6 +424,7 @@ export const MATERI_TOPIK = [
 
   {
     id: 'topik-4',
+    nav: 'Aneka Sumber',
     no: 4,
     title: 'Pengembangan Sumber Belajar Berbasis Aneka Sumber',
     short: 'Sumber belajar AECT • Produksi media • Standar e-learning • Lisensi',
@@ -584,6 +588,7 @@ export const MATERI_TOPIK = [
 
   {
     id: 'topik-5',
+    nav: 'Penerapan',
     no: 5,
     title: 'Penerapan Model Pembelajaran Berbasis Teknologi',
     short: 'Blended • Flipped • Gamifikasi • SAMR/TPACK • Sintaks model',
@@ -684,6 +689,7 @@ export const MATERI_TOPIK = [
 
   {
     id: 'topik-6',
+    nav: 'Difusi',
     no: 6,
     title: 'Difusi Hasil Pengembangan Teknologi Pembelajaran',
     short: 'Rogers • CBAM • Ely • TAM • Model perubahan • Diseminasi',
@@ -839,6 +845,7 @@ export const MATERI_TOPIK = [
 
   {
     id: 'topik-7',
+    nav: 'Evaluasi',
     no: 7,
     title: 'Pengendalian dan Evaluasi Penerapan Model Pembelajaran Berbasis Teknologi',
     short: 'Formatif & sumatif • Kirkpatrick • CIPP • Instrumen • Statistik',
