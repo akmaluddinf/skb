@@ -105,9 +105,9 @@ export default [
   ],
   [
     "Hasil kerja seorang PTP dinilai “di atas ekspektasi”, sedangkan perilaku kerjanya dinilai “di bawah ekspektasi” karena beberapa kali tidak kooperatif dengan tim. Menurut matriks predikat kinerja PermenPANRB 6/2022, predikatnya adalah ...",
-    "Butuh Perbaikan",
-    ["Sangat Baik", "Baik", "Kurang", "Sangat Kurang"],
-    "Dalam matriks PermenPANRB 6/2022, perilaku kerja di bawah ekspektasi dengan hasil kerja sesuai atau di atas ekspektasi menghasilkan predikat Butuh Perbaikan. Kasus ini menunjukkan bahwa capaian output tinggi tidak cukup tanpa perilaku kerja yang sesuai."
+    "Kurang",
+    ["Sangat Baik", "Baik", "Butuh Perbaikan", "Sangat Kurang"],
+    "Dalam matriks PermenPANRB 6/2022, perilaku kerja di bawah ekspektasi dengan hasil kerja sesuai atau di atas ekspektasi menghasilkan predikat Kurang. Butuh Perbaikan berlaku bila hasil kerja yang di bawah ekspektasi, sedangkan perilakunya sesuai atau di atas ekspektasi. Kasus ini menunjukkan bahwa capaian output tinggi tidak cukup tanpa perilaku kerja yang sesuai."
   ],
   [
     "Seorang PTP memiliki hasil kerja “sesuai ekspektasi” dan perilaku kerja “di atas ekspektasi”. Predikat kinerjanya menurut matriks PermenPANRB 6/2022 adalah ...",
@@ -202,7 +202,7 @@ export default [
   [
     "Berikut yang termasuk delapan kompetensi manajerial ASN sebagaimana digunakan dalam standar kompetensi jabatan adalah ...",
     "Integritas, kerja sama, komunikasi, orientasi pada hasil, pelayanan publik, pengembangan diri dan orang lain, mengelola perubahan, pengambilan keputusan",
-    ["Pedagogik, profesional, sosial, kepribadian, literasi, numerasi, kecakapan digital, dan penguatan karakter peserta didik", "Pedagogik, profesional, sosial, kepribadian, literasi digital, numerasi, kecakapan teknologi, kolaborasi, dan penguatan karakter peserta didik", "Kepemimpinan, kreativitas, inovasi, ketelitian, kedisiplinan, kejujuran, loyalitas, dan keberanian mengambil risiko", "Perencanaan, pengorganisasian, pelaksanaan, pengawasan, pelaporan, penganggaran, pengadaan barang/jasa, pengarsipan"],
+    ["Pedagogik, profesional, sosial, kepribadian, literasi, numerasi, kecakapan digital, dan penguatan karakter peserta didik", "Analisis, perancangan, produksi, implementasi, pengendalian, evaluasi, difusi, dan pemanfaatan teknologi pembelajaran", "Kepemimpinan, kreativitas, inovasi, ketelitian, kedisiplinan, kejujuran, loyalitas, dan keberanian mengambil risiko", "Perencanaan, pengorganisasian, pelaksanaan, pengawasan, pelaporan, penganggaran, pengadaan barang/jasa, pengarsipan"],
     "Kompetensi manajerial ASN terdiri atas delapan kompetensi: integritas, kerja sama, komunikasi, orientasi pada hasil, pelayanan publik, pengembangan diri dan orang lain, mengelola perubahan, serta pengambilan keputusan."
   ],
   [
@@ -225,9 +225,9 @@ export default [
   ],
   [
     "Seorang PTP Ahli Pertama diberhentikan sementara dari jabatannya karena ditahan aparat penegak hukum atas dugaan tindak pidana. Implikasi yang paling tepat terhadap jabatan fungsionalnya adalah ...",
-    "Ia diberhentikan sementara dari JF PTP dan tidak menjalankan tugas jabatan selama masa itu",
+    "Ia diberhentikan dari JF PTP selama masa itu dan dapat diangkat kembali bila tersedia kebutuhan jabatan",
     ["Ia tetap menjalankan tugas dan memperoleh angka kredit seperti biasa sampai ada putusan pengadilan", "Ia langsung diberhentikan tidak dengan hormat sebelum ada putusan yang berkekuatan hukum tetap", "Ia dipindahkan menjadi pejabat struktural sementara selama proses hukum berjalan", "Ia otomatis naik jenjang setelah proses hukum selesai sebagai kompensasi masa penahanan"],
-    "Ketentuan JF mengatur pemberhentian sementara, antara lain bila ditahan karena menjadi tersangka tindak pidana. Selama masa itu ia tidak melaksanakan tugas jabatan; pemberhentian tetap baru dilakukan berdasarkan putusan berkekuatan hukum tetap."
+    "Menurut PermenPANRB 1/2023 Pasal 41, pejabat fungsional yang diberhentikan sementara sebagai PNS diberhentikan dari jabatannya. Ia dapat diangkat kembali sesuai jenjang terakhir apabila tersedia kebutuhan JF, dengan angka kredit kumulatif terakhir yang dimiliki."
   ],
   [
     "Pengangkatan PNS ke dalam JF PTP dapat dilakukan melalui beberapa mekanisme. Mekanisme pengangkatan bagi CPNS yang mengikuti seleksi formasi PTP Ahli Pertama disebut ...",

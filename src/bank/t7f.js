@@ -201,7 +201,7 @@ export default [
   [
     "Laporan evaluasi menyajikan grafik batang dengan sumbu Y dimulai dari 70, sehingga perbedaan 72 dan 75 tampak sangat besar. Masalah penyajian ini adalah ...",
     "Visualisasi menyesatkan karena melebih-lebihkan perbedaan",
-    ["Grafik terlalu sederhana dan warnanya kurang menarik", "Warna kurang menarik", "Tidak ada masalah", "Grafik terlalu jujur"],
+    ["Grafik terlalu sederhana dan warnanya kurang menarik", "Jenis grafik seharusnya lingkaran", "Tidak ada masalah", "Grafik terlalu jujur"],
     "Penyajian data harus akurat dan tidak membesar-besarkan perbedaan."
   ],
   [

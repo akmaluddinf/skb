@@ -380,7 +380,7 @@ function QuestionsTab({ notify, onBankChanged }) {
         ) : rows.length === 0 ? (
           <div className={`${card} text-center text-sm text-slate-500 dark:text-slate-400`}>
             {total === 0 && !debounced && !topic && !status
-              ? <>Bank soal masih kosong. Klik <b>Isi Soal Bawaan</b> untuk menambahkan ±2.170 soal latihan, atau <b>Import JSON</b>.</>
+              ? <>Bank soal masih kosong. Klik <b>Isi Soal Bawaan</b> untuk menambahkan ±2.200 soal latihan, atau <b>Import JSON</b>.</>
               : 'Tidak ada soal yang cocok dengan filter.'}
           </div>
         ) : rows.map((row) => {

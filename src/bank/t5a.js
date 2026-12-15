@@ -268,6 +268,6 @@ export default [
     "Seorang guru menerapkan pembelajaran berbasis TIK dalam P5 bertema kearifan lokal. Penerapan yang paling bermakna adalah ...",
     "Siswa mendokumentasikan tradisi lokal lewat wawancara, foto, dan video, lalu memublikasikan karya untuk komunitas",
     ["Siswa mengerjakan kuis daring tentang nama-nama tradisi lokal yang soalnya disusun guru dari buku pelajaran daerah", "Siswa menonton video dari luar negeri saja", "Siswa membuat poster digital tentang tradisi daerah lain dari gambar di internet", "Siswa membuat presentasi tanpa riset"],
-    "Teknologi mendukung projek autentik ketika digunakan untuk riset, kreasi, dan berbagi dengan audiens nyata."
+    "Teknologi mendukung projek autentik ketika digunakan untuk riset, kreasi, dan berbagi dengan audiens nyata. Catatan perkembangan: sejak Permendikdasmen 13/2025 kegiatan P5 dilaksanakan sebagai kokurikuler."
   ],
 ]

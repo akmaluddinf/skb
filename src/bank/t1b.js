@@ -194,9 +194,9 @@ export default [
   ],
   [
     "Seorang PTP Ahli Pertama berencana melanjutkan studi S2 dengan status tugas belajar selama dua tahun. Konsekuensi umum terhadap jabatannya adalah ...",
-    "Ia diberhentikan sementara dari jabatan selama tugas belajar melebihi batas waktu tertentu, lalu dapat diangkat kembali",
+    "Ia diberhentikan dari jabatannya karena tugas belajar lebih dari 6 bulan, lalu dapat diangkat kembali",
     ["Ia tetap menjalankan tugas penuh dan memperoleh angka kredit seperti biasa selama masa tugas belajar", "Ia otomatis diberhentikan dari status PNS karena meninggalkan tugas selama lebih dari satu tahun", "Ia langsung naik ke jenjang Ahli Madya setelah lulus karena memperoleh ijazah magister", "Ia wajib pindah ke instansi lain setelah lulus karena jabatannya telah diisi pegawai lain"],
-    "Ketentuan jabatan fungsional mengatur pemberhentian sementara bagi pejabat fungsional yang menjalani tugas belajar lebih dari jangka waktu tertentu (umumnya enam bulan), dan dapat diangkat kembali setelah tugas belajar selesai."
+    "PermenPANRB 1/2023 Pasal 41 menyatakan pejabat fungsional diberhentikan dari jabatannya apabila menjalani tugas belajar lebih dari 6 bulan. Setelah selesai, ia dapat diangkat kembali sesuai jenjang terakhir apabila tersedia kebutuhan JF. Status PNS-nya tidak hilang."
   ],
   [
     "Seorang PTP Ahli Pertama mengusulkan inovasi layanan konsultasi desain media bagi guru melalui kanal daring. Kerangka regulasi yang mendukung inisiatif ini dalam konteks reformasi birokrasi adalah ...",

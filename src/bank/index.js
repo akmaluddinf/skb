@@ -1,4 +1,4 @@
-// Bank soal latihan bawaan (~2.160 soal HOTS orisinal) untuk 7 materi pokok SKB PTP Ahli Pertama.
+// Bank soal latihan bawaan (~2.190 soal HOTS orisinal) untuk 7 materi pokok SKB PTP Ahli Pertama.
 // Format sumber tiap butir: [pertanyaan, jawabanBenar, [4 pengecoh], pembahasan].
 // Posisi kunci jawaban diacak secara deterministik dan seimbang (A–E merata per blok 5 soal).
 import t1a from './t1a.js'
@@ -8,6 +8,7 @@ import t1d from './t1d.js'
 import t1e from './t1e.js'
 import t1f from './t1f.js'
 import t1g from './t1g.js'
+import t1h from './t1h.js'
 import t2a from './t2a.js'
 import t2b from './t2b.js'
 import t2c from './t2c.js'
@@ -65,7 +66,7 @@ const TOPIC_NAMES = [
 ]
 
 const SOURCES = [
-  [t1a, t1b, t1c, t1d, t1e, t1f, t1g],
+  [t1a, t1b, t1c, t1d, t1e, t1f, t1g, t1h],
   [t2a, t2b, t2c, t2d, t2e, t2f, t2g],
   [t3a, t3b, t3c, t3d, t3e, t3f, t3g, t3h],
   [t4a, t4b, t4c, t4d, t4e, t4f, t4g, t4h],

@@ -220,7 +220,7 @@ export default [
     "Seorang PTP diminta menganalisis kebutuhan sumber belajar untuk Projek Penguatan Profil Pelajar Pancasila (P5). Pertimbangan utama analisis adalah ...",
     "Tema projek, dimensi profil yang dituju, konteks lokal sekolah, dan kebutuhan fasilitasi guru",
     ["Jumlah halaman buku teks mata pelajaran", "Nilai ujian akhir semester siswa", "Jumlah jam pelajaran intrakurikuler, target nilai rapor, dan kelengkapan administrasi guru", "Daftar kompetensi dasar Kurikulum 2013"],
-    "P5 berbasis projek lintas disiplin dengan tema, dimensi profil, dan konteks lokal. Sumber belajar perlu mendukung fasilitasi projek tersebut."
+    "P5 berbasis projek lintas disiplin dengan tema, dimensi profil, dan konteks lokal. Sumber belajar perlu mendukung fasilitasi projek tersebut. Catatan perkembangan: sejak Permendikdasmen 13/2025 kegiatan ini dilaksanakan sebagai kokurikuler yang mengarah pada dimensi profil lulusan; cara menganalisis kebutuhannya tetap sama."
   ],
   [
     "Hasil analisis kebutuhan menunjukkan perbedaan antara apa yang diinginkan peserta (wants) dan apa yang mereka butuhkan (needs). Sikap analis yang paling tepat adalah ...",

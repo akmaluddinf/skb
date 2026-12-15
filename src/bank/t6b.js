@@ -201,13 +201,13 @@ export default [
   [
     "Seorang PTP memproduksi video pendek berisi testimoni guru dan siswa tentang manfaat media pembelajaran. Fungsi utama video ini dalam strategi difusi adalah ...",
     "Meningkatkan observability dan memperkuat persuasi melalui bukti sosial",
-    ["Menggantikan pelatihan teknis sehingga pendampingan tidak lagi diperlukan", "Mengurangi kompatibilitas", "Meningkatkan kerumitan", "Menghapus kebutuhan pendampingan"],
+    ["Menggantikan pelatihan teknis sehingga pendampingan tidak lagi diperlukan", "Mengurangi kompatibilitas", "Meningkatkan kerumitan", "Mengukur hasil belajar siswa"],
     "Testimoni menjadikan hasil inovasi terlihat dan memberi bukti sosial yang persuasif."
   ],
   [
     "Seorang PTP menyiapkan rencana diseminasi yang mempertimbangkan perbedaan karakteristik daerah. Prinsip yang paling tepat adalah ...",
     "Segmentasi sasaran serta penyesuaian pesan, saluran, dan dukungan bagi setiap segmen",
-    ["Satu pesan dan satu saluran yang sama untuk semua daerah demi keseragaman dan efisiensi", "Hanya menargetkan kota besar", "Menghindari daerah terpencil", "Menyamakan strategi demi efisiensi"],
+    ["Satu pesan dan satu saluran yang sama untuk semua daerah demi keseragaman dan efisiensi", "Hanya menargetkan kota besar", "Menghindari daerah terpencil", "Menunggu permintaan dari daerah"],
     "Segmentasi audiens meningkatkan relevansi dan efektivitas komunikasi inovasi."
   ],
   [

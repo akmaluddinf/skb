@@ -165,7 +165,7 @@ export default [
   [
     "PTP ingin memperluas jangkauan diseminasi dengan biaya terbatas. Strategi yang paling efisien adalah ...",
     "Memanfaatkan jejaring yang ada seperti KKG, MGMP, organisasi profesi, dan guru penggerak",
-    ["Mencetak brosur dalam jumlah besar dan memasang iklan berbayar di berbagai media", "Mengunjungi setiap sekolah sendirian", "Mengandalkan iklan berbayar", "Menunggu sekolah datang sendiri"],
+    ["Mencetak brosur dalam jumlah besar dan memasang iklan berbayar di berbagai media", "Mengunjungi setiap sekolah sendirian", "Membuat acara peluncuran besar", "Menunggu sekolah datang sendiri"],
     "Memanfaatkan jaringan sosial yang ada lebih efisien dan dipercaya."
   ],
   [

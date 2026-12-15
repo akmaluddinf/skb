@@ -196,7 +196,7 @@ export default [
     "Ketika mendampingi sekolah, PTP mendapati video yang dibuat siswa dipakai untuk mempermalukan seorang siswa lain di grup kelas. Menurut Permendikbudristek 46/2023 tentang PPKSP, pihak di satuan pendidikan yang berwenang menangani kasus ini adalah ...",
     "Tim Pencegahan dan Penanganan Kekerasan (TPPK) satuan pendidikan",
     ["PTP pendamping secara langsung karena ia yang menemukan kasus tersebut", "Komite sekolah secara mandiri tanpa melibatkan pihak sekolah", "Operator dapodik yang mengelola data siswa di sekolah tersebut", "Kepolisian setempat tanpa melibatkan pihak sekolah dan orang tua"],
-    "Permendikbudristek 46/2023 mewajibkan pembentukan TPPK di satuan pendidikan dan Satgas di pemerintah daerah."
+    "Permendikbudristek 46/2023 mewajibkan pembentukan TPPK di satuan pendidikan dan Satgas di pemerintah daerah. Catatan perkembangan: Permendikbudristek 46/2023 sudah dicabut oleh Permendikdasmen 6/2026 (Januari 2026), yang mengganti TPPK/Satgas dengan penanganan kolaboratif oleh sekolah dan kelompok kerja di pemerintah daerah. Jawaban TPPK berlaku karena soal menyebut peraturan 46/2023."
   ],
   [
     "Balai berencana membangun aplikasi pelatihan baru padahal sudah tersedia platform serupa yang dikelola kementerian. Berdasarkan prinsip Sistem Pemerintahan Berbasis Elektronik (Perpres 95/2018), saran PTP yang paling tepat adalah ...",

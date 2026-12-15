@@ -87,7 +87,7 @@ export default [
   [
     "Dalam analisis PESTLE, “meningkatnya penetrasi ponsel pintar di kalangan pelajar” termasuk faktor ...",
     "Teknologi (dan sosial)",
-    ["Politik", "Ekonomi (daya beli masyarakat)", "Lingkungan", "Ekonomi semata"],
+    ["Politik", "Ekonomi (daya beli masyarakat)", "Lingkungan", "Legal"],
     "Perkembangan perangkat dan adopsinya merupakan faktor teknologi yang juga beririsan dengan sosial."
   ],
   [
@@ -189,13 +189,13 @@ export default [
   [
     "Pada tujuan “Dengan menggunakan templat yang disediakan, peserta mampu menyusun storyboard 10 layar dengan minimal 90% komponen lengkap”, unsur “dengan menggunakan templat yang disediakan” merupakan ...",
     "Condition (kondisi)",
-    ["Audience", "Behavior", "Behavior (perilaku yang diharapkan)", "Content"],
+    ["Audience", "Behavior", "Degree (tingkat keberhasilan)", "Content"],
     "Kondisi menyatakan situasi atau sarana yang tersedia ketika perilaku ditunjukkan."
   ],
   [
     "Hasil analisis menunjukkan materi pelatihan berisi pengetahuan faktual tentang istilah-istilah TIK yang perlu dikenali. Jenis hasil belajar Gagné yang sesuai dan implikasi strateginya adalah ...",
     "Informasi verbal; strategi pengorganisasian, pengelompokan, dan latihan mengingat",
-    ["Keterampilan motorik; latihan fisik berulang", "Keterampilan intelektual; latihan menerapkan konsep dan aturan pada contoh baru", "Strategi kognitif; latihan pemecahan masalah baru", "Keterampilan intelektual; simulasi"],
+    ["Keterampilan motorik; latihan fisik berulang", "Keterampilan intelektual; latihan menerapkan konsep dan aturan pada contoh baru", "Strategi kognitif; latihan pemecahan masalah baru", "Sikap; pemodelan oleh tokoh panutan"],
     "Jenis hasil belajar menentukan kondisi belajar yang sesuai menurut Gagné."
   ],
   [

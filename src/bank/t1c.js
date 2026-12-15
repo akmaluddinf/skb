@@ -26,9 +26,9 @@ export default [
   ],
   [
     "Konversi predikat kinerja ke angka kredit dilakukan setiap periode penilaian. Penetapan angka kredit hasil konversi tersebut dituangkan dalam ...",
-    "Dokumen penetapan angka kredit yang ditetapkan oleh pejabat yang berwenang",
+    "Dokumen penetapan angka kredit yang ditetapkan oleh pejabat penilai kinerja",
     ["Surat pernyataan pribadi pegawai yang diketahui oleh rekan kerja satu unit", "Daftar hadir elektronik yang direkap bagian kepegawaian setiap akhir tahun penilaian", "Kontrak kerja PPPK yang diperbarui setiap periode penilaian kinerja", "Nota dinas rekan kerja yang menyatakan capaian kinerja pegawai"],
-    "Hasil konversi predikat kinerja ditetapkan oleh pejabat yang berwenang dalam dokumen penetapan angka kredit, yang kemudian diakumulasikan untuk kenaikan pangkat atau jenjang."
+    "PermenPANRB 1/2023 Pasal 37 ayat (6) menyatakan konversi predikat kinerja ke dalam angka kredit dan penetapan angka kredit dilakukan oleh Pejabat Penilai Kinerja, yaitu atasan langsung (paling rendah pejabat pengawas) atau pejabat lain yang diberi pendelegasian."
   ],
   [
     "Seorang PTP Ahli Pertama mempertanyakan apakah predikat kinerja yang sama dapat menghasilkan angka kredit berbeda antarjenjang. Jawaban yang tepat adalah ...",
@@ -44,15 +44,15 @@ export default [
   ],
   [
     "Dalam PermenPANRB 1/2023, selain angka kredit dari konversi predikat kinerja, pegawai dapat memperoleh angka kredit tambahan dari kegiatan tertentu seperti ...",
-    "Pendidikan formal yang lebih tinggi serta kegiatan pengembangan profesi atau penunjang tertentu",
+    "Perolehan ijazah pendidikan formal yang lebih tinggi",
     ["Kehadiran apel pagi setiap hari kerja yang tercatat dalam presensi elektronik", "Lama masa kerja di jenjang yang sama meskipun predikat kinerjanya tidak memenuhi", "Jumlah pengikut akun media sosial resmi yang dikelola oleh pegawai", "Jumlah perjalanan dinas yang dilaksanakan dalam rangka pendampingan sekolah mitra"],
-    "PermenPANRB 1/2023 memungkinkan tambahan angka kredit dari pendidikan formal yang lebih tinggi serta kegiatan tertentu sesuai ketentuan, di samping konversi predikat kinerja."
+    "PermenPANRB 1/2023 Pasal 37 ayat (2)–(3): pejabat fungsional yang memperoleh ijazah pendidikan formal lebih tinggi diberi tambahan 25% dari angka kredit kumulatif kenaikan pangkat sesuai jenjangnya, untuk satu kali penilaian, dan hanya bila predikat kinerjanya paling rendah Baik. Unsur penunjang dan pengembangan profesi per butir tidak lagi dinilai (Pasal 62)."
   ],
   [
     "Seorang PTP Ahli Pertama baru menyelesaikan pendidikan S2 yang relevan. Kebijakan angka kredit memperlakukan capaian tersebut sebagai ...",
     "Dapat diakui sebagai tambahan angka kredit pendidikan sesuai ketentuan",
     ["Pengganti seluruh syarat kenaikan jenjang, termasuk uji kompetensi dan ketersediaan formasi", "Hal yang tidak berpengaruh apa pun terhadap angka kredit maupun pengembangan kariernya", "Alasan untuk langsung naik ke jenjang Ahli Madya tanpa melalui jenjang Ahli Muda", "Syarat wajib bagi semua Ahli Pertama untuk mempertahankan jabatannya"],
-    "Pendidikan formal lebih tinggi yang relevan dapat memberi tambahan angka kredit sesuai ketentuan, tetapi tidak menggantikan syarat uji kompetensi dan formasi untuk kenaikan jenjang."
+    "Pendidikan formal lebih tinggi yang relevan dapat memberi tambahan angka kredit sesuai ketentuan, tetapi tidak menggantikan syarat uji kompetensi dan formasi untuk kenaikan jenjang. Besarnya 25% dari angka kredit kumulatif kenaikan pangkat. Untuk Ahli Pertama: 25% × 50 = 12,5, diberikan satu kali, dan hanya bila predikat kinerjanya paling rendah Baik (PermenPANRB 1/2023 Pasal 37)."
   ],
   [
     "Perbedaan mendasar antara PNS dan PPPK menurut UU ASN adalah ...",
@@ -232,7 +232,7 @@ export default [
     "Pengawasan terhadap penerapan sistem merit di instansi pemerintah setelah UU 20/2023 dilaksanakan oleh ...",
     "Kementerian yang menangani urusan aparatur negara bersama lembaga terkait sesuai ketentuan",
     ["Instansi pembina masing-masing jabatan fungsional di setiap kementerian", "Pemerintah desa tempat instansi pemerintah tersebut berkedudukan", "Perguruan tinggi negeri yang ditunjuk sebagai lembaga pengawas independen", "Asosiasi profesi swasta yang terakreditasi oleh lembaga sertifikasi nasional"],
-    "UU 20/2023 menggeser fungsi pengawasan sistem merit yang sebelumnya dilakukan KASN kepada kementerian di bidang aparatur negara (KemenPANRB) bersama lembaga terkait."
+    "UU 20/2023 menggeser fungsi pengawasan sistem merit yang sebelumnya dilakukan KASN kepada kementerian di bidang aparatur negara (KemenPANRB) bersama lembaga terkait. Catatan perkembangan: Putusan MK Nomor 121/PUU-XXII/2024 (Oktober 2025) mewajibkan pembentukan lembaga independen pengawas sistem merit paling lama dua tahun sejak putusan. Ikuti aturan terbaru yang berlaku saat ujian."
   ],
   [
     "PTP Ahli Pertama mengusulkan produk inovasinya untuk dikompetisikan dalam kompetisi inovasi pelayanan publik. Manfaat utama bagi instansi adalah ...",

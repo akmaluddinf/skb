@@ -93,7 +93,7 @@ export default [
   [
     "Untuk mempercepat adopsi inovasi preventif seperti penggunaan kata sandi kuat, strategi difusi yang paling tepat adalah ...",
     "Membuat manfaat terlihat lewat kasus nyata, demonstrasi risiko, dan kemudahan penerapan",
-    ["Mengandalkan regulasi dan surat edaran tanpa sosialisasi atau pendampingan lanjutan", "Hanya mengirim surat edaran", "Menunggu terjadinya insiden", "Menyembunyikan informasi risiko"],
+    ["Mengandalkan regulasi dan surat edaran tanpa sosialisasi atau pendampingan lanjutan", "Menambah jumlah aturan kata sandi", "Menunggu terjadinya insiden", "Menyembunyikan informasi risiko"],
     "Meningkatkan observabilitas dan menurunkan kompleksitas mempercepat adopsi inovasi preventif."
   ],
   [

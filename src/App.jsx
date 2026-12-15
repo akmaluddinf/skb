@@ -122,7 +122,7 @@ function HomePage({ counts, countsStatus, loadError, profile, onRename, history,
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-amber-500 text-white"><BookOpen size={24} /></span>
               <div className="min-w-0 flex-1">
                 <h2 className="font-semibold text-slate-900 dark:text-slate-100">Ringkasan Materi Cepat</h2>
-                <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">Cheat sheet 4 pilar yang paling sering keluar: desain instruksional, teori belajar, prinsip multimedia Mayer, dan regulasi jabatan PTP.</p>
+                <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">Baca dulu sebelum latihan: ringkasan 7 topik ujian, plus cheat sheet inti desain instruksional, teori belajar, prinsip Mayer, dan regulasi PTP.</p>
               </div>
               <ChevronRight size={20} className="shrink-0 text-amber-600 dark:text-amber-400 transition group-hover:translate-x-0.5" />
             </a>
@@ -164,6 +164,11 @@ function HomePage({ counts, countsStatus, loadError, profile, onRename, history,
                           <span className="block text-sm font-medium text-slate-800 dark:text-slate-200">{m.id ? `${i + 1}. ` : ''}{t}</span>
                           <span className="block truncate text-xs text-slate-500 dark:text-slate-400">{m.detail}</span>
                         </span>
+                        {m.id > 0 && (
+                          <a href={`#/materi/topik-${m.id}`} className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold text-amber-700 dark:text-amber-300 ring-1 ring-amber-200 dark:ring-amber-800 transition hover:bg-amber-50 dark:hover:bg-amber-950/40" aria-label={`Baca ringkasan materi ${t}`} title="Baca ringkasan materi topik ini">
+                            <BookOpen size={14} /> <span className="hidden sm:inline">Materi</span>
+                          </a>
+                        )}
                         <span className="shrink-0 rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-xs font-semibold text-slate-600 dark:text-slate-400">{counts[t] || 0}</span>
                       </label>
                     )
@@ -839,6 +844,7 @@ function PracticeApp({ profile, setProfile, notify }) {
     page = (
       <Suspense fallback={<Splash text="Memuat materi…" />}>
         <MateriPage
+          target={hash.split('/')[2]}
           busy={busy}
           onBack={() => { window.location.hash = '' }}
           onPractice={(topics) => { window.location.hash = ''; startExam('topic', topics) }}

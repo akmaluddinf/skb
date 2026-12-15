@@ -10,7 +10,7 @@ export default [
     "Seorang PTP diminta membuat media untuk mendukung projek penguatan profil pelajar. Prinsip yang paling tepat adalah ...",
     "Media mendukung projek kontekstual dan pengembangan dimensi profil, bukan sekadar penyampaian materi",
     ["Media berisi ringkasan materi ujian dan latihan soal agar siswa siap menghadapi asesmen akhir", "Media hanya berupa kumpulan soal pilihan ganda untuk mengukur penguasaan dimensi profil pelajar", "Media ditujukan khusus untuk guru sebagai panduan administrasi, bukan untuk kegiatan siswa", "Media menggantikan seluruh kegiatan projek sehingga siswa cukup menonton tayangan di kelas"],
-    "Projek penguatan profil berorientasi pada pengalaman belajar kontekstual dan pengembangan karakter serta kompetensi."
+    "Projek penguatan profil berorientasi pada pengalaman belajar kontekstual dan pengembangan karakter serta kompetensi. Catatan perkembangan: sejak Permendikdasmen 13/2025 kegiatan P5 dilaksanakan sebagai kokurikuler yang mengarah pada dimensi profil lulusan; prinsip medianya tetap sama."
   ],
   [
     "Standar proses pendidikan menekankan pembelajaran yang interaktif, inspiratif, menyenangkan, menantang, dan memotivasi. Peran PTP dalam mendukung standar ini adalah ...",

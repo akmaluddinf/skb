@@ -183,7 +183,7 @@ export default [
   [
     "Seorang PTP melakukan pemetaan jaringan sosial guru untuk merencanakan difusi. Manfaat utama pemetaan ini adalah ...",
     "Mengidentifikasi tokoh sentral dan penghubung antarkelompok untuk mempercepat penyebaran",
-    ["Menentukan pembagian kelas dan jadwal piket berdasarkan kedekatan antarguru", "Menentukan gaji guru", "Mengetahui alamat rumah guru", "Menyusun jadwal piket"],
+    ["Menentukan pembagian kelas dan jadwal piket berdasarkan kedekatan antarguru", "Menentukan gaji guru", "Mengetahui alamat rumah guru", "Menilai kinerja tahunan guru"],
     "Analisis jaringan sosial membantu menemukan simpul berpengaruh (opinion leader dan bridge) dalam difusi."
   ],
   [
@@ -201,8 +201,8 @@ export default [
   [
     "Seorang PTP mengamati bahwa pimpinan dinas menyatakan dukungan terhadap inovasi, tetapi tidak mengalokasikan anggaran dan waktu. Kondisi Ely yang masih lemah adalah ...",
     "Komitmen yang nyata dari pemangku kepentingan",
-    ["Ketidakpuasan terhadap status quo", "Pengetahuan pengguna", "Ketersediaan sumber daya teknis dan perangkat keras", "Ketersediaan inovasi"],
-    "Komitmen (commitment) ditunjukkan melalui dukungan yang konsisten dan nyata, bukan sekadar pernyataan."
+    ["Ketidakpuasan terhadap status quo", "Pengetahuan pengguna", "Partisipasi guru dalam perencanaan inovasi", "Ketersediaan inovasi"],
+    "Komitmen (commitment) dalam delapan kondisi Ely adalah dukungan nyata dan berkelanjutan dari pihak yang berwenang. Dukungan yang hanya berupa pernyataan, tanpa anggaran dan waktu, menandakan komitmen masih lemah."
   ],
   [
     "Seorang PTP menyusun strategi difusi untuk inovasi pembelajaran di madrasah dan sekolah keagamaan. Pertimbangan yang paling penting adalah ...",

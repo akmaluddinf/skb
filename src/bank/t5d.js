@@ -130,7 +130,7 @@ export default [
     "Seorang guru penggerak memanfaatkan Platform Merdeka Mengajar untuk meningkatkan kompetensinya dalam pembelajaran berbasis TIK. Pemanfaatan yang paling tepat adalah ...",
     "Mempelajari modul pelatihan mandiri, menerapkannya di kelas, lalu mendokumentasikan aksi nyata dan refleksi",
     ["Mengikuti semua modul sekaligus dalam satu minggu demi menyelesaikan target jam pelatihan", "Mengunduh sertifikat pelatihan dari platform sebanyak mungkin untuk memenuhi angka kredit tanpa praktik di kelas", "Mengakses platform hanya saat ada kewajiban administrasi", "Menyerahkan pengerjaan pelatihan kepada orang lain"],
-    "Pengembangan profesional efektif bila pembelajaran diterapkan dalam praktik dan direfleksikan."
+    "Pengembangan profesional efektif bila pembelajaran diterapkan dalam praktik dan direfleksikan. Catatan perkembangan: sejak Januari 2025 Platform Merdeka Mengajar berganti nama menjadi Ruang GTK di dalam portal Rumah Pendidikan."
   ],
   [
     "Seorang guru menggunakan diskusi daring dengan peran terstruktur (penanya, perangkum, penyanggah, penghubung). Tujuan pemberian peran ini adalah ...",

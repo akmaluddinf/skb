@@ -1,7 +1,8 @@
 import { Fragment, useEffect, useState } from 'react'
 import { ArrowLeft, ArrowUp, BookOpen, Lightbulb, Play, Printer, StickyNote, TriangleAlert } from 'lucide-react'
 import { MATERI } from './materi.js'
-import { ThemeToggle, btn } from './shared.jsx'
+import { MATERI_TOPIK } from './materiTopik.js'
+import { ThemeToggle, TOPICS, btn } from './shared.jsx'
 
 const ACCENTS = [
   'bg-amber-500',
@@ -9,6 +10,14 @@ const ACCENTS = [
   'bg-emerald-500',
   'bg-rose-500',
 ]
+
+const TABS = [
+  { key: 'topik', label: 'Per topik', hash: '#/materi', sections: MATERI_TOPIK },
+  { key: 'inti', label: 'Cheat sheet inti', hash: '#/materi/inti', sections: MATERI },
+]
+/** Tab yang memuat bagian `target` (id bagian atau kunci tab); bawaan: per topik. */
+const tabOf = (target) => TABS.find((t) => t.key === target || t.sections.some((s) => s.id === target)) || TABS[0]
+const accentOf = (tab, i) => (tab.key === 'topik' ? TOPICS[i].bar : ACCENTS[i % ACCENTS.length])
 
 /** Teks dengan dukungan **tebal**. */
 function Rich({ text }) {
@@ -77,7 +86,7 @@ function Block({ b, accent }) {
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {b.rows.map((r, i) => (
                   <tr key={i} className="align-top">
-                    {r.map((c, j) => <td key={j} className={`px-3 py-2 leading-relaxed ${j === 0 ? 'whitespace-nowrap' : ''}`}><Rich text={c} /></td>)}
+                    {r.map((c, j) => <td key={j} className={`px-3 py-2 leading-relaxed ${j === 0 && c.length < 45 ? 'whitespace-nowrap' : ''}`}><Rich text={c} /></td>)}
                   </tr>
                 ))}
               </tbody>
@@ -117,16 +126,21 @@ function Block({ b, accent }) {
   }
 }
 
-export default function MateriPage({ onBack, onPractice, busy }) {
+export default function MateriPage({ target, onBack, onPractice, busy }) {
+  const tab = tabOf(target)
   const [showTop, setShowTop] = useState(false)
+  const jump = (id, behavior = 'smooth') => document.getElementById(`materi-${id}`)?.scrollIntoView({ behavior, block: 'start' })
+
   useEffect(() => {
-    window.scrollTo(0, 0)
+    if (target && document.getElementById(`materi-${target}`)) jump(target, 'auto')
+    else window.scrollTo(0, 0)
+  }, [target])
+
+  useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 600)
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
-
-  const jump = (id) => document.getElementById(`materi-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 
   return (
     <div className="min-h-screen">
@@ -142,12 +156,21 @@ export default function MateriPage({ onBack, onPractice, busy }) {
         </div>
       </header>
 
-      {/* Navigasi pilar */}
+      {/* Navigasi tab & bagian */}
       <nav className="sticky top-0 z-20 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-950/90 backdrop-blur print:hidden">
+        <div className="mx-auto max-w-4xl px-4 pt-2.5">
+          <div className="grid grid-cols-2 gap-1 rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
+            {TABS.map((t) => (
+              <a key={t.key} href={t.hash} aria-current={t.key === tab.key ? 'page' : undefined} className={`rounded-lg px-3 py-1.5 text-center text-sm font-semibold transition ${t.key === tab.key ? 'bg-white dark:bg-slate-950 text-blue-700 dark:text-blue-300 shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'}`}>
+                {t.label} ({t.sections.length})
+              </a>
+            ))}
+          </div>
+        </div>
         <div className="mx-auto flex max-w-4xl gap-2 overflow-x-auto px-4 py-2.5 [scrollbar-width:none]">
-          {MATERI.map((s, i) => (
+          {tab.sections.map((s, i) => (
             <button key={s.id} onClick={() => jump(s.id)} className="inline-flex shrink-0 items-center gap-2 rounded-full bg-slate-100 dark:bg-slate-800 px-3 py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 transition hover:bg-slate-200 dark:hover:bg-slate-700">
-              <span className={`flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold text-white ${ACCENTS[i % ACCENTS.length]}`}>{s.no}</span>
+              <span className={`flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold text-white ${accentOf(tab, i)}`}>{s.no}</span>
               {s.title}
             </button>
           ))}
@@ -157,13 +180,14 @@ export default function MateriPage({ onBack, onPractice, busy }) {
       <main className="mx-auto max-w-4xl space-y-6 px-4 py-6">
         <p className="flex gap-2 rounded-2xl bg-blue-50 dark:bg-blue-950/50 p-4 text-sm leading-relaxed text-blue-900 dark:text-blue-200 print:hidden">
           <BookOpen size={18} className="mt-0.5 shrink-0" />
-          <span>Baca ringkasan per pilar, lalu langsung uji pemahaman dengan tombol <b>Latihan soal</b> di akhir tiap bagian (20 soal, 20 menit).</span>
+          <span>{tab.key === 'topik' ? <>Ringkasan untuk <b>7 topik ujian</b>. </> : <>Pendalaman materi yang paling sering keluar. </>}Baca satu bagian, lalu uji pemahaman dengan tombol <b>Latihan soal</b> di akhir bagian (20 soal, 20 menit).</span>
         </p>
 
-        {MATERI.map((s, i) => {
-          const accent = ACCENTS[i % ACCENTS.length]
+        {tab.sections.map((s, i) => {
+          const accent = accentOf(tab, i)
+          const see = (s.see || []).map((id) => MATERI.find((m) => m.id === id)).filter(Boolean)
           return (
-            <section key={s.id} id={`materi-${s.id}`} className="scroll-mt-16 rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-sm ring-1 ring-slate-200 dark:ring-slate-800 sm:p-6 print:break-inside-auto print:shadow-none">
+            <section key={s.id} id={`materi-${s.id}`} className="scroll-mt-32 rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-sm ring-1 ring-slate-200 dark:ring-slate-800 sm:p-6 print:break-inside-auto print:shadow-none">
               <div className="flex items-start gap-3">
                 <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg font-bold text-white ${accent}`}>{s.no}</span>
                 <div className="min-w-0">
@@ -172,6 +196,12 @@ export default function MateriPage({ onBack, onPractice, busy }) {
                 </div>
               </div>
               <p className="mt-4 leading-relaxed text-slate-700 dark:text-slate-300"><Rich text={s.intro} /></p>
+              {see.length > 0 && (
+                <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-slate-600 dark:text-slate-400 print:hidden">
+                  Baca juga:
+                  {see.map((m) => <a key={m.id} href={`#/materi/${m.id}`} className="rounded-full bg-blue-50 dark:bg-blue-950/50 px-3 py-1 font-medium text-blue-700 dark:text-blue-300 transition hover:bg-blue-100 dark:hover:bg-blue-900/50">{m.title}</a>)}
+                </p>
+              )}
               <div className="mt-4 space-y-4 text-sm text-slate-700 dark:text-slate-300">
                 {s.blocks.map((b, j) => <Block key={j} b={b} accent={accent} />)}
               </div>

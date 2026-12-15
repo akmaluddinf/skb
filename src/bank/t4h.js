@@ -21,7 +21,7 @@ export default [
   [
     "Narator berkata, \"Ada tiga tahap utama. Pertama ... Kedua ... Ketiga ...,\" sambil memberi penekanan suara pada kata kunci. Teknik ini merupakan penerapan prinsip ...",
     "Signaling (pemberian isyarat) secara verbal",
-    ["Redundansi (pengulangan informasi)", "Personalisasi gaya bahasa", "Kedekatan ruang", "Personalisasi melalui intonasi suara percakapan yang ramah"],
+    ["Redundansi (pengulangan informasi)", "Personalisasi gaya bahasa", "Kedekatan ruang", "Segmentasi (materi dipecah dan lajunya diatur pengguna)"],
     "Signaling dapat berupa isyarat visual (panah, warna) maupun verbal (kalimat penanda struktur, penekanan intonasi) yang membantu siswa mengorganisasi informasi."
   ],
   [
@@ -123,7 +123,7 @@ export default [
   [
     "Tutorial perangkat lunak menampilkan video wajah narator di pojok layar selama 20 menit, sehingga sebagian area kerja aplikasi tertutup. Menurut prinsip gambar (image principle), ...",
     "Gambar narator tidak otomatis meningkatkan hasil belajar, jadi ruang layar lebih baik untuk konten",
-    ["Wajah narator wajib ditampilkan agar belajar efektif", "Gambar narator selalu wajib dipertahankan karena menumbuhkan kehadiran sosial pembelajar", "Narasi harus dihapus bila wajah narator ditampilkan", "Prinsip ini mewajibkan narator berupa animasi kartun"],
+    ["Wajah narator wajib ditampilkan agar belajar efektif", "Gambar narator hanya boleh dihapus bila video tidak memiliki narasi dan musik latar", "Narasi harus dihapus bila wajah narator ditampilkan", "Prinsip ini mewajibkan narator berupa animasi kartun"],
     "Prinsip gambar menyatakan menambahkan gambar pembicara di layar tidak serta-merta meningkatkan belajar, terutama bila mengurangi ruang untuk konten penting."
   ],
   [
