@@ -23,7 +23,7 @@ export default [
     "Seorang PTP Ahli Pertama yang telah mencapai pangkat Penata Muda Tingkat I (III/b) ingin naik ke pangkat Penata (III/c). Konsekuensi yang harus dipahaminya adalah ...",
     "Kenaikan ke III/c sekaligus kenaikan jenjang ke Ahli Muda, sehingga juga mensyaratkan uji kompetensi dan ketersediaan kebutuhan jabatan",
     ["Cukup memenuhi angka kredit kenaikan pangkat, karena perpindahan ke III/c masih berada dalam jenjang Ahli Pertama", "Kenaikan ke III/c tidak memerlukan angka kredit karena berlaku otomatis setiap empat tahun masa kerja", "Ia harus pindah ke jabatan pelaksana terlebih dahulu, lalu kembali ke JF PTP setelah pangkatnya naik", "Kenaikan ke III/c hanya dapat diberikan melalui pengangkatan inpassing yang ditetapkan instansi pembina"],
-    "Pangkat III/c merupakan pangkat awal jenjang Ahli Muda. Karena itu kenaikannya adalah kenaikan jenjang yang menurut ketentuan manajemen JF mensyaratkan angka kredit kumulatif kenaikan jenjang, lulus uji kompetensi, dan tersedianya kebutuhan (formasi) pada jenjang yang dituju."
+    "Pangkat III/c merupakan pangkat awal jenjang Ahli Muda. Karena itu kenaikannya adalah kenaikan jenjang yang menurut ketentuan manajemen JF mensyaratkan angka kredit kumulatif kenaikan jenjang, lulus uji kompetensi, dan tersedianya kebutuhan (formasi) pada jenjang yang dituju. Pengecualian: bila angka kredit sudah terpenuhi tetapi lowongan belum ada, kenaikan pangkat satu tingkat dapat diberikan dengan tetap melaksanakan tugas jenjang lama (PermenPANRB 1/2023 Pasal 39 ayat (2)–(3))."
   ],
   [
     "Unit kerja yang ditetapkan sebagai instansi pembina Jabatan Fungsional Pengembang Teknologi Pembelajaran adalah kementerian yang menyelenggarakan urusan pemerintahan di bidang ...",
